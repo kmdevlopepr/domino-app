@@ -1,7 +1,23 @@
 {
-  "versionCode": 38,
-  "versionName": "v3.8",
-  "forceUpdate": false,
+  "versionCode": 39,
+  "versionName": "v3.9",
   "downloadUrl": "https://github.com/kmdevlopepr/domino-app/releases/latest",
-  "notes": "Initial v3.8 release"
+  "notes": "Fixed Vice City background rendering, added Arabic font support, and added What's New in Settings.",
+  "whatsNew": {
+    "en": [
+      "Fixed Vice City background tiling and frame stutter during scrolling and modal transitions.",
+      "Added Cairo, Tajawal, and Noto Sans Arabic font support for Arabic UI and labels.",
+      "Added What's New in Settings with release notes synced from version.json."
+    ],
+    "ar": [
+      "إصلاح تكرار خلفية فايس سيتي وتقطيع الإطارات أثناء التمرير وفتح النوافذ.",
+      "إضافة دعم خطوط Cairo وTajawal وNoto Sans Arabic للواجهة والنصوص العربية.",
+      "إضافة قسم ما الجديد في الإعدادات مع مزامنة ملاحظات الإصدار من version.json."
+    ],
+    "fr": [
+      "Correction de la répétition d’arrière-plan Vice City et des saccades d’images.",
+      "Ajout des polices Cairo, Tajawal et Noto Sans Arabic pour l’interface arabe.",
+      "Ajout des Nouveautés dans les Réglages avec synchronisation depuis version.json."
+    ]
+  }
 }
