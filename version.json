@@ -4,25 +4,25 @@
   "language": "en",
   "downloadUrl": "https://github.com/kmdevlopepr/domino-app/releases/latest",
   "notes": {
-    "en": "Fixed Vice City background rendering, added Arabic font support, and added What's New in Settings.",
-    "ar": "إصلاح تكرار خلفية فايس سيتي وتقطيع الإطارات، وإضافة دعم الخط العربي، وإضافة قسم ما الجديد في الإعدادات.",
-    "fr": "Correction de l’arrière-plan Vice City, ajout de la police arabe et des Nouveautés dans les Réglages."
+    "en": "1. Fixed GitHub update checker with multi-endpoint fallback and strict cache-busting headers.\n2. Added Cairo, Tajawal, and Noto Sans Arabic font support for Arabic UI and labels.\n3. Added What's New in Settings with release notes synced from version.json in the active language.",
+    "ar": "1. إصلاح فاحص تحديثات GitHub مع روابط بديلة وتجاوز الكاش لضمان قراءة أحدث version.json.\n2. إضافة دعم خطوط Cairo وTajawal وNoto Sans Arabic للواجهة والنصوص العربية.\n3. إضافة قسم ما الجديد في الإعدادات مع مزامنة ملاحظات الإصدار باللغة الحالية.",
+    "fr": "1. Correction du vérificateur de mise à jour GitHub avec repli et anti-cache strict.\n2. Ajout des polices Cairo, Tajawal et Noto Sans Arabic pour l’interface arabe.\n3. Ajout des Nouveautés dans les Réglages synchronisées selon la langue active."
   },
   "whatsNew": {
     "en": [
-      "Fixed Vice City background tiling and frame stutter during scrolling and modal transitions.",
+      "Fixed GitHub update checker with multi-endpoint fallback and strict cache-busting headers.",
       "Added Cairo, Tajawal, and Noto Sans Arabic font support for Arabic UI and labels.",
-      "Added What's New in Settings with release notes synced from version.json."
+      "Added What's New in Settings with release notes synced from version.json in the active language."
     ],
     "ar": [
-      "إصلاح تكرار خلفية فايس سيتي وتقطيع الإطارات أثناء التمرير وفتح النوافذ.",
+      "إصلاح فاحص تحديثات GitHub مع روابط بديلة وتجاوز الكاش لضمان قراءة أحدث version.json.",
       "إضافة دعم خطوط Cairo وTajawal وNoto Sans Arabic للواجهة والنصوص العربية.",
-      "إضافة قسم ما الجديد في الإعدادات مع مزامنة ملاحظات الإصدار من version.json."
+      "إضافة قسم ما الجديد في الإعدادات مع مزامنة ملاحظات الإصدار باللغة الحالية."
     ],
     "fr": [
-      "Correction de la répétition d’arrière-plan Vice City et des saccades d’images.",
+      "Correction du vérificateur de mise à jour GitHub avec repli et anti-cache strict.",
       "Ajout des polices Cairo, Tajawal et Noto Sans Arabic pour l’interface arabe.",
-      "Ajout des Nouveautés dans les Réglages avec synchronisation depuis version.json."
+      "Ajout des Nouveautés dans les Réglages synchronisées selon la langue active."
     ]
   }
 }
