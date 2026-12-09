@@ -1,41 +1,27 @@
-(function (global) {
-  "use strict";
-
-  const VERSION_DATA = {
-    versionCode: 41,
-    versionName: "v4.1",
-    releaseDate: "2026-12-09",
-    downloadUrl: "https://github.com/kmdevlopepr/domino-app/releases/latest",
-    notes: {
-      en: "Stronger haptics and screen shake, redesigned Victory modal, Google Play Games XP/levels/10 achievements, and Service Worker update support.",
-      ar: "اهتزاز أقوى واهتزاز للشاشة، تصميم جديد لنافذة الفوز، نظام XP والمستويات و10 إنجازات، ودعم التحديث عبر Service Worker.",
-      fr: "Vibrations et tremblement d'écran renforcés, fenêtre de victoire revue, XP/niveaux/10 succès et support Service Worker."
-    },
-    whatsNew: {
-      en: [
-        "Added stronger vibration and screen shake when adding points and when a match ends.",
-        "Redesigned the Victory pop-up with a side-by-side scoreboard and match summary pills.",
-        "Included Google Play Games-style XP, Levels, Ranks, and 10 achievements (including secret badges).",
-        "Added Service Worker support so web/PWA updates load cleanly without touching saved match data."
-      ],
-      ar: [
-        "إضافة اهتزاز أقوى واهتزاز للشاشة عند إضافة النقاط وعند نهاية المباراة.",
-        "تحسين تصميم نافذة الفوز بلوحة نتائج مقارنة وبطاقات ملخص المباراة.",
-        "تضمين نظام الخبرة XP والمستويات والرتب و10 إنجازات (بما فيها إنجازات سرية).",
-        "إضافة دعم Service Worker لتحميل التحديثات بسلاسة دون المساس ببيانات المباريات المحفوظة."
-      ],
-      fr: [
-        "Ajout d’une vibration renforcée et d’un tremblement d’écran lors de l’ajout de points et en fin de partie.",
-        "Refonte de la fenêtre de victoire avec score côte à côte et badges récapitulatifs.",
-        "Système XP, Niveaux, Rangs et 10 succès façon Google Play Games (dont badges secrets).",
-        "Ajout du support Service Worker pour charger les mises à jour sans toucher aux données enregistrées."
-      ]
-    }
-  };
-
-  global.KM_DOMINO_VERSION = VERSION_DATA;
-
-  if (typeof module !== "undefined" && module.exports) {
-    module.exports = VERSION_DATA;
+{
+  "versionCode": 41,
+  "versionName": "v4.1",
+  "downloadUrl": "https://github.com/kmdevlopepr/domino-app/releases/latest",
+  "notes": {
+    "en": "Added stronger haptics and screen shake, redesigned the Victory modal, and added XP levels and achievements.",
+    "ar": "إضافة اهتزاز واهتزاز شاشة أقوى، وتحسين نافذة الفوز، وإضافة نظام الخبرة XP والإنجازات.",
+    "fr": "Vibration et tremblement d'écran renforcés, fenêtre de victoire revue, et système XP et succès ajouté."
+  },
+  "whatsNew": {
+    "en": [
+      "Added stronger vibration and screen shake when adding points and when a match ends.",
+      "Redesigned the Victory pop-up with a side-by-side scoreboard and match summary pills.",
+      "Included Google Play Games-style XP, Levels, Ranks, and 10 achievements (including secret badges)."
+    ],
+    "ar": [
+      "إضافة اهتزاز أقوى واهتزاز للشاشة عند إضافة النقاط وعند نهاية المباراة.",
+      "تحسين تصميم نافذة الفوز بلوحة نتائج مقارنة وبطاقات ملخص المباراة.",
+      "تضمين نظام الخبرة XP والمستويات والرتب و10 إنجازات (بما فيها إنجازات سرية)."
+    ],
+    "fr": [
+      "Ajout d’une vibration renforcée et d’un tremblement d’écran lors de l’ajout de points et en fin de partie.",
+      "Refonte de la fenêtre de victoire avec score côte à côte et badges récapitulatifs.",
+      "Système XP, Niveaux, Rangs et 10 succès façon Google Play Games (dont badges secrets)."
+    ]
   }
-})(typeof window !== "undefined" ? window : globalThis);
+}
