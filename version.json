@@ -1,28 +1,41 @@
-{
-  "versionCode": 39,
-  "versionName": "v3.9",
-  "language": "en",
-  "downloadUrl": "https://github.com/kmdevlopepr/domino-app/releases/latest",
-  "notes": {
-    "en": "1. Fixed GitHub update checker with multi-endpoint fallback and strict cache-busting headers.\n2. Added Cairo, Tajawal, and Noto Sans Arabic font support for Arabic UI and labels.\n3. Added What's New in Settings with release notes synced from version.json in the active language.",
-    "ar": "1. إصلاح فاحص تحديثات GitHub مع روابط بديلة وتجاوز الكاش لضمان قراءة أحدث version.json.\n2. إضافة دعم خطوط Cairo وTajawal وNoto Sans Arabic للواجهة والنصوص العربية.\n3. إضافة قسم ما الجديد في الإعدادات مع مزامنة ملاحظات الإصدار باللغة الحالية.",
-    "fr": "1. Correction du vérificateur de mise à jour GitHub avec repli et anti-cache strict.\n2. Ajout des polices Cairo, Tajawal et Noto Sans Arabic pour l’interface arabe.\n3. Ajout des Nouveautés dans les Réglages synchronisées selon la langue active."
-  },
-  "whatsNew": {
-    "en": [
-      "Fixed GitHub update checker with multi-endpoint fallback and strict cache-busting headers.",
-      "Added Cairo, Tajawal, and Noto Sans Arabic font support for Arabic UI and labels.",
-      "Added What's New in Settings with release notes synced from version.json in the active language."
-    ],
-    "ar": [
-      "إصلاح فاحص تحديثات GitHub مع روابط بديلة وتجاوز الكاش لضمان قراءة أحدث version.json.",
-      "إضافة دعم خطوط Cairo وTajawal وNoto Sans Arabic للواجهة والنصوص العربية.",
-      "إضافة قسم ما الجديد في الإعدادات مع مزامنة ملاحظات الإصدار باللغة الحالية."
-    ],
-    "fr": [
-      "Correction du vérificateur de mise à jour GitHub avec repli et anti-cache strict.",
-      "Ajout des polices Cairo, Tajawal et Noto Sans Arabic pour l’interface arabe.",
-      "Ajout des Nouveautés dans les Réglages synchronisées selon la langue active."
-    ]
+(function (global) {
+  "use strict";
+
+  const VERSION_DATA = {
+    versionCode: 41,
+    versionName: "v4.1",
+    releaseDate: "2026-12-09",
+    downloadUrl: "https://github.com/kmdevlopepr/domino-app/releases/latest",
+    notes: {
+      en: "Stronger haptics and screen shake, redesigned Victory modal, Google Play Games XP/levels/10 achievements, and Service Worker update support.",
+      ar: "اهتزاز أقوى واهتزاز للشاشة، تصميم جديد لنافذة الفوز، نظام XP والمستويات و10 إنجازات، ودعم التحديث عبر Service Worker.",
+      fr: "Vibrations et tremblement d'écran renforcés, fenêtre de victoire revue, XP/niveaux/10 succès et support Service Worker."
+    },
+    whatsNew: {
+      en: [
+        "Added stronger vibration and screen shake when adding points and when a match ends.",
+        "Redesigned the Victory pop-up with a side-by-side scoreboard and match summary pills.",
+        "Included Google Play Games-style XP, Levels, Ranks, and 10 achievements (including secret badges).",
+        "Added Service Worker support so web/PWA updates load cleanly without touching saved match data."
+      ],
+      ar: [
+        "إضافة اهتزاز أقوى واهتزاز للشاشة عند إضافة النقاط وعند نهاية المباراة.",
+        "تحسين تصميم نافذة الفوز بلوحة نتائج مقارنة وبطاقات ملخص المباراة.",
+        "تضمين نظام الخبرة XP والمستويات والرتب و10 إنجازات (بما فيها إنجازات سرية).",
+        "إضافة دعم Service Worker لتحميل التحديثات بسلاسة دون المساس ببيانات المباريات المحفوظة."
+      ],
+      fr: [
+        "Ajout d’une vibration renforcée et d’un tremblement d’écran lors de l’ajout de points et en fin de partie.",
+        "Refonte de la fenêtre de victoire avec score côte à côte et badges récapitulatifs.",
+        "Système XP, Niveaux, Rangs et 10 succès façon Google Play Games (dont badges secrets).",
+        "Ajout du support Service Worker pour charger les mises à jour sans toucher aux données enregistrées."
+      ]
+    }
+  };
+
+  global.KM_DOMINO_VERSION = VERSION_DATA;
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = VERSION_DATA;
   }
-}
+})(typeof window !== "undefined" ? window : globalThis);
