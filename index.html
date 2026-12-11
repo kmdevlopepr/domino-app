@@ -29,60 +29,62 @@
   --text: #f7f7f8; --muted: #a1a1aa; --accent: #ff2638; --accent2: #b90d20;
   --accent-soft: #ff6b78; --orange: #f97316; --green: #22c55e;
   --btn-fg: #fff; --card-blur: 0px;
-  --card1-bg: linear-gradient(145deg, color-mix(in srgb, var(--accent2) 55%, #09090c), var(--panel) 70%);
-  --card1-line: color-mix(in srgb, var(--accent) 55%, transparent);
-  --card2-bg: linear-gradient(145deg, var(--panel2), var(--panel) 72%);
-  --card2-line: color-mix(in srgb, var(--text) 24%, transparent);
-  --btn2-bg: linear-gradient(135deg, var(--orange), color-mix(in srgb, var(--orange) 65%, #000));
+  --card1-bg: linear-gradient(150deg, color-mix(in srgb, var(--accent) 20%, var(--panel2)), var(--panel) 78%);
+  --card1-line: color-mix(in srgb, var(--accent) 45%, var(--line));
+  --card2-bg: linear-gradient(150deg, color-mix(in srgb, var(--orange) 16%, var(--panel2)), var(--panel) 78%);
+  --card2-line: color-mix(in srgb, var(--orange) 40%, var(--line));
+  --btn2-bg: linear-gradient(135deg, var(--orange), color-mix(in srgb, var(--orange) 68%, #000));
   --btn2-fg: #fff;
-  --shadow: 0 16px 38px #00000080;
-  --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%230c0607'/%3E%3Cg transform='translate(46,42) rotate(-14)' fill='none' stroke='%23ff2a2a' stroke-opacity='0.16' stroke-width='1.5'%3E%3Crect width='28' height='52' rx='6'/%3E%3Cline x1='0' y1='26' x2='28' y2='26'/%3E%3Ccircle cx='14' cy='13' r='2' fill='%23ff7b1c' fill-opacity='0.24'/%3E%3Ccircle cx='14' cy='39' r='2' fill='%23ff2a2a' fill-opacity='0.24'/%3E%3C/g%3E%3C/svg%3E");
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%230c0607'/%3E%3Cg transform='translate(46,42) rotate(-14)' fill='none' stroke='%23ff2a2a' stroke-opacity='0.14' stroke-width='1.5'%3E%3Crect width='28' height='52' rx='6'/%3E%3Cline x1='0' y1='26' x2='28' y2='26'/%3E%3Ccircle cx='14' cy='13' r='2' fill='%23ff7b1c' fill-opacity='0.22'/%3E%3Ccircle cx='14' cy='39' r='2' fill='%23ff2a2a' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
   --page-bg: none;
 }
 
 body.theme-crimson {
-  --bg: #0c0607; --panel: #180c0f; --panel2: #231115; --line: #4a1d26;
-  --text: #fff6f7; --muted: #d49ca4; --accent: #ff2a2a; --accent2: #991018;
-  --accent-soft: #ff7a70; --orange: #ff7b1c; --green: #22c55e; --card-blur: 6px;
-  --card1-bg: linear-gradient(145deg, #ff2a2a3e, #99101830 48%, color-mix(in srgb, var(--panel) 86%, transparent) 82%);
-  --card1-line: #ff2a2a88;
-  --card2-bg: linear-gradient(145deg, #ff7b1c2e, #260b0f44 58%, color-mix(in srgb, var(--panel) 86%, transparent) 88%);
-  --card2-line: #ff7b1c78;
-  --shadow: 0 16px 38px #160204c8;
+  --bg: #0b0506; --panel: #160a0d; --panel2: #210f14; --line: #491a24;
+  --text: #fff5f6; --muted: #d39ba3; --accent: #ff2a2a; --accent2: #a8101a;
+  --accent-soft: #ff7570; --orange: #ff7b1c; --green: #22c55e; --card-blur: 6px;
+  --card1-bg: linear-gradient(150deg, rgba(255, 42, 42, 0.24), rgba(168, 16, 26, 0.14) 52%, rgba(22, 10, 13, 0.9) 100%);
+  --card1-line: rgba(255, 42, 42, 0.52);
+  --card2-bg: linear-gradient(150deg, rgba(255, 123, 28, 0.2), rgba(33, 15, 20, 0.88) 65%, rgba(22, 10, 13, 0.92) 100%);
+  --card2-line: rgba(255, 123, 28, 0.48);
+  --shadow: 0 16px 34px rgba(18, 2, 5, 0.72);
 }
 
 body.theme-green {
-  --bg: #06120a; --panel: #0d1f13; --panel2: #132c1b; --line: #255434;
-  --text: #f3fff6; --muted: #9fd4ae; --accent: #39ff68; --accent2: #169c39;
-  --accent-soft: #86ff9e; --orange: #facc15; --green: #39ff68;
+  --bg: #051109; --panel: #0c1d12; --panel2: #122919; --line: #235232;
+  --text: #f2fff5; --muted: #9bd1ab; --accent: #35f564; --accent2: #149436;
+  --accent-soft: #85ff9f; --orange: #facc15; --green: #35f564;
   --btn-fg: #051409; --card-blur: 6px;
-  --card1-bg: linear-gradient(145deg, #39ff683b, #169c3930 48%, color-mix(in srgb, var(--panel) 86%, transparent) 82%);
-  --card1-line: #39ff6888;
-  --card2-bg: linear-gradient(145deg, #facc152b, #0f261744 58%, color-mix(in srgb, var(--panel) 86%, transparent) 88%);
-  --card2-line: #facc1578;
-  --btn2-bg: linear-gradient(135deg, #facc15, #ca8a04); --btn2-fg: #141002;
-  --shadow: 0 16px 38px #020b05b8;
+  --card1-bg: linear-gradient(150deg, rgba(53, 245, 100, 0.22), rgba(20, 148, 54, 0.14) 52%, rgba(12, 29, 18, 0.9) 100%);
+  --card1-line: rgba(53, 245, 100, 0.5);
+  --card2-bg: linear-gradient(150deg, rgba(250, 204, 21, 0.17), rgba(18, 41, 25, 0.88) 65%, rgba(12, 29, 18, 0.92) 100%);
+  --card2-line: rgba(250, 204, 21, 0.46);
+  --btn2-bg: linear-gradient(135deg, #facc15, #c48804); --btn2-fg: #141002;
+  --shadow: 0 16px 34px rgba(2, 11, 5, 0.72);
 }
 
 body.theme-gta6 {
-  --bg: #0e0818; --panel: #181028; --panel2: #221638; --line: #3b275c;
-  --text: #fff7fb; --muted: #c5b3dc; --accent: #ff2d95; --accent2: #9b55c6;
-  --accent-soft: #ff7ac6; --orange: #ff7a2f; --green: #00b5ad; --card-blur: 6px;
-  --card1-bg: linear-gradient(145deg, #ff2d9548, #9b55c636 48%, color-mix(in srgb, var(--panel) 86%, transparent) 82%);
-  --card1-line: #ff2d9588;
-  --card2-bg: linear-gradient(145deg, #ff7a2f38, #1b113044 58%, color-mix(in srgb, var(--panel) 86%, transparent) 88%);
-  --card2-line: #ff7a2f78;
-  --shadow: 0 16px 38px #06030db0;
+  --bg: #0d0717; --panel: #170e26; --panel2: #211436; --line: #3c265e;
+  --text: #fff6fb; --muted: #c4b1dc; --accent: #ff2d95; --accent2: #8e48ba;
+  --accent-soft: #ff78c4; --orange: #ff7a2f; --green: #00c2b8; --card-blur: 6px;
+  --card1-bg: linear-gradient(150deg, rgba(255, 45, 149, 0.24), rgba(142, 72, 186, 0.15) 52%, rgba(23, 14, 38, 0.9) 100%);
+  --card1-line: rgba(255, 45, 149, 0.52);
+  --card2-bg: linear-gradient(150deg, rgba(255, 122, 47, 0.21), rgba(33, 20, 54, 0.88) 65%, rgba(23, 14, 38, 0.92) 100%);
+  --card2-line: rgba(255, 122, 47, 0.48);
+  --shadow: 0 16px 34px rgba(7, 3, 15, 0.72);
 }
 
 body.theme-light {
   color-scheme: light;
-  --bg: #f4f4f6; --panel: #fff; --panel2: #f1f1f4; --line: #dedee4;
-  --text: #18181b; --muted: #686873; --accent: #ff2638; --accent2: #b90d20;
-  --accent-soft: #e11d48; --orange: #f97316; --green: #16a34a; --card-blur: 0px;
-  --card1-bg: linear-gradient(145deg, #fff0f2, #ffffff 72%);
-  --card2-bg: linear-gradient(145deg, #f8fafc, #ffffff 72%);
-  --shadow: 0 12px 28px #00000014;
+  --bg: #f3f4f7; --panel: #ffffff; --panel2: #eceef3; --line: #d8dbe3;
+  --text: #16181d; --muted: #5f6472; --accent: #e11d48; --accent2: #9f1239;
+  --accent-soft: #be123c; --orange: #ea580c; --green: #16a34a; --card-blur: 0px;
+  --card1-bg: linear-gradient(150deg, #fff1f3, #ffffff 74%);
+  --card1-line: rgba(225, 29, 72, 0.28);
+  --card2-bg: linear-gradient(150deg, #fff7ed, #ffffff 74%);
+  --card2-line: rgba(234, 88, 12, 0.28);
+  --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   --page-bg: var(--stones);
 }
 
@@ -96,12 +98,12 @@ body.bg-off .theme-bg-layer { opacity: 0 !important; visibility: hidden !importa
 .theme-bg-layer svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .theme-bg-layer::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.52) 58%, rgba(0,0,0,0.86) 100%);
+  background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.88) 100%);
 }
 .theme-bg-layer .anim-part { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; }
-.doom-bg-layer { background: radial-gradient(circle at 50% 34%, rgba(255,123,28,0.28), rgba(255,42,42,0.17) 42%, #0c0607 78%); }
-.broly-bg-layer { background: radial-gradient(circle at 50% 28%, rgba(57,255,104,0.25), rgba(22,156,57,0.15) 40%, #06120a 78%); }
-.gta6-bg-layer { background: radial-gradient(circle at 50% 24%, rgba(255,122,47,0.3), rgba(255,45,149,0.17) 36%, #0e0818 76%); }
+.doom-bg-layer { background: radial-gradient(circle at 50% 34%, rgba(255,123,28,0.24), rgba(255,42,42,0.14) 42%, #0b0506 78%); }
+.broly-bg-layer { background: radial-gradient(circle at 50% 28%, rgba(53,245,100,0.22), rgba(20,148,54,0.13) 40%, #051109 78%); }
+.gta6-bg-layer { background: radial-gradient(circle at 50% 24%, rgba(255,122,47,0.25), rgba(255,45,149,0.15) 36%, #0d0717 76%); }
 body.theme-crimson:not(.bg-off) .doom-bg-layer,
 body.theme-green:not(.bg-off) .broly-bg-layer,
 body.theme-gta6:not(.bg-off) .gta6-bg-layer { opacity: 1; visibility: visible; }
@@ -112,13 +114,13 @@ body.theme-gta6:not(.bg-off) .gta6-bg-layer { opacity: 1; visibility: visible; }
 .surge-wave { transform-origin: 50% 90%; animation: surgeWave 2.7s ease-in-out infinite; }
 .float-spark { animation: floatSpark 4.2s ease-in-out infinite; }
 
-@keyframes pulseAura { 0%, 100% { transform: scale(0.96); opacity: 0.78; } 50% { transform: scale(1.06); opacity: 1; } }
-@keyframes surgeWave { 0%, 100% { transform: translateY(4px) scaleY(0.97); opacity: 0.3; } 50% { transform: translateY(-6px) scaleY(1.05); opacity: 0.45; } }
+@keyframes pulseAura { 0%, 100% { transform: scale(0.96); opacity: 0.75; } 50% { transform: scale(1.05); opacity: 1; } }
+@keyframes surgeWave { 0%, 100% { transform: translateY(4px) scaleY(0.97); opacity: 0.28; } 50% { transform: translateY(-6px) scaleY(1.04); opacity: 0.42; } }
 @keyframes spinRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes floatSpark { 0%, 100% { transform: translateY(8px) scale(0.8); opacity: 0.3; } 50% { transform: translateY(-12px) scale(1.15); opacity: 0.9; } }
+@keyframes floatSpark { 0%, 100% { transform: translateY(8px) scale(0.8); opacity: 0.3; } 50% { transform: translateY(-12px) scale(1.12); opacity: 0.85; } }
 @keyframes fade { from { opacity: .5; transform: translate3d(0,4px,0); } to { opacity: 1; transform: none; } }
-@keyframes popIn { from { opacity: 0; transform: scale3d(.92,.92,1); } to { opacity: 1; transform: scale3d(1,1,1); } }
-@keyframes soloCardPop { from { opacity: 0; transform: translateY(12px) scale(.93); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: scale3d(.94,.94,1); } to { opacity: 1; transform: scale3d(1,1,1); } }
+@keyframes soloCardPop { from { opacity: 0; transform: translateY(10px) scale(.95); } to { opacity: 1; transform: none; } }
 @keyframes shakeHit {
   0%, 100% { transform: translate3d(0,0,0); }
   25% { transform: translate3d(-5px,3px,0); }
@@ -186,13 +188,12 @@ body.theme-light .brand h1 { -webkit-text-stroke: 1.2px #18181b; text-shadow: 0 
 .brand-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .domino-mark { width: 26px; height: 26px; flex: 0 0 auto; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-.match-meta { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11px; color: var(--muted); }
+.match-meta { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11px; color: var(--muted); }
 .match-pill {
   background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
-  padding: 5px 11px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--muted);
+  padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--muted);
 }
 .match-pill.paused-pill { border-color: color-mix(in srgb, var(--orange) 55%, transparent); background: color-mix(in srgb, var(--orange) 10%, var(--panel)); }
-.match-pill.awake-on { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 12%, var(--panel)); color: var(--text); }
 .match-pill strong { color: var(--text); font-weight: 850; }
 .saved-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 .saved-dot.paused { background: var(--orange); }
@@ -225,7 +226,7 @@ body.theme-gta6 .mode-switch-btn.active { color: #fff; }
 
 .double-blank-flash {
   position: fixed; inset: 0; pointer-events: none; z-index: 30;
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--accent) 26%, transparent), transparent 68%);
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%);
   opacity: 0; transition: opacity .35s ease;
 }
 .double-blank-flash.active { opacity: 1; }
@@ -253,20 +254,20 @@ html[dir="rtl"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 1
 .team-card {
   position: relative; min-width: 0; overflow: hidden; border-radius: 24px; padding: 16px 12px;
   text-align: center; background: var(--card1-bg); border: 1px solid var(--card1-line);
-  box-shadow: inset 0 1px #ffffff22, 0 10px 24px #00000066;
+  box-shadow: inset 0 1px rgba(255,255,255,0.12), var(--shadow);
   backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
   transition: transform .14s ease, border-color .14s ease;
 }
 .team-card:nth-child(even) { background: var(--card2-bg); border-color: var(--card2-line); }
-.team-card.leading { box-shadow: inset 0 0 0 1px var(--accent-soft), 0 10px 24px #00000066; }
+.team-card.leading { box-shadow: inset 0 0 0 1px var(--accent-soft), var(--shadow); }
 .team-card.quick-pulsed { transform: scale(.97); border-color: var(--green); }
-.team-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-bottom: 7px; border-bottom: 1px dashed #ffffff55; }
-body.theme-light .team-header { border-bottom-color: #0000002b; }
+.team-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-bottom: 7px; border-bottom: 1px dashed rgba(255,255,255,0.28); }
+body.theme-light .team-header { border-bottom-color: rgba(0,0,0,0.16); }
 .team-name { flex: 1; min-width: 0; border: 0; background: transparent; color: #fff; padding: 2px 3px; font-size: 14px; font-weight: 800; text-overflow: ellipsis; text-align: left; outline: none; }
 body.theme-light .team-name { color: var(--text); }
 .solo-badge { font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent-soft); }
 .team-add-btn {
-  width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; border: 1px solid #ffffff44;
+  width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
   background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-fg);
   display: grid; place-items: center;
 }
@@ -284,7 +285,7 @@ html[dir="rtl"] .team-foot { letter-spacing: 0; text-transform: none; font-size:
 .team-card:nth-child(even) .team-wilaya { color: var(--orange); }
 
 .card {
-  background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
+  background: linear-gradient(150deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
   border-radius: 22px; box-shadow: var(--shadow); overflow: hidden;
   backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
 }
@@ -317,7 +318,7 @@ body.theme-light .card { background: var(--panel); }
 .btn:disabled { opacity: .42; cursor: not-allowed; }
 .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-fg); }
 body.theme-gta6 .btn-primary { background: linear-gradient(135deg, #ff2d95, #ff7a2f); color: #fff; }
-.btn-secondary { background: linear-gradient(145deg, var(--panel2), var(--panel)); border-color: var(--line); color: var(--text); }
+.btn-secondary { background: linear-gradient(150deg, var(--panel2), var(--panel)); border-color: var(--line); color: var(--text); }
 .btn-quiet { background: var(--panel); border-color: var(--line); color: var(--text); }
 .btn.full { width: 100%; }
 .toolbar { display: flex; gap: 8px; margin-top: 12px; }
@@ -325,7 +326,7 @@ body.theme-gta6 .btn-primary { background: linear-gradient(135deg, #ff2d95, #ff7
 .toolbar .btn-undo { flex: 0 0 auto; padding: 12px 16px; color: var(--accent-soft); }
 .mini-btn { height: 38px; min-width: 38px; padding: 0 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 800; }
 .mini-btn.danger { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
-.notice { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); color: var(--muted); font-size: 12px; line-height: 1.5; margin: 12px 0 4px; }
+.notice { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); color: var(--muted); font-size: 12px; line-height: 1.5; margin: 12px 0 4px; text-align: start; }
 
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; padding: 14px; }
 .stat-box { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; text-align: center; }
@@ -374,25 +375,58 @@ body.theme-gta6 .btn-primary { background: linear-gradient(135deg, #ff2d95, #ff7
 .toggle-chip { min-width: 96px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--muted); font-size: 12px; font-weight: 850; }
 .toggle-chip.is-on { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-fg); border-color: transparent; }
 body.theme-gta6 .toggle-chip.is-on { color: #fff; }
-.info-label { color: var(--muted); font-size: 13px; font-weight: 600; }
-.info-val { color: var(--text); font-size: 13px; font-weight: 800; text-align: right; }
+.info-label { color: var(--muted); font-size: 13px; font-weight: 600; text-align: start; }
+.info-val { color: var(--text); font-size: 13px; font-weight: 800; text-align: end; }
 .info-val.accent { color: var(--orange); }
 .social-link { color: var(--orange); font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); }
 .backup-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
 .backup-actions .btn { min-height: 46px; font-size: 12px; padding: 10px 8px; }
-.whatsnew-card, .update-box { margin-top: 12px; padding: 14px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+
+.whatsnew-card, .update-box {
+  margin-top: 12px; padding: 14px; border-radius: 18px;
+  background: var(--panel); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+}
 .update-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.update-status { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.update-status {
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-size: 12px; color: var(--muted); line-height: 1.5; text-align: start;
+}
 .update-status strong { color: var(--text); }
 .update-badge { font-size: 11px; font-weight: 850; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-soft); }
 .update-badge.ok { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
-.update-actions { display: flex; gap: 8px; }
+.update-actions { display: flex; align-items: stretch; gap: 8px; }
 .update-actions .btn { flex: 1; min-height: 44px; font-size: 13px; }
-ol.whatsnew-list { margin: 0; padding: 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.5; }
+ol.whatsnew-list {
+  margin: 0; padding-inline-start: 20px; padding-inline-end: 4px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  font-size: 12.5px; line-height: 1.5; text-align: start;
+}
+ol.whatsnew-list li { text-align: start; }
 ol.whatsnew-list li::marker { color: var(--accent); font-weight: 850; }
-.update-notes-box { margin: 12px 0 18px; padding: 12px 14px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); font-size: 13px; line-height: 1.5; text-align: left; white-space: pre-line; }
-html[dir="rtl"] .update-notes-box { text-align: right; }
-.modal-actions { display: flex; flex-direction: column; gap: 9px; }
+.update-notes-box {
+  margin: 12px 0 18px; padding: 12px 14px; border-radius: 14px;
+  background: var(--panel2); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-size: 13px; line-height: 1.55; text-align: start; white-space: pre-line;
+}
+.modal-actions { display: flex; flex-direction: column; align-items: stretch; gap: 9px; }
+
+.winner-trophy { font-size: 38px; line-height: 1; text-align: center; margin-bottom: 6px; }
+.winner-badge { text-align: center; font-size: 11px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.winner-modal-title { font-family: var(--gta-font); font-size: 28px; line-height: 1.1; text-align: center; margin: 0 0 14px; font-weight: 900; }
+html[dir="rtl"] .winner-modal-title { font-family: var(--ar-font); font-size: 22px; }
+.winner-modal-title span { color: var(--accent); }
+.winner-scoreboard { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
+.winner-scoreboard.four-way { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.winner-side { flex: 1; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.winner-side.is-champ { border-color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.winner-side-name { font-size: 12px; font-weight: 800; color: var(--muted); }
+.winner-side-pts { font-family: var(--gta-font); font-size: 26px; font-weight: 900; color: var(--text); }
+.winner-vs-sep { font-size: 11px; font-weight: 900; color: var(--muted); }
+.winner-pills { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.winner-pill { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+.winner-pill strong { color: var(--text); font-weight: 850; }
 
 .toast { position: fixed; left: 50%; bottom: 68px; transform: translate3d(-50%,16px,0); max-width: min(92vw,520px); background: var(--panel); color: var(--text); border: 1px solid var(--accent); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toast.show { opacity: 1; transform: translate3d(-50%,0,0); }
@@ -413,7 +447,7 @@ html[dir="rtl"] .update-notes-box { text-align: right; }
 .hist-table tr:last-child td { border-bottom: 0; }
 .hist-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
-.modal-backdrop { position: fixed; inset: 0; z-index: 25; background: #000000c9; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px; }
 .modal-backdrop.open { display: flex; animation: fade .14s ease; }
 #appUpdateModal { z-index: 32; }
 .modal-card { width: min(100%, 440px); max-height: 90dvh; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 18px; box-shadow: var(--shadow); animation: popIn .18s cubic-bezier(.22,1,.36,1); }
@@ -437,7 +471,7 @@ html[dir="rtl"] .modal-title { font-family: var(--ar-font); font-size: 17px; }
 .share-canvas-wrap { margin: 12px 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel2); }
 .share-canvas-wrap canvas { width: 100%; height: auto; display: block; }
 
-.bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); padding: 6px 8px 8px; background: var(--bg); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
+.bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); padding: 6px 8px 8px; background: var(--panel); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
 .nav-btn { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 4px 2px; transition: color .15s ease, transform .14s ease; }
 html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 .nav-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -450,8 +484,8 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 <div class="theme-bg-layer doom-bg-layer" aria-hidden="true">
   <svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
     <circle class="anim-part pulse-aura" cx="215" cy="390" r="190" fill="#ff2a2a" opacity="0.18"/>
-    <polygon class="anim-part spin-cw" points="215,180 365,390 215,600 65,390" fill="none" stroke="#ff2a2a" stroke-opacity="0.25" stroke-width="2"/>
-    <path class="anim-part surge-wave" d="M80 580 L65 440 L145 220 L215 155 L285 220 L365 440 L350 580 Z" fill="#ff7b1c" opacity="0.28"/>
+    <polygon class="anim-part spin-cw" points="215,180 365,390 215,600 65,390" fill="none" stroke="#ff2a2a" stroke-opacity="0.24" stroke-width="2"/>
+    <path class="anim-part surge-wave" d="M80 580 L65 440 L145 220 L215 155 L285 220 L365 440 L350 580 Z" fill="#ff7b1c" opacity="0.25"/>
     <circle class="anim-part float-spark" cx="100" cy="240" r="5" fill="#ff9e2c"/>
     <circle class="anim-part float-spark" cx="330" cy="260" r="4" fill="#ff2a2a"/>
   </svg>
@@ -459,9 +493,9 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 
 <div class="theme-bg-layer broly-bg-layer" aria-hidden="true">
   <svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
-    <circle class="anim-part pulse-aura" cx="215" cy="400" r="190" fill="#39ff68" opacity="0.18"/>
-    <circle class="anim-part spin-cw" cx="215" cy="400" r="150" fill="none" stroke="#39ff68" stroke-opacity="0.26" stroke-width="2" stroke-dasharray="14 10"/>
-    <path class="anim-part surge-wave" d="M85 570 L70 430 L150 200 L215 140 L280 200 L360 430 L345 570 Z" fill="#39ff68" opacity="0.28"/>
+    <circle class="anim-part pulse-aura" cx="215" cy="400" r="190" fill="#35f564" opacity="0.18"/>
+    <circle class="anim-part spin-cw" cx="215" cy="400" r="150" fill="none" stroke="#35f564" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="14 10"/>
+    <path class="anim-part surge-wave" d="M85 570 L70 430 L150 200 L215 140 L280 200 L360 430 L345 570 Z" fill="#35f564" opacity="0.25"/>
     <circle class="anim-part float-spark" cx="110" cy="250" r="5" fill="#d9ff8c"/>
     <circle class="anim-part float-spark" cx="320" cy="230" r="4" fill="#facc15"/>
   </svg>
@@ -469,9 +503,9 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 
 <div class="theme-bg-layer gta6-bg-layer" aria-hidden="true">
   <svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
-    <circle class="anim-part pulse-aura" cx="215" cy="250" r="145" fill="#ff7a2f" opacity="0.32"/>
-    <rect class="anim-part spin-ccw" x="115" y="150" width="200" height="200" rx="36" fill="none" stroke="#ff2d95" stroke-opacity="0.25" stroke-width="2"/>
-    <rect x="0" y="545" width="430" height="3" fill="#00b5ad" opacity="0.65"/>
+    <circle class="anim-part pulse-aura" cx="215" cy="250" r="145" fill="#ff7a2f" opacity="0.28"/>
+    <rect class="anim-part spin-ccw" x="115" y="150" width="200" height="200" rx="36" fill="none" stroke="#ff2d95" stroke-opacity="0.24" stroke-width="2"/>
+    <rect x="0" y="545" width="430" height="3" fill="#00c2b8" opacity="0.55"/>
     <circle class="anim-part float-spark" cx="95" cy="220" r="5" fill="#ff2d95"/>
     <circle class="anim-part float-spark" cx="335" cy="240" r="4" fill="#ff7a2f"/>
   </svg>
@@ -514,7 +548,6 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
   <div class="match-meta">
     <button class="match-pill" id="startedPill" type="button" onclick="toggleManualTimer()"><span class="saved-dot" id="timerDot"></span> <span id="startedLabel">Started</span> <strong id="startTimeBadge">--:--</strong></button>
     <button class="match-pill" id="activeTimePill" type="button" onclick="toggleManualTimer()"><span id="activeTimeLabel">Active Time</span> <strong id="elapsedBadge">00:00</strong></button>
-    <button class="match-pill" id="wakeLockPill" type="button" onclick="toggleWakeLock()"><span id="wakeLockLabel">Screen Awake</span> <strong id="wakeLockState">OFF</strong></button>
   </div>
 
   <main id="page-game" class="page active">
@@ -636,13 +669,6 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
           </div>
         </div>
         <div class="field-row">
-          <span id="countrySettingLabel">Country</span>
-          <div class="field-control-wrap">
-            <span class="flag-badge" id="countryFlagBadge">🇩🇿</span>
-            <select id="countrySelect"></select>
-          </div>
-        </div>
-        <div class="field-row">
           <span id="settingsLimitLabel">Points Limit</span>
           <input type="number" id="targetInput" min="10" max="10000" step="10" value="100">
         </div>
@@ -701,10 +727,10 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 
     <div class="update-box">
       <div class="update-top">
-        <span class="info-label" id="updateTitleLabel">GitHub Content Update</span>
+        <span class="info-label" id="updateTitleLabel">Direct Folder Update</span>
         <span class="update-badge" id="updateBadge">v4.5</span>
       </div>
-      <div class="update-status" id="updateStatusText">Check GitHub for newer web content or APK updates.</div>
+      <div class="update-status" id="updateStatusText">Check GitHub to download all files directly into cache and reload.</div>
       <div class="update-actions">
         <button class="btn btn-secondary" id="checkUpdateBtn" type="button">
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
@@ -712,11 +738,8 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
         </button>
         <button class="btn btn-primary" id="syncContentBtn" type="button" style="display:none">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span id="syncContentBtnText">Apply Update</span>
+          <span id="syncContentBtnText">Download Folder</span>
         </button>
-        <a class="btn btn-secondary" id="downloadUpdateLink" href="https://github.com/kmdevlopepr/domino-app/releases/latest" target="_blank" rel="noopener noreferrer" style="display:none">
-          <span id="downloadUpdateLinkText">APK Release</span>
-        </a>
       </div>
     </div>
 
@@ -768,8 +791,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v4.5</span></h2>
     <div class="update-notes-box" id="updateModalNotes"></div>
     <div class="modal-actions">
-      <button class="btn btn-primary full" id="updateModalSyncBtn" type="button">Download &amp; Apply Content</button>
-      <a class="btn btn-secondary full" id="updateModalDownloadBtn" href="https://github.com/kmdevlopepr/domino-app/releases/latest" target="_blank" rel="noopener noreferrer" style="display:none">Download APK</a>
+      <button class="btn btn-primary full" id="updateModalSyncBtn" type="button">Download All Folder Files</button>
       <button class="btn btn-quiet full" id="updateModalLaterBtn" type="button">Maybe Later</button>
     </div>
   </div>
@@ -868,13 +890,24 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 
 <script>
 const STORAGE_KEY = "km_domino_app_v45";
+const CACHE_NAME = "km-domino-v45";
 const THEMES = ["crimson", "green", "gta6", "light"];
 const LANGUAGES = ["en", "ar", "fr"];
 const LANG_FLAGS = { en: "🇺🇸", ar: "🇩🇿", fr: "🇫🇷" };
 const APP_VERSION_NAME = "v4.5";
 const APP_VERSION_CODE = 45;
-const VERSION_URL = "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/version.json";
-const REMOTE_INDEX_URL = "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/index.html";
+const VERSION_URL = "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/github/version.json";
+const DEFAULT_REMOTE_BASE = "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/github/";
+const FOLDER_FILES = [
+  "./index.html",
+  "./sw.js",
+  "./fonts/pricedown.otf",
+  "./fonts/pricedown.ttf",
+  "./sounds/Added.wav",
+  "./sounds/Points.wav",
+  "./sounds/Delete.mp3",
+  "./sounds/game-rached-2065.wav"
+];
 const DEFAULT_CHIPS = [5, 10, 15, 20];
 
 const AUDIO_SOURCES = {
@@ -894,13 +927,7 @@ const SVG_ICONS = {
   trash: '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>'
 };
 
-const COUNTRIES = {
-  DZ: { flag: "🇩🇿", name: { en: "Algeria", ar: "الجزائر", fr: "Algérie" }, regions: ["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - إن صالح","54 - إن قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"] },
-  FR: { flag: "🇫🇷", name: { en: "France", ar: "فرنسا", fr: "France" }, regions: ["01 - Auvergne-Rhône-Alpes","02 - Bourgogne-Franche-Comté","03 - Bretagne","04 - Centre-Val de Loire","05 - Corse","06 - Grand Est","07 - Hauts-de-France","08 - Île-de-France","09 - Normandie","10 - Nouvelle-Aquitaine","11 - Occitanie","12 - Pays de la Loire","13 - Provence-Alpes-Côte d'Azur"] },
-  US: { flag: "🇺🇸", name: { en: "United States", ar: "الولايات المتحدة", fr: "États-Unis" }, regions: ["01 - Alabama","02 - Alaska","03 - Arizona","04 - Arkansas","05 - California","06 - Colorado","07 - Connecticut","08 - Delaware","09 - Florida","10 - Georgia"] },
-  MA: { flag: "🇲🇦", name: { en: "Morocco", ar: "المغرب", fr: "Maroc" }, regions: ["01 - Tanger-Tétouan","02 - Oriental","03 - Fès-Meknès","04 - Rabat-Salé","05 - Béni Mellal","06 - Casablanca-Settat","07 - Marrakech-Safi"] },
-  TN: { flag: "🇹🇳", name: { en: "Tunisia", ar: "تونس", fr: "Tunisie" }, regions: ["01 - Tunis","02 - Ariana","03 - Ben Arous","04 - Manouba","05 - Nabeul","06 - Sousse","07 - Sfax"] }
-};
+const REGIONS_DZ = ["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - إن صالح","54 - إن قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"];
 
 const DEFAULT_TEAM_NAMES = { en: { a: "Team A", b: "Team B" }, ar: { a: "الفريق أ", b: "الفريق ب" }, fr: { a: "Équipe A", b: "Équipe B" } };
 const DEFAULT_SOLO_NAMES = { en: ["Player 1","Player 2","Player 3","Player 4"], ar: ["اللاعب 1","اللاعب 2","اللاعب 3","اللاعب 4"], fr: ["Joueur 1","Joueur 2","Joueur 3","Joueur 4"] };
@@ -926,7 +953,7 @@ const ACHIEVEMENTS = [
 
 const UI = {
   en: {
-    dir: "ltr", started: "Started", activeTime: "Active Time", awakeLabel: "Screen Awake", pointsLimit: "Points Limit", custom: "Custom",
+    dir: "ltr", started: "Started", activeTime: "Active Time", pointsLimit: "Points Limit", custom: "Custom",
     modeClassic: "2 Teams", modeDoubleBlank: "Double Blank (4 Solo)", solo: "SOLO",
     limit: n => `Limit: ${n}`, winner: "Winner!", addTitle: s => `Points — <span>${esc(s)}</span>`,
     signPlus: "+ Add Points", signMinus: "- Penalty / Subtract",
@@ -949,21 +976,21 @@ const UI = {
     stats: "Match Stats", curGame: "Current Game", playsLogged: "Plays Logged",
     margin: "Lead Margin", avg: s => `${s} Avg`, startedAt: "Started At",
     duration: "Active Duration", biggest: "Biggest Play", biggestVal: (p, s) => `${p} • ${s}`,
-    settings: "Settings", rules: "Game Rules & Backup", lang: "Language", country: "Country",
+    settings: "Settings", rules: "Game Rules & Backup", lang: "Language",
     limitInp: "Points Limit", quickChipsInp: "Quick Chips (4)", themeMode: "Theme Mode",
     tCrimson: "DOOM Eternal — Hellfire", tGreen: "DBS Broly — Full Power", tGta6: "GTA 6 — Vice City", tLight: "Classic Theme",
     bg: "Theme Background", anim: "Background Animations", sound: "Sound Effects", volume: "Sound Volume (0–300%)", testSound: "Test", haptic: "Haptic Vibration",
     on: "ON", off: "OFF", whatsNew: "What's New", releaseNotes: "View Release Notes",
-    copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "GitHub Content Update",
-    updateIdle: "Check GitHub for newer web content or APK updates.", updateChecking: "Checking GitHub...",
-    updateSyncing: "Downloading content from GitHub...",
+    copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "Direct Folder Update",
+    updateIdle: "Check GitHub to download all files directly into cache and reload.", updateChecking: "Checking GitHub...",
+    updateSyncingFile: (cur, tot, name) => `Downloading (${cur}/${tot}): ${esc(name)}`,
     updateOk: v => `You are on the latest version (${esc(v)}).`,
-    updateAvail: (v, n) => `New version <strong>${esc(v)}</strong> available.${n ? ` — ${esc(n)}` : ""}`,
-    updateFail: "Could not reach GitHub.", checkUpdate: "Check Update", syncContent: "Apply Update", download: "APK Release",
-    updateModalSyncBtn: "Download & Apply Content", updateModalDownloadBtn: "Download APK",
+    updateAvail: (v, n) => `New version <strong>${esc(v)}</strong> ready for direct download.${n ? `\n${esc(n)}` : ""}`,
+    updateFail: "Could not reach GitHub.", checkUpdate: "Check Update", syncContent: "Download Folder",
+    updateModalSyncBtn: "Download All Folder Files",
     updateModalT: v => `What's New in <span>${esc(v)}</span>`, forceBadge: "Update Required",
     forceT: v => `Update to <span>${esc(v)}</span> Required`,
-    forceNotes: (g, n) => `Your app is ${g} versions behind.${n ? `\n\n${n}` : ""}`,
+    forceNotes: (g, n) => `Your app is ${g} versions behind. Direct download is required.${n ? `\n\n${n}` : ""}`,
     later: "Maybe Later", appInfo: "App Information", about: "About & Contact",
     app: "Application", author: "Author", studio: "Studio", version: "Version",
     storage: "Data Storage", offline: "Local Device (Offline)", openProfile: "Open Profile ↗",
@@ -972,7 +999,7 @@ const UI = {
     wLimit: n => `Limit: <strong>${n}</strong>`, wMargin: n => `Margin: <strong>+${n}</strong>`, wTime: s => `Time: <strong>${s}</strong>`,
     backBoard: "Back to Scoreboard",
     nav: ["Game", "History", "Badges", "Stats", "Settings"],
-    toastPaused: "Timer paused", toastResumed: "Timer resumed", toastWakeOn: "Screen stays awake", toastWakeOff: "Screen wake lock off",
+    toastPaused: "Timer paused", toastResumed: "Timer resumed",
     toastLimit: n => `Limit set to ${n}`, toastChips: "Quick chips updated",
     toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} to ${s}`,
     toastUndone: (i, p, s) => `Undid #${i} (${p} ${s})`,
@@ -980,16 +1007,16 @@ const UI = {
     toastSaved: "Match auto-saved to History", toastRematch: "Match saved • Rematch started", toastCleared: "History cleared",
     toastCopied: "Summary copied", toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
     toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date",
-    toastSynced: v => `Content updated to ${v} — reloading`, toastSyncErr: "Could not download remote content",
+    toastSynced: (v, n) => `Downloaded ${n} files for ${v} — reloading`, toastSyncErr: "Could not download all folder files",
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: [
-      "Checks GitHub version.json and can pull updated index.html into cache without rebuilding the APK.",
+      "Direct download fetches all files from version.json (or default folder files) into cache and reloads.",
       "Plays ./sounds/Added.wav when adding points, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.",
       "Sound volume boosted up to 300% (default 250%) with automatic standard playback fallback."
     ]
   },
   ar: {
-    dir: "rtl", started: "البدء", activeTime: "الوقت الفعلي", awakeLabel: "إبقاء الشاشة مضاءة", pointsLimit: "حد النقاط", custom: "مخصص",
+    dir: "rtl", started: "البدء", activeTime: "الوقت الفعلي", pointsLimit: "حد النقاط", custom: "مخصص",
     modeClassic: "فريقان", modeDoubleBlank: "دوبل بلان (4 لاعبين)", solo: "فردي",
     limit: n => `الحد: ${n}`, winner: "فائز!", addTitle: s => `نقاط — <span>${esc(s)}</span>`,
     signPlus: "+ إضافة نقاط", signMinus: "- خصم / عقوبة",
@@ -1012,21 +1039,21 @@ const UI = {
     stats: "إحصائيات المباراة", curGame: "المباراة الحالية", playsLogged: "عدد الإدخالات",
     margin: "فارق الصدارة", avg: s => `معدل ${s}`, startedAt: "وقت البدء",
     duration: "المدة الفعلية", biggest: "أعلى ضربة", biggestVal: (p, s) => `${p} • ${s}`,
-    settings: "الإعدادات", rules: "قواعد اللعب والنسخ الاحتياطي", lang: "اللغة", country: "البلد",
+    settings: "الإعدادات", rules: "قواعد اللعب والنسخ الاحتياطي", lang: "اللغة",
     limitInp: "حد النقاط", quickChipsInp: "الأزرار السريعة (4)", themeMode: "نمط المظهر",
     tCrimson: "DOOM Eternal — نيران الجحيم", tGreen: "برولي — طاقة كاملة", tGta6: "GTA 6 — فايس سيتي", tLight: "المظهر الكلاسيكي",
     bg: "خلفية المظهر", anim: "الرسوم المتحركة للخلفية", sound: "المؤثرات الصوتية", volume: "مستوى الصوت (حتى 300%)", testSound: "تجربة", haptic: "الاهتزاز اللمسي",
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد", releaseNotes: "عرض ملاحظات الإصدار",
-    copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث المحتوى من GitHub",
-    updateIdle: "تحقق من GitHub لوجود تحديثات محتوى أو APK.", updateChecking: "جاري التحقق...",
-    updateSyncing: "جاري تحميل المحتوى من GitHub...",
+    copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحميل مباشر للمجلد",
+    updateIdle: "تحقق من GitHub لتحميل جميع الملفات مباشرة في الكاش وإعادة التحميل.", updateChecking: "جاري التحقق...",
+    updateSyncingFile: (cur, tot, name) => `جاري التحميل (${cur}/${tot}): ${esc(name)}`,
     updateOk: v => `أنت على أحدث إصدار (${esc(v)}).`,
-    updateAvail: (v, n) => `يتوفر إصدار جديد <strong>${esc(v)}</strong>.${n ? ` — ${esc(n)}` : ""}`,
-    updateFail: "تعذر الوصول إلى GitHub.", checkUpdate: "فحص التحديث", syncContent: "تطبيق التحديث", download: "إصدار APK",
-    updateModalSyncBtn: "تحميل وتطبيق المحتوى", updateModalDownloadBtn: "تحميل APK",
+    updateAvail: (v, n) => `يتوفر إصدار جديد <strong>${esc(v)}</strong> للتحميل المباشر.${n ? `\n${esc(n)}` : ""}`,
+    updateFail: "تعذر الوصول إلى GitHub.", checkUpdate: "فحص التحديث", syncContent: "تحميل المجلد",
+    updateModalSyncBtn: "تحميل جميع ملفات المجلد",
     updateModalT: v => `ما الجديد في <span>${esc(v)}</span>`, forceBadge: "تحديث إجباري",
     forceT: v => `مطلوب التحديث إلى <span>${esc(v)}</span>`,
-    forceNotes: (g, n) => `نسختك متأخرة بـ ${g} إصدارات.${n ? `\n\n${n}` : ""}`,
+    forceNotes: (g, n) => `نسختك متأخرة بـ ${g} إصدارات. التحميل المباشر مطلوب.${n ? `\n\n${n}` : ""}`,
     later: "لاحقاً", appInfo: "معلومات التطبيق", about: "حول والتواصل",
     app: "التطبيق", author: "المطور", studio: "الاستوديو", version: "الإصدار",
     storage: "تخزين البيانات", offline: "محلي على الجهاز (بدون إنترنت)", openProfile: "فتح الحساب ↗",
@@ -1035,7 +1062,7 @@ const UI = {
     wLimit: n => `الحد: <strong>${n}</strong>`, wMargin: n => `الفارق: <strong>+${n}</strong>`, wTime: s => `الوقت: <strong>${s}</strong>`,
     backBoard: "العودة إلى لوحة النتائج",
     nav: ["اللعب", "السجل", "الشارات", "الإحصائيات", "الإعدادات"],
-    toastPaused: "تم إيقاف المؤقت", toastResumed: "تم استئناف المؤقت", toastWakeOn: "الشاشة ستبقى مضاءة", toastWakeOff: "تم إيقاف إبقاء الشاشة مضاءة",
+    toastPaused: "تم إيقاف المؤقت", toastResumed: "تم استئناف المؤقت",
     toastLimit: n => `تم ضبط الحد على ${n}`, toastChips: "تم تحديث الأزرار السريعة",
     toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} إلى ${s}`,
     toastUndone: (i, p, s) => `تراجع عن #${i} (${p} ${s})`,
@@ -1043,16 +1070,16 @@ const UI = {
     toastSaved: "تم حفظ المباراة تلقائياً في السجل", toastRematch: "تم الحفظ • بدأت مباراة الإعادة", toastCleared: "تم مسح السجل",
     toastCopied: "تم نسخ الملخص", toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
     toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل",
-    toastSynced: v => `تم تحديث المحتوى إلى ${v} — جاري إعادة التحميل`, toastSyncErr: "تعذر تحميل المحتوى البعيد",
+    toastSynced: (v, n) => `تم تحميل ${n} ملفات للإصدار ${v} — جاري إعادة التحميل`, toastSyncErr: "تعذر تحميل جميع ملفات المجلد",
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: [
-      "يفحص version.json على GitHub ويحمل index.html المحدث في الكاش دون إعادة بناء APK.",
+      "التحميل المباشر يجلب جميع الملفات من version.json (أو ملفات المجلد الافتراضية) إلى الكاش ويعيد التحميل.",
       "تشغيل ./sounds/Added.wav عند إضافة النقاط و ./sounds/Delete.mp3 عند حذف سطر نقاط و ./sounds/game-rached-2065.wav عند الفوز.",
       "رفع حد الصوت حتى 300% (الافتراضي 250%) مع تشغيل احتياطي تلقائي."
     ]
   },
   fr: {
-    dir: "ltr", started: "Début", activeTime: "Temps actif", awakeLabel: "Écran actif", pointsLimit: "Limite de points", custom: "Perso",
+    dir: "ltr", started: "Début", activeTime: "Temps actif", pointsLimit: "Limite de points", custom: "Perso",
     modeClassic: "2 Équipes", modeDoubleBlank: "Double Blanc (4 Solo)", solo: "SOLO",
     limit: n => `Limite : ${n}`, winner: "Gagnant !", addTitle: s => `Points — <span>${esc(s)}</span>`,
     signPlus: "+ Ajouter points", signMinus: "- Pénalité / Retirer",
@@ -1075,21 +1102,21 @@ const UI = {
     stats: "Statistiques", curGame: "Partie en cours", playsLogged: "Entrées validées",
     margin: "Écart de score", avg: s => `Moy. ${s}`, startedAt: "Heure de début",
     duration: "Durée active", biggest: "Meilleure action", biggestVal: (p, s) => `${p} • ${s}`,
-    settings: "Paramètres", rules: "Règles et sauvegarde", lang: "Langue", country: "Pays",
+    settings: "Paramètres", rules: "Règles et sauvegarde", lang: "Langue",
     limitInp: "Limite de points", quickChipsInp: "Boutons rapides (4)", themeMode: "Mode du thème",
     tCrimson: "DOOM Eternal — Enfer", tGreen: "DBS Broly — Pleine puissance", tGta6: "GTA 6 — Vice City", tLight: "Thème Classique",
     bg: "Arrière-plan du thème", anim: "Animations d'arrière-plan", sound: "Effets sonores", volume: "Volume (0–300%)", testSound: "Test", haptic: "Vibration haptique",
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés", releaseNotes: "Voir les notes de version",
-    copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour GitHub",
-    updateIdle: "Vérifier GitHub pour du contenu ou un APK plus récent.", updateChecking: "Vérification...",
-    updateSyncing: "Téléchargement depuis GitHub...",
+    copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour directe du dossier",
+    updateIdle: "Vérifier GitHub pour télécharger tous les fichiers directement en cache et recharger.", updateChecking: "Vérification...",
+    updateSyncingFile: (cur, tot, name) => `Téléchargement (${cur}/${tot}) : ${esc(name)}`,
     updateOk: v => `Vous utilisez la dernière version (${esc(v)}).`,
-    updateAvail: (v, n) => `Nouvelle version <strong>${esc(v)}</strong> disponible.${n ? ` — ${esc(n)}` : ""}`,
-    updateFail: "Impossible de joindre GitHub.", checkUpdate: "Vérifier", syncContent: "Appliquer", download: "APK Release",
-    updateModalSyncBtn: "Télécharger et appliquer", updateModalDownloadBtn: "Télécharger APK",
+    updateAvail: (v, n) => `Nouvelle version <strong>${esc(v)}</strong> prête pour téléchargement direct.${n ? `\n${esc(n)}` : ""}`,
+    updateFail: "Impossible de joindre GitHub.", checkUpdate: "Vérifier", syncContent: "Télécharger dossier",
+    updateModalSyncBtn: "Télécharger tout le dossier",
     updateModalT: v => `Nouveautés de <span>${esc(v)}</span>`, forceBadge: "Mise à jour requise",
     forceT: v => `Mise à jour vers <span>${esc(v)}</span> requise`,
-    forceNotes: (g, n) => `Votre version a ${g} versions de retard.${n ? `\n\n${n}` : ""}`,
+    forceNotes: (g, n) => `Votre version a ${g} versions de retard. Le téléchargement direct est requis.${n ? `\n\n${n}` : ""}`,
     later: "Plus tard", appInfo: "Informations", about: "À propos et contact",
     app: "Application", author: "Auteur", studio: "Studio", version: "Version",
     storage: "Stockage des données", offline: "Appareil local (Hors ligne)", openProfile: "Ouvrir le profil ↗",
@@ -1098,7 +1125,7 @@ const UI = {
     wLimit: n => `Limite : <strong>${n}</strong>`, wMargin: n => `Écart : <strong>+${n}</strong>`, wTime: s => `Temps : <strong>${s}</strong>`,
     backBoard: "Retour au tableau",
     nav: ["Jeu", "Historique", "Badges", "Stats", "Réglages"],
-    toastPaused: "Minuteur en pause", toastResumed: "Minuteur repris", toastWakeOn: "Écran maintenu actif", toastWakeOff: "Verrouillage écran normal",
+    toastPaused: "Minuteur en pause", toastResumed: "Minuteur repris",
     toastLimit: n => `Limite fixée à ${n}`, toastChips: "Boutons rapides mis à jour",
     toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} pour ${s}`,
     toastUndone: (i, p, s) => `Annulé #${i} (${p} ${s})`,
@@ -1106,10 +1133,10 @@ const UI = {
     toastSaved: "Match enregistré automatiquement", toastRematch: "Enregistré • Revanche lancée", toastCleared: "Historique effacé",
     toastCopied: "Résumé copié", toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
     toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour",
-    toastSynced: v => `Contenu mis à jour (${v}) — rechargement`, toastSyncErr: "Échec du téléchargement distant",
+    toastSynced: (v, n) => `${n} fichiers téléchargés pour ${v} — rechargement`, toastSyncErr: "Échec du téléchargement du dossier",
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: [
-      "Vérifie version.json sur GitHub et met en cache index.html sans reconstruire l'APK.",
+      "Le téléchargement direct récupère tous les fichiers de version.json (ou du dossier par défaut) en cache et recharge.",
       "Joue ./sounds/Added.wav lors de l'ajout de points, ./sounds/Delete.mp3 à la suppression d'une ligne et ./sounds/game-rached-2065.wav à la victoire.",
       "Volume jusqu'à 300% (défaut 250%) avec repli automatique."
     ]
@@ -1130,7 +1157,7 @@ const fmtDur = ms => {
 
 const initNow = new Date();
 const baseState = {
-  lang: "en", country: "DZ", gameMode: "classic", target: 100, quickChips: [...DEFAULT_CHIPS], theme: "crimson",
+  lang: "en", gameMode: "classic", target: 100, quickChips: [...DEFAULT_CHIPS], theme: "crimson",
   bgEnabled: true, animEnabled: true, soundEnabled: true, soundVolume: 250, hapticEnabled: true,
   nameA: "Team A", nameB: "Team B", soloNames: ["Player 1", "Player 2", "Player 3", "Player 4"],
   startedAt: fmtTime(initNow), startedDate: fmtDate(initNow),
@@ -1151,7 +1178,6 @@ function normalizeState(raw, fallback = baseState) {
   return {
     ...fallback, ...raw,
     lang: LANGUAGES.includes(raw.lang) ? raw.lang : fallback.lang,
-    country: COUNTRIES[raw.country] ? raw.country : fallback.country,
     gameMode: raw.gameMode === "double_blank" ? "double_blank" : "classic",
     target: Math.max(10, parseInt(raw.target, 10) || fallback.target || 100),
     quickChips: chips,
@@ -1173,7 +1199,7 @@ const state = (() => {
   }
 })();
 
-let openHistoryId = null, activeIdx = 0, pointSign = 1, toastTimer = null, lastTick = Date.now(), isVisible = document.visibilityState === "visible", remoteRelease = null, forcedUpdate = false, modeBusy = false, wakeSentinel = null, wakeWanted = false;
+let openHistoryId = null, activeIdx = 0, pointSign = 1, toastTimer = null, lastTick = Date.now(), isVisible = document.visibilityState === "visible", remoteRelease = null, forcedUpdate = false, modeBusy = false;
 let audioCtx = null, compressorNode = null;
 const mediaGains = {};
 
@@ -1329,37 +1355,6 @@ function shake(mode = "hit") {
   });
 }
 
-async function requestWake() {
-  if (!("wakeLock" in navigator)) return false;
-  try {
-    wakeSentinel = await navigator.wakeLock.request("screen");
-    wakeSentinel.addEventListener("release", () => { wakeSentinel = null; syncWakeUI(); });
-    return true;
-  } catch { return false; }
-}
-
-function syncWakeUI() {
-  const active = !!(wakeSentinel && !wakeSentinel.released);
-  $("wakeLockState").textContent = active ? t().on : t().off;
-  $("wakeLockPill").classList.toggle("awake-on", active);
-}
-
-window.toggleWakeLock = async () => {
-  feedback("tap");
-  if (wakeWanted || wakeSentinel) {
-    wakeWanted = false;
-    try { await wakeSentinel?.release(); } catch {}
-    wakeSentinel = null;
-    syncWakeUI();
-    showToast(t().toastWakeOff);
-  } else {
-    wakeWanted = true;
-    const ok = await requestWake();
-    syncWakeUI();
-    showToast(ok ? t().toastWakeOn : t().toastWakeOff);
-  }
-};
-
 function getNames() {
   if (isDouble()) {
     const defs = DEFAULT_SOLO_NAMES[state.lang] || DEFAULT_SOLO_NAMES.en;
@@ -1404,10 +1399,9 @@ window.toggleManualTimer = () => {
   showToast(state.timerPaused ? t().toastPaused : t().toastResumed);
 };
 
-document.addEventListener("visibilitychange", async () => {
+document.addEventListener("visibilitychange", () => {
   syncTimer();
   isVisible = document.visibilityState === "visible";
-  if (isVisible && wakeWanted && !wakeSentinel) { await requestWake(); syncWakeUI(); }
   save();
 });
 window.addEventListener("blur", () => { syncTimer(); isVisible = false; save(); });
@@ -1430,7 +1424,6 @@ function applyToggles() {
     b.classList.toggle("is-on", on);
   });
   syncVolumeUI();
-  syncWakeUI();
 }
 
 function bindToggle(id, prop, msgOn, msgOff, sound = "tap") {
@@ -1446,7 +1439,7 @@ function setTheme(name) {
   document.body.className = document.body.className.replace(/\btheme-\S+/g, "").trim();
   document.body.classList.add(`theme-${state.theme}`);
   $("themeSelect").value = state.theme;
-  $("themeBtn").style.color = { crimson: "#ff2a2a", green: "#39ff68", gta6: "#ff2d95", light: "#18181b" }[state.theme];
+  $("themeBtn").style.color = { crimson: "#ff2a2a", green: "#35f564", gta6: "#ff2d95", light: "#16181d" }[state.theme];
   $("brandMark").textContent = { crimson: "DOOM ETERNAL • HELLFIRE", green: "DBS BROLY • FULL POWER", gta6: "LEONIDA • VICE CITY", light: "KM STUDIO" }[state.theme];
   $("winnerBadgeText").textContent = { crimson: "Glory Kill • DOOM", green: "Limit Breaker • Broly", gta6: "Mission Passed", light: t().victory }[state.theme];
   applyToggles(); save();
@@ -1473,7 +1466,7 @@ function applyLang() {
   $("langFlagBadge").textContent = LANG_FLAGS[state.lang];
 
   const textMap = {
-    startedLabel: d.started, activeTimeLabel: d.activeTime, awakeLabel: d.awakeLabel, pointsLimitLabel: d.pointsLimit,
+    startedLabel: d.started, activeTimeLabel: d.activeTime, pointsLimitLabel: d.pointsLimit,
     btnModeClassic: d.modeClassic, btnModeDoubleBlank: d.modeDoubleBlank, scoreTableTitle: d.scoreTable,
     undoBtnText: d.undo, newMatchBtnText: d.newMatch,
     winnerRematchBtn: d.rematch, winnerNewMatchBtn: d.newMatch, historyTitle: d.history,
@@ -1481,15 +1474,14 @@ function applyLang() {
     achievementsHintLabel: d.achHint, statsTitle: d.stats, currentGameEyebrow: d.curGame,
     statPlaysLoggedLabel: d.playsLogged, statLeadMarginLabel: d.margin, statStartedAtLabel: d.startedAt,
     statDurationLabel: d.duration, statBiggestPlayLabel: d.biggest, settingsTitle: d.settings,
-    settingsEyebrow: d.rules, langSettingLabel: d.lang, countrySettingLabel: d.country,
+    settingsEyebrow: d.rules, langSettingLabel: d.lang,
     settingsLimitLabel: d.limitInp, quickChipsSettingLabel: d.quickChipsInp, settingsThemeLabel: d.themeMode,
     optThemeCrimson: d.tCrimson, optThemeGreen: d.tGreen, optThemeGta6: d.tGta6, optThemeLight: d.tLight,
     bgToggleLabel: d.bg, animToggleLabel: d.anim, soundToggleLabel: d.sound, volumeToggleLabel: d.volume,
     testSoundBtn: d.testSound, hapticToggleLabel: d.haptic, whatsNewCardTitle: d.whatsNew, openWhatsNewModalBtn: d.releaseNotes,
     copySummaryBtnText: d.copySummary, importJsonBtnText: d.importJson, exportJsonBtnText: d.exportJson,
     updateTitleLabel: d.updateTitle, updateStatusText: d.updateIdle, checkUpdateBtnText: d.checkUpdate,
-    syncContentBtnText: d.syncContent, downloadUpdateLinkText: d.download,
-    updateModalSyncBtn: d.updateModalSyncBtn, updateModalDownloadBtn: d.updateModalDownloadBtn, updateModalLaterBtn: d.later,
+    syncContentBtnText: d.syncContent, updateModalSyncBtn: d.updateModalSyncBtn, updateModalLaterBtn: d.later,
     aboutTitle: d.appInfo, aboutEyebrow: d.about, infoAppLabel: d.app, infoAuthorLabel: d.author,
     infoStudioLabel: d.studio, infoVersionLabel: d.version, infoStorageLabel: d.storage,
     infoStorageVal: d.offline, fbLink: d.openProfile, addPointsSubmitBtn: d.add, saveLimitBtn: d.save,
@@ -1504,10 +1496,6 @@ function applyLang() {
   $("shareModalTitle").innerHTML = d.shareModalT;
   $("settingsNotice").innerHTML = d.notice;
   ["navGame", "navHistory", "navBadges", "navStats", "navSettings"].forEach((id, i) => { $(id).textContent = d.nav[i]; });
-
-  $("countrySelect").innerHTML = Object.entries(COUNTRIES).map(([code, c]) => `<option value="${code}">${c.flag} ${esc(c.name[state.lang] || c.name.en)}</option>`).join("");
-  $("countrySelect").value = state.country;
-  $("countryFlagBadge").textContent = COUNTRIES[state.country].flag;
 
   const list = remoteRelease?.whatsNew?.[state.lang] || remoteRelease?.whatsNew?.en || d.notesList;
   $("whatsNewList").innerHTML = list.map(item => `<li>${esc(item)}</li>`).join("");
@@ -1666,7 +1654,7 @@ window.handleRename = (idx, val) => {
 };
 
 function renderCards(names, totals) {
-  const d = t(), grid = $("teamsGrid"), max = Math.max(...totals, 0), regions = COUNTRIES[state.country]?.regions || [];
+  const d = t(), grid = $("teamsGrid"), max = Math.max(...totals, 0);
   const focused = document.activeElement?.dataset?.cidx;
   if (grid.children.length !== names.length) {
     grid.innerHTML = names.map((name, i) => `
@@ -1688,7 +1676,7 @@ function renderCards(names, totals) {
     if (Number(focused) !== i) inp.value = isDouble() ? state.soloNames[i] : (i === 0 ? state.nameA : state.nameB);
     $(`tot_${i}`).textContent = score;
     $(`st_${i}`).textContent = score >= state.target ? d.winner : d.limit(state.target);
-    $(`reg_${i}`).textContent = score > 0 && score <= regions.length ? regions[score - 1] : "";
+    $(`reg_${i}`).textContent = score > 0 && score <= REGIONS_DZ.length ? REGIONS_DZ[score - 1] : "";
   });
 }
 
@@ -1985,34 +1973,62 @@ function resetMatchState(toastMsg) {
   showToast(toastMsg);
 }
 
+function resolveRemoteFileUrl(relPath, baseUrl) {
+  const cleanPath = String(relPath || "").replace(/^\.\//, "").replace(/^\/+/, "");
+  const cleanBase = /^https?:\/\//i.test(baseUrl || "")
+    ? (baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`)
+    : DEFAULT_REMOTE_BASE;
+  return new URL(cleanPath, cleanBase).href;
+}
+
 async function applyRemoteContent(verLabel) {
   const d = t();
   feedback("tap");
   save();
-  $("updateStatusText").textContent = d.updateSyncing;
-  const contentUrl = /^https?:\/\//i.test(remoteRelease?.contentUrl || "")
-    ? remoteRelease.contentUrl
-    : REMOTE_INDEX_URL;
-  try {
-    const res = await fetch(`${contentUrl}${contentUrl.includes("?") ? "&" : "?"}_=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("fetch failed");
-    const htmlText = await res.text();
-    if (!htmlText.includes("<!DOCTYPE html") && !htmlText.includes("<html")) throw new Error("invalid html");
 
-    if ("caches" in window) {
-      const cache = await caches.open("km-domino-v45");
-      const req = new Request("./index.html");
-      await cache.put(req, new Response(htmlText, {
-        status: 200,
-        headers: { "Content-Type": "text/html; charset=utf-8" }
-      }));
-      if (navigator.serviceWorker?.controller) {
-        navigator.serviceWorker.controller.postMessage({ type: "SKIP_WAITING" });
+  const filesToFetch = Array.isArray(remoteRelease?.files) && remoteRelease.files.length
+    ? [...new Set(["./index.html", ...remoteRelease.files])]
+    : [...FOLDER_FILES];
+
+  const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
+  const cache = ("caches" in window) ? await caches.open(CACHE_NAME) : null;
+  let downloadedCount = 0;
+
+  try {
+    for (let i = 0; i < filesToFetch.length; i++) {
+      const relPath = filesToFetch[i];
+      $("updateStatusText").innerHTML = d.updateSyncingFile(i + 1, filesToFetch.length, relPath);
+
+      const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
+      const bustUrl = `${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`;
+      const res = await fetch(bustUrl, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Failed: ${relPath}`);
+
+      const buf = await res.arrayBuffer();
+      if (!buf.byteLength) throw new Error(`Empty: ${relPath}`);
+
+      if (relPath.endsWith(".html")) {
+        const text = new TextDecoder().decode(buf);
+        if (!text.includes("<!DOCTYPE html") && !text.includes("<html")) {
+          throw new Error("Invalid index.html");
+        }
       }
+
+      if (cache) {
+        const headers = new Headers();
+        const ct = res.headers.get("content-type");
+        if (ct) headers.set("Content-Type", ct);
+        await cache.put(new Request(relPath), new Response(buf, { status: 200, headers }));
+      }
+      downloadedCount++;
+    }
+
+    if (navigator.serviceWorker?.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: "SKIP_WAITING" });
     }
 
     $("appUpdateModal").classList.remove("open");
-    showToast(d.toastSynced(verLabel || remoteRelease?.versionName || "latest"));
+    showToast(d.toastSynced(verLabel || remoteRelease?.versionName || "latest", downloadedCount));
     setTimeout(() => location.reload(), 650);
   } catch {
     $("updateStatusText").textContent = d.toastSyncErr;
@@ -2034,12 +2050,6 @@ async function checkUpdate(silent = false) {
       $("updateBadge").textContent = ver; $("updateBadge").classList.remove("ok");
       $("updateStatusText").innerHTML = d.updateAvail(ver, notes);
       $("syncContentBtn").style.display = "flex";
-      if (/^https?:\/\//i.test(data.downloadUrl || "")) {
-        $("downloadUpdateLink").href = data.downloadUrl;
-        $("updateModalDownloadBtn").href = data.downloadUrl;
-        $("downloadUpdateLink").style.display = "flex";
-        $("updateModalDownloadBtn").style.display = "flex";
-      }
       forcedUpdate = gap >= 5;
       $("updateModalBadge").textContent = forcedUpdate ? d.forceBadge : d.whatsNew;
       $("updateModalTitle").innerHTML = forcedUpdate ? d.forceT(ver) : d.updateModalT(ver);
@@ -2052,7 +2062,6 @@ async function checkUpdate(silent = false) {
       $("updateBadge").textContent = ver; $("updateBadge").classList.add("ok");
       $("updateStatusText").textContent = d.updateOk(ver);
       $("syncContentBtn").style.display = "none";
-      $("downloadUpdateLink").style.display = "none";
       if (!silent) showToast(d.toastUpToDate);
     }
   } catch {
@@ -2144,7 +2153,6 @@ $("testSoundBtn").addEventListener("click", () => {
 });
 
 $("langSelect").addEventListener("change", e => { state.lang = e.target.value; applyLang(); render(); feedback("tap"); });
-$("countrySelect").addEventListener("change", e => { state.country = e.target.value; $("countryFlagBadge").textContent = COUNTRIES[state.country].flag; render(); feedback("tap"); });
 $("themeBtn").addEventListener("click", () => {
   const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
   setTheme(next); feedback("tap");
