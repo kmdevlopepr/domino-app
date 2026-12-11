@@ -1,0 +1,37 @@
+{
+  "versionCode": 46,
+  "versionName": "v4.6",
+  "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/github/",
+  "files": [
+    "./index.html",
+    "./sw.js",
+    "./fonts/pricedown.otf",
+    "./fonts/pricedown.ttf",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav"
+  ],
+  "notes": {
+    "en": "v4.6 direct folder update: polished App Information card, alignment fixes, and direct cache download.",
+    "ar": "تحديث مباشر v4.6 للمجلد: تحسين بطاقة معلومات التطبيق، إصلاح المحاذاة، وتحميل مباشر إلى الكاش.",
+    "fr": "Mise à jour directe v4.6 : carte Infos améliorée, alignement corrigé et téléchargement direct en cache."
+  },
+  "whatsNew": {
+    "en": [
+      "Upgraded App Information card with studio header, offline badge, and creator tag.",
+      "Direct folder download fetches all files into cache and reloads without APK links.",
+      "Patch notes and update status aligned cleanly with align-items across LTR and RTL."
+    ],
+    "ar": [
+      "تحسين بطاقة معلومات التطبيق مع رأس الاستوديو وشارة الجاهزية دون إنترنت.",
+      "التحميل المباشر يجلب جميع الملفات إلى الكاش ويعيد التحميل بدون روابط APK.",
+      "محاذاة ملاحظات التحديث وحالة التحميل عبر align-items للاتجاهين."
+    ],
+    "fr": [
+      "Carte Infos améliorée avec en-tête studio, badge hors ligne et tag créateur.",
+      "Téléchargement direct des fichiers en cache et rechargement sans liens APK.",
+      "Notes de version et statut alignés via align-items en LTR et RTL."
+    ]
+  }
+}
