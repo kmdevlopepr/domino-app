@@ -1,6 +1,6 @@
 {
-  "versionCode": 46,
-  "versionName": "v4.6",
+  "versionCode": 46.1,
+  "versionName": "v4.6.1",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
@@ -13,23 +13,23 @@
     "./sounds/game-rached-2065.wav"
   ],
   "notes": {
-    "en": "v4.6 direct folder update: polished App Information card, alignment fixes, and direct cache download.",
-    "ar": "تحديث مباشر v4.6 للمجلد: تحسين بطاقة معلومات التطبيق، إصلاح المحاذاة، وتحميل مباشر إلى الكاش.",
-    "fr": "Mise à jour directe v4.6 : carte Infos améliorée, alignement corrigé et téléchargement direct en cache."
+    "en": "Refined Classic Theme, direct folder cache downloads without APK links, and aligned update notes.",
+    "ar": "تحسين المظهر الكلاسيكي، تحميل مباشر للمجلد في الكاش بدون روابط APK، ومحاذاة ملاحظات التحديث.",
+    "fr": "Thème Classique affiné, téléchargement direct en cache sans liens APK et notes alignées."
   },
   "whatsNew": {
     "en": [
-      "Upgraded App Information card with studio header, offline badge, and creator tag.",
+      "Refined Classic Theme with clean light surfaces, subtle borders, and uncluttered scoreboard typography.",
       "Direct folder download fetches all files into cache and reloads without APK links.",
       "Patch notes and update status aligned cleanly with align-items across LTR and RTL."
     ],
     "ar": [
-      "تحسين بطاقة معلومات التطبيق مع رأس الاستوديو وشارة الجاهزية دون إنترنت.",
+      "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط أوضح للوحة النتائج.",
       "التحميل المباشر يجلب جميع الملفات إلى الكاش ويعيد التحميل بدون روابط APK.",
       "محاذاة ملاحظات التحديث وحالة التحميل عبر align-items للاتجاهين."
     ],
     "fr": [
-      "Carte Infos améliorée avec en-tête studio, badge hors ligne et tag créateur.",
+      "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible.",
       "Téléchargement direct des fichiers en cache et rechargement sans liens APK.",
       "Notes de version et statut alignés via align-items en LTR et RTL."
     ]
