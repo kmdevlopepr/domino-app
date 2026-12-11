@@ -378,7 +378,37 @@ body.theme-gta6 .toggle-chip.is-on { color: #fff; }
 .info-label { color: var(--muted); font-size: 13px; font-weight: 600; text-align: start; }
 .info-val { color: var(--text); font-size: 13px; font-weight: 800; text-align: end; }
 .info-val.accent { color: var(--orange); }
-.social-link { color: var(--orange); font-size: 13px; font-weight: 800; padding: 5px 10px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); }
+.info-val.creator-pill {
+  color: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel2));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding: 4px 10px; border-radius: 999px; font-size: 12px;
+}
+
+.about-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 16px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, var(--panel2)), var(--panel2));
+}
+.about-studio-badge {
+  font-family: var(--gta-font); font-size: 16px; letter-spacing: 1px;
+  color: var(--text); font-weight: 900;
+}
+html[dir="rtl"] .about-studio-badge { font-family: var(--ar-font); letter-spacing: 0; font-size: 14px; }
+.about-status-pill {
+  font-size: 10.5px; font-weight: 850; padding: 4px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+  color: var(--green); white-space: nowrap;
+}
+.social-link {
+  color: var(--orange); font-size: 12.5px; font-weight: 800;
+  padding: 6px 11px; border-radius: 10px;
+  background: var(--panel2); border: 1px solid var(--line);
+  transition: transform .14s ease, border-color .14s ease, color .14s ease;
+}
+.social-link:active { transform: scale(.96); border-color: var(--accent); color: var(--accent-soft); }
+
 .backup-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
 .backup-actions .btn { min-height: 46px; font-size: 12px; padding: 10px 8px; }
 
@@ -748,11 +778,15 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
       <span class="eyebrow" id="aboutEyebrow">About &amp; Contact</span>
     </div>
     <div class="card">
+      <div class="about-card-head">
+        <span class="about-studio-badge" id="aboutStudioTag">KM STUDIO</span>
+        <span class="about-status-pill" id="aboutStatusPill">v4.5 • Offline Ready</span>
+      </div>
       <div class="field-group">
         <div class="field-row"><span class="info-label" id="infoAppLabel">Application</span><span class="info-val">KM STUDIO — Domino</span></div>
-        <div class="field-row"><span class="info-label" id="infoAuthorLabel">Author</span><span class="info-val accent">Khaled Mokdad</span></div>
+        <div class="field-row"><span class="info-label" id="infoAuthorLabel">Author</span><span class="info-val creator-pill">Khaled Mokdad</span></div>
         <div class="field-row"><span class="info-label" id="infoStudioLabel">Studio</span><span class="info-val">KM STUDIO</span></div>
-        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val">v4.5</span></div>
+        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val accent">v4.5</span></div>
         <div class="field-row"><span class="info-label" id="infoStorageLabel">Data Storage</span><span class="info-val" id="infoStorageVal">Local Device (Offline)</span></div>
         <div class="field-row"><span class="info-label">Facebook</span><a class="social-link" id="fbLink" href="https://www.facebook.com/share/1RCsq4Z2qn/" target="_blank" rel="noopener noreferrer">Open Profile ↗</a></div>
         <div class="field-row"><span class="info-label">WhatsApp</span><a class="social-link" href="https://wa.me/213655919446" target="_blank" rel="noopener noreferrer">+213 655 91 94 46 ↗</a></div>
@@ -992,6 +1026,7 @@ const UI = {
     forceT: v => `Update to <span>${esc(v)}</span> Required`,
     forceNotes: (g, n) => `Your app is ${g} versions behind. Direct download is required.${n ? `\n\n${n}` : ""}`,
     later: "Maybe Later", appInfo: "App Information", about: "About & Contact",
+    aboutPill: `${APP_VERSION_NAME} • Offline Ready`,
     app: "Application", author: "Author", studio: "Studio", version: "Version",
     storage: "Data Storage", offline: "Local Device (Offline)", openProfile: "Open Profile ↗",
     notice: "Double-tap any card to open the add score popup. Uses ./sounds/Added.wav on score add/Apply, ./sounds/Points.wav while typing in inputs, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.",
@@ -1055,6 +1090,7 @@ const UI = {
     forceT: v => `مطلوب التحديث إلى <span>${esc(v)}</span>`,
     forceNotes: (g, n) => `نسختك متأخرة بـ ${g} إصدارات. التحميل المباشر مطلوب.${n ? `\n\n${n}` : ""}`,
     later: "لاحقاً", appInfo: "معلومات التطبيق", about: "حول والتواصل",
+    aboutPill: `${APP_VERSION_NAME} • جاهز دون إنترنت`,
     app: "التطبيق", author: "المطور", studio: "الاستوديو", version: "الإصدار",
     storage: "تخزين البيانات", offline: "محلي على الجهاز (بدون إنترنت)", openProfile: "فتح الحساب ↗",
     notice: "انقر مرتين على البطاقة لفتح نافذة إضافة النقاط. يشغّل ./sounds/Added.wav عند الإضافة أو التطبيق، و ./sounds/Points.wav أثناء الكتابة، و ./sounds/Delete.mp3 عند حذف سطر نقاط، و ./sounds/game-rached-2065.wav عند الفوز.",
@@ -1118,6 +1154,7 @@ const UI = {
     forceT: v => `Mise à jour vers <span>${esc(v)}</span> requise`,
     forceNotes: (g, n) => `Votre version a ${g} versions de retard. Le téléchargement direct est requis.${n ? `\n\n${n}` : ""}`,
     later: "Plus tard", appInfo: "Informations", about: "À propos et contact",
+    aboutPill: `${APP_VERSION_NAME} • Prêt hors ligne`,
     app: "Application", author: "Auteur", studio: "Studio", version: "Version",
     storage: "Stockage des données", offline: "Appareil local (Hors ligne)", openProfile: "Ouvrir le profil ↗",
     notice: "Double-cliquez sur une carte pour ouvrir la fenêtre d'ajout de points. Joue ./sounds/Added.wav à l'ajout/Appliquer, ./sounds/Points.wav pendant la saisie, ./sounds/Delete.mp3 à la suppression d'une ligne et ./sounds/game-rached-2065.wav à la victoire.",
@@ -1482,7 +1519,8 @@ function applyLang() {
     copySummaryBtnText: d.copySummary, importJsonBtnText: d.importJson, exportJsonBtnText: d.exportJson,
     updateTitleLabel: d.updateTitle, updateStatusText: d.updateIdle, checkUpdateBtnText: d.checkUpdate,
     syncContentBtnText: d.syncContent, updateModalSyncBtn: d.updateModalSyncBtn, updateModalLaterBtn: d.later,
-    aboutTitle: d.appInfo, aboutEyebrow: d.about, infoAppLabel: d.app, infoAuthorLabel: d.author,
+    aboutTitle: d.appInfo, aboutEyebrow: d.about, aboutStatusPill: d.aboutPill,
+    infoAppLabel: d.app, infoAuthorLabel: d.author,
     infoStudioLabel: d.studio, infoVersionLabel: d.version, infoStorageLabel: d.storage,
     infoStorageVal: d.offline, fbLink: d.openProfile, addPointsSubmitBtn: d.add, saveLimitBtn: d.save,
     signPlusBtn: d.signPlus, signMinusBtn: d.signMinus, downloadShareCardBtn: d.downloadPic
@@ -2195,4 +2233,4 @@ render();
 checkUpdate(true);
 </script>
 </body>
-</html>
+  </html>
