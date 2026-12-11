@@ -10,14 +10,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>KM STUDIO — Domino</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Noto+Sans+Arabic:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 @font-face {
   font-family: 'Pricedown';
   src: local('Pricedown'), local('Pricedown Bl'), local('Pricedown-Black'),
-       url('./fonts/pricedown.ttf') format('truetype');
+       url('./pricedown.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  src: local('Cairo'), url('./cairo.ttf') format('truetype');
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -271,26 +276,25 @@ body.anim-off .winner-modal-card.shake-win { animation: none !important; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
-html { scroll-behavior: smooth; overflow-y: auto; overscroll-behavior-y: auto; touch-action: pan-y; }
+html { scroll-behavior: smooth; overscroll-behavior: none; }
 body {
-  margin: 0; min-height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  overscroll-behavior-y: auto; touch-action: pan-y;
+  margin: 0; min-height: 100dvh; overscroll-behavior: none; touch-action: manipulation;
   user-select: none; -webkit-user-select: none;
   background-color: var(--bg); background-image: var(--page-bg);
   background-repeat: repeat; background-size: 240px 240px;
   font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
-  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom));
+  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) 0 68px;
   transition: background-color .2s ease, color .2s ease;
 }
 html[dir="rtl"] body { font-family: var(--ar-font); line-height: 1.45; }
 html[dir="rtl"] .team-name { text-align: right; }
 html[dir="rtl"] .info-val { text-align: left; }
 input, textarea { user-select: text; -webkit-user-select: text; }
-button, input, select { font: inherit; touch-action: manipulation; }
+button, input, select { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
-.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 10px 16px 24px; }
+.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 10px 16px 6px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .icon-btn {
   width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%;
@@ -357,7 +361,7 @@ body.theme-gta6 .mode-switch-btn.active { color: #fff; }
 .double-blank-flash.active { opacity: 1; }
 
 .page { display: none; animation: fade .16s ease; }
-.page.active { display: block; padding-bottom: 16px; }
+.page.active { display: block; }
 .section-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 2px 10px; }
 .section-head h2 { font-family: var(--gta-font); font-size: 20px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0; font-weight: 900; }
 html[dir="rtl"] .section-head h2 { font-family: var(--ar-font); letter-spacing: 0; text-transform: none; font-size: 16px; }
@@ -609,7 +613,7 @@ html[dir="rtl"] .winner-modal-title { font-family: var(--ar-font); font-size: 22
 .winner-pill { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
 .winner-pill strong { color: var(--text); font-weight: 850; }
 
-.toast { position: fixed; left: 50%; bottom: 76px; transform: translate3d(-50%,16px,0); max-width: min(92vw,520px); background: var(--panel); color: var(--text); border: 1px solid var(--accent); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast { position: fixed; left: 50%; bottom: 68px; transform: translate3d(-50%,16px,0); max-width: min(92vw,520px); background: var(--panel); color: var(--text); border: 1px solid var(--accent); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toast.show { opacity: 1; transform: translate3d(-50%,0,0); }
 
 .hist-item { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); margin-bottom: 10px; overflow: hidden; }
@@ -655,7 +659,7 @@ body.theme-light .chip-btn { font-family: Inter, var(--ar-font), system-ui, sans
 .share-canvas-wrap { margin: 12px 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel2); }
 .share-canvas-wrap canvas { width: 100%; height: auto; display: block; }
 
-.bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
+.bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); padding: 6px 8px 8px; background: var(--panel); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
 .nav-btn { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 4px 2px; transition: color .15s ease, transform .14s ease; }
 html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 .nav-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -898,7 +902,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="whatsnew-card">
       <div class="update-top">
         <span class="info-label" id="whatsNewCardTitle">What's New</span>
-        <span class="update-badge ok" id="whatsNewVersionBadge">v4.7</span>
+        <span class="update-badge ok" id="whatsNewVersionBadge">v4.8</span>
       </div>
       <ol class="whatsnew-list" id="whatsNewList"></ol>
       <button class="btn btn-secondary" id="openWhatsNewModalBtn" type="button">View Release Notes</button>
@@ -923,7 +927,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="update-box">
       <div class="update-top">
         <span class="info-label" id="updateTitleLabel">App Update</span>
-        <span class="update-badge" id="updateBadge">v4.7</span>
+        <span class="update-badge" id="updateBadge">v4.8</span>
       </div>
       <div class="update-status" id="updateStatusText">Check for updates to download and apply the latest version automatically.</div>
       <div class="update-progress-wrap" id="updateProgressWrap">
@@ -941,7 +945,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
           <span id="checkUpdateBtnText">Check Update</span>
         </button>
-        <button class="btn btn-primary" id="syncContentBtn" type="button" style="display:none">
+        <button class="btn btn-primary" id="syncContentBtn" type="button">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           <span id="syncContentBtnText">Download Update</span>
         </button>
@@ -955,13 +959,13 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="card">
       <div class="about-card-head">
         <span class="about-studio-badge" id="aboutStudioTag">KM STUDIO</span>
-        <span class="about-status-pill" id="aboutStatusPill">v4.7 • Offline Ready</span>
+        <span class="about-status-pill" id="aboutStatusPill">v4.8 • Offline Ready</span>
       </div>
       <div class="field-group">
         <div class="field-row"><span class="info-label" id="infoAppLabel">Application</span><span class="info-val">KM STUDIO — Domino</span></div>
         <div class="field-row"><span class="info-label" id="infoAuthorLabel">Author</span><span class="info-val creator-pill">Khaled Mokdad</span></div>
         <div class="field-row"><span class="info-label" id="infoStudioLabel">Studio</span><span class="info-val">KM STUDIO</span></div>
-        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val accent">v4.7</span></div>
+        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val accent">v4.8</span></div>
         <div class="field-row"><span class="info-label" id="infoStorageLabel">Data Storage</span><span class="info-val" id="infoStorageVal">Local Device (Offline)</span></div>
         <div class="field-row"><span class="info-label">Facebook</span><a class="social-link" id="fbLink" href="https://www.facebook.com/share/1RCsq4Z2qn/" target="_blank" rel="noopener noreferrer">Open Profile ↗</a></div>
         <div class="field-row"><span class="info-label">WhatsApp</span><a class="social-link" href="https://wa.me/213655919446" target="_blank" rel="noopener noreferrer">+213 655 91 94 46 ↗</a></div>
@@ -971,7 +975,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     </div>
 
     <div class="notice" id="settingsNotice">
-      Double-tap any card to open the add score popup. Uses ./sounds/Added.wav on score add/Apply, ./sounds/Points.wav while typing in inputs, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.
+      Double-tap any card to open the add score popup. Uses ./Added.wav on score add/Apply, ./Points.wav while typing in inputs, ./Delete.mp3 when deleting a score row, and ./game-rached-2065.wav on win.
     </div>
   </main>
 </div>
@@ -997,7 +1001,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
   <div class="modal-card winner-modal-card" id="updateModalCard">
     <div class="winner-trophy" id="updateModalIcon">🚀</div>
     <div class="winner-badge" id="updateModalBadge">What's New</div>
-    <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v4.7</span></h2>
+    <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v4.8</span></h2>
     <div class="update-notes-box" id="updateModalNotes"></div>
     <div class="modal-actions">
       <button class="btn btn-primary full" id="updateModalSyncBtn" type="button">Download Update</button>
@@ -1063,10 +1067,10 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 <div class="double-blank-flash" id="doubleBlankFlash"></div>
 <div class="toast" id="toast"></div>
 
-<audio id="audioAdd" src="./sounds/Added.wav" preload="auto"></audio>
-<audio id="audioType" src="./sounds/Points.wav" preload="auto"></audio>
-<audio id="audioDelete" src="./sounds/Delete.mp3" preload="auto"></audio>
-<audio id="audioWin" src="./sounds/game-rached-2065.wav" preload="auto"></audio>
+<audio id="audioAdd" src="./Added.wav" preload="auto"></audio>
+<audio id="audioType" src="./Points.wav" preload="auto"></audio>
+<audio id="audioDelete" src="./Delete.mp3" preload="auto"></audio>
+<audio id="audioWin" src="./game-rached-2065.wav" preload="auto"></audio>
 
 <nav class="bottom-nav">
   <button class="nav-btn active" data-target="game" type="button">
@@ -1092,41 +1096,47 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <span id="navStats">Stats</span>
   </button>
   <button class="nav-btn" data-target="settings" type="button">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
     <span id="navSettings">Settings</span>
   </button>
 </nav>
 
 <script>
-const STORAGE_KEY = "km_domino_app_v47";
+const STORAGE_KEY = "km_domino_app_v48";
 const APPLIED_UPDATE_KEY = "km_domino_applied_ver_code";
-const CACHE_NAME = "km-domino-v47";
+const CACHE_NAME = "km-domino-v48";
 const THEMES = ["crimson", "green", "gta6", "cyber", "light"];
 const LANGUAGES = ["en", "ar", "fr"];
 const LANG_FLAGS = { en: "🇺🇸", ar: "🇩🇿", fr: "🇫🇷" };
-const APP_VERSION_NAME = "v4.7";
-const APP_VERSION_CODE = 47;
+const APP_VERSION_NAME = "v4.8";
+const APP_VERSION_CODE = 48;
 const VERSION_URLS = [
   "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/version.json",
   "https://cdn.jsdelivr.net/gh/kmdevlopepr/domino-app@main/version.json"
 ];
 const DEFAULT_REMOTE_BASE = "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/";
+const OFFLINE_ASSETS = [
+  "./pricedown.ttf",
+  "./cairo.ttf",
+  "./Added.wav",
+  "./Points.wav",
+  "./Delete.mp3",
+  "./game-rached-2065.wav",
+  "./intro.mp4"
+];
 const FOLDER_FILES = [
+  "./app.html",
   "./index.html",
   "./sw.js",
-  "./fonts/pricedown.ttf",
-  "./sounds/Added.wav",
-  "./sounds/Points.wav",
-  "./sounds/Delete.mp3",
-  "./sounds/game-rached-2065.wav"
+  ...OFFLINE_ASSETS
 ];
 const DEFAULT_CHIPS = [5, 10, 15, 20];
 
 const AUDIO_SOURCES = {
-  add: "./sounds/Added.wav",
-  type: "./sounds/Points.wav",
-  delete: "./sounds/Delete.mp3",
-  win: "./sounds/game-rached-2065.wav"
+  add: "./Added.wav",
+  type: "./Points.wav",
+  delete: "./Delete.mp3",
+  win: "./game-rached-2065.wav"
 };
 
 const SVG_ICONS = {
@@ -1194,13 +1204,13 @@ const UI = {
     bg: "Theme Background", anim: "Background Animations", sound: "Sound Effects", volume: "Sound Volume (0–300%)", testSound: "Test", haptic: "Haptic Vibration",
     on: "ON", off: "OFF", whatsNew: "What's New", releaseNotes: "View Release Notes",
     copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
-    updateIdle: "Check for updates to download and apply the latest version automatically.",
+    updateIdle: "Check for updates or download offline assets for app.html.",
     updateChecking: "Checking for updates...",
-    updateDownloading: "Downloading and overwriting index.html...",
-    updateApplying: "Applying update...",
+    updateDownloading: "Downloading and overwriting app.html & offline assets...",
+    updateApplying: "Applying update and caching offline assets...",
     speedLabel: s => `Speed: ${s}`,
     etaLabel: s => `ETA: ${s}`,
-    updateOk: v => `You are on the latest version (${esc(v)}).`,
+    updateOk: v => `You are on the latest version (${esc(v)}). Download button can fetch/refresh offline assets anytime.`,
     updateAvail: (v, n) => `Update <strong>${esc(v)}</strong> is available.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "Could not reach update server.", checkUpdate: "Check Update", syncContent: "Download Update",
     updateModalSyncBtn: "Download Update",
@@ -1211,7 +1221,7 @@ const UI = {
     aboutPill: `${APP_VERSION_NAME} • Offline Ready`,
     app: "Application", author: "Author", studio: "Studio", version: "Version",
     storage: "Data Storage", offline: "Local Device (Offline)", openProfile: "Open Profile ↗",
-    notice: "Double-tap any card to open the add score popup. Uses ./sounds/Added.wav on score add/Apply, ./sounds/Points.wav while typing in inputs, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.",
+    notice: "Double-tap any card to open the add score popup. Uses ./Added.wav on score add/Apply, ./Points.wav while typing in inputs, ./Delete.mp3 when deleting a score row, and ./game-rached-2065.wav on win.",
     victory: "Match Victory", wins: s => `<span>${esc(s)}</span> Wins!`,
     wLimit: n => `Limit: <strong>${n}</strong>`, wMargin: n => `Margin: <strong>+${n}</strong>`, wTime: s => `Time: <strong>${s}</strong>`,
     backBoard: "Back to Scoreboard",
@@ -1224,12 +1234,12 @@ const UI = {
     toastSaved: "Match auto-saved to History", toastRematch: "Match saved • Rematch started", toastCleared: "History cleared",
     toastCopied: "Summary copied", toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
     toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date",
-    toastSynced: v => `Update ${v} applied`, toastSyncErr: "Update download failed",
+    toastSynced: v => `Update ${v} applied to app.html`, toastSyncErr: "Update download failed",
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: [
-      "Automatically fetches and overwrites index.html when applying an update.",
-      "Progress bar with download speed and estimated time replaces file names during updates.",
-      "Classic Theme refined with clean surfaces, crisp borders, and clear scoreboard typography."
+      "Version Bump (v4.8 / code 48) with updated storage and cache keys.",
+      "Direct ./ paths with FontFace and blob URL offline asset caching.",
+      "Targets ./app.html and keeps the download button ready to refresh offline assets."
     ]
   },
   ar: {
@@ -1252,7 +1262,7 @@ const UI = {
     tablePic: "صورة الجدول", shareModalT: "صورة <span>جدول المباراة</span>", downloadPic: "تحميل الصورة",
     badges: "المستوى والشارات", achTitle: "الإنجازات", achHint: "خبرة اللعب XP",
     nextXp: (c, n, l) => `${c} / ${n} XP للمستوى ${l}`, unlocked: "مفتوح",
-    secretT: "إنجاز سري", secretD: "تحدٍ مخفي — استمر باللعب.",
+    secretT: "إنجاز سري", secretD: "تحدٍ مخفي — استمر بالعب.",
     stats: "إحصائيات المباراة", curGame: "المباراة الحالية", playsLogged: "عدد الإدخالات",
     margin: "فارق الصدارة", avg: s => `معدل ${s}`, startedAt: "وقت البدء",
     duration: "المدة الفعلية", biggest: "أعلى ضربة", biggestVal: (p, s) => `${p} • ${s}`,
@@ -1262,13 +1272,13 @@ const UI = {
     bg: "خلفية المظهر", anim: "الرسوم المتحركة للخلفية", sound: "المؤثرات الصوتية", volume: "مستوى الصوت (حتى 300%)", testSound: "تجربة", haptic: "الاهتزاز اللمسي",
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد", releaseNotes: "عرض ملاحظات الإصدار",
     copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
-    updateIdle: "تحقق من التحديثات لتحميل وتطبيق أحدث إصدار تلقائياً.",
+    updateIdle: "تحقق من التحديثات أو حمّل ملفات الأوفلاين لـ app.html.",
     updateChecking: "جاري التحقق من التحديثات...",
-    updateDownloading: "جاري تحميل وتحديث index.html...",
-    updateApplying: "جاري تطبيق التحديث...",
+    updateDownloading: "جاري تحميل وتحديث app.html وملفات الأوفلاين...",
+    updateApplying: "جاري تطبيق التحديث وتخزين الملفات...",
     speedLabel: s => `السرعة: ${s}`,
     etaLabel: s => `الوقت المتبقي: ${s}`,
-    updateOk: v => `أنت على أحدث إصدار (${esc(v)}).`,
+    updateOk: v => `أنت على أحدث إصدار (${esc(v)}). يمكنك استخدام زر التحميل لتحديث ملفات الأوفلاين في أي وقت.`,
     updateAvail: (v, n) => `يتوفر تحديث <strong>${esc(v)}</strong>.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "تعذر الوصول إلى خادم التحديث.", checkUpdate: "فحص التحديث", syncContent: "تحميل التحديث",
     updateModalSyncBtn: "تحميل التحديث",
@@ -1279,7 +1289,7 @@ const UI = {
     aboutPill: `${APP_VERSION_NAME} • جاهز دون إنترنت`,
     app: "التطبيق", author: "المطور", studio: "الاستوديو", version: "الإصدار",
     storage: "تخزين البيانات", offline: "محلي على الجهاز (بدون إنترنت)", openProfile: "فتح الحساب ↗",
-    notice: "انقر مرتين على البطاقة لفتح نافذة إضافة النقاط. يشغّل ./sounds/Added.wav عند الإضافة أو التطبيق، و ./sounds/Points.wav أثناء الكتابة، و ./sounds/Delete.mp3 عند حذف سطر نقاط، و ./sounds/game-rached-2065.wav عند الفوز.",
+    notice: "انقر مرتين على البطاقة لفتح نافذة إضافة النقاط. يشغّل ./Added.wav عند الإضافة أو التطبيق، و ./Points.wav أثناء الكتابة، و ./Delete.mp3 عند حذف سطر نقاط، و ./game-rached-2065.wav عند الفوز.",
     victory: "نهاية المباراة", wins: s => `فاز <span>${esc(s)}</span>!`,
     wLimit: n => `الحد: <strong>${n}</strong>`, wMargin: n => `الفارق: <strong>+${n}</strong>`, wTime: s => `الوقت: <strong>${s}</strong>`,
     backBoard: "العودة إلى لوحة النتائج",
@@ -1292,12 +1302,12 @@ const UI = {
     toastSaved: "تم حفظ المباراة تلقائياً في السجل", toastRematch: "تم الحفظ • بدأت مباراة الإعادة", toastCleared: "تم مسح السجل",
     toastCopied: "تم نسخ الملخص", toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
     toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل",
-    toastSynced: v => `تم تطبيق التحديث ${v}`, toastSyncErr: "فشل تحميل التحديث",
+    toastSynced: v => `تم تطبيق التحديث ${v} على app.html`, toastSyncErr: "فشل تحميل التحديث",
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: [
-      "جلب واستبدال ملف index.html تلقائياً عند تطبيق التحديث.",
-      "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث.",
-      "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط واضحة."
+      "ترقية الإصدار إلى v4.8 (رمز 48) مع تحديث مفاتيح التخزين والكاش.",
+      "مسارات مباشرة ./ مع تخزين ملفات الأوفلاين وتحميلها عبر FontFace و blob URLs.",
+      "استهداف ./app.html وإبقاء زر التحميل متاحاً لتحديث ملفات الأوفلاين عند الطلب."
     ]
   },
   fr: {
@@ -1330,13 +1340,13 @@ const UI = {
     bg: "Arrière-plan du thème", anim: "Animations d'arrière-plan", sound: "Effets sonores", volume: "Volume (0–300%)", testSound: "Test", haptic: "Vibration haptique",
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés", releaseNotes: "Voir les notes de version",
     copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
-    updateIdle: "Vérifier les mises à jour pour télécharger et appliquer automatiquement.",
+    updateIdle: "Vérifier les mises à jour ou télécharger les ressources hors ligne pour app.html.",
     updateChecking: "Vérification des mises à jour...",
-    updateDownloading: "Téléchargement et écrasement de index.html...",
-    updateApplying: "Application de la mise à jour...",
+    updateDownloading: "Téléchargement et remplacement de app.html et des ressources...",
+    updateApplying: "Application de la mise à jour et mise en cache...",
     speedLabel: s => `Vitesse : ${s}`,
     etaLabel: s => `Temps restant : ${s}`,
-    updateOk: v => `Vous utilisez la dernière version (${esc(v)}).`,
+    updateOk: v => `Vous utilisez la dernière version (${esc(v)}). Le bouton de téléchargement reste disponible pour actualiser les ressources hors ligne.`,
     updateAvail: (v, n) => `Mise à jour <strong>${esc(v)}</strong> disponible.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "Impossible de joindre le serveur de mise à jour.", checkUpdate: "Vérifier", syncContent: "Télécharger la mise à jour",
     updateModalSyncBtn: "Télécharger la mise à jour",
@@ -1347,7 +1357,7 @@ const UI = {
     aboutPill: `${APP_VERSION_NAME} • Prêt hors ligne`,
     app: "Application", author: "Auteur", studio: "Studio", version: "Version",
     storage: "Stockage des données", offline: "Appareil local (Hors ligne)", openProfile: "Ouvrir le profil ↗",
-    notice: "Double-cliquez sur une carte pour ouvrir la fenêtre d'ajout de points. Joue ./sounds/Added.wav à l'ajout/Appliquer, ./sounds/Points.wav pendant la saisie, ./sounds/Delete.mp3 à la suppression d'une ligne et ./sounds/game-rached-2065.wav à la victoire.",
+    notice: "Double-cliquez sur une carte pour ouvrir la fenêtre d'ajout de points. Joue ./Added.wav à l'ajout/Appliquer, ./Points.wav pendant la saisie, ./Delete.mp3 à la suppression d'une ligne et ./game-rached-2065.wav à la victoire.",
     victory: "Victoire", wins: s => `<span>${esc(s)}</span> gagne !`,
     wLimit: n => `Limite : <strong>${n}</strong>`, wMargin: n => `Écart : <strong>+${n}</strong>`, wTime: s => `Temps : <strong>${s}</strong>`,
     backBoard: "Retour au tableau",
@@ -1360,12 +1370,12 @@ const UI = {
     toastSaved: "Match enregistré automatiquement", toastRematch: "Enregistré • Revanche lancée", toastCleared: "Historique effacé",
     toastCopied: "Résumé copié", toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
     toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour",
-    toastSynced: v => `Mise à jour ${v} appliquée`, toastSyncErr: "Échec du téléchargement de la mise à jour",
+    toastSynced: v => `Mise à jour ${v} appliquée sur app.html`, toastSyncErr: "Échec du téléchargement de la mise à jour",
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: [
-      "Récupère et remplace automatiquement index.html lors de la mise à jour.",
-      "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers.",
-      "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible."
+      "Passage à la version v4.8 (code 48) avec clés de stockage et de cache mises à jour.",
+      "Chemins directs ./ avec mise en cache hors ligne via FontFace et URL blob.",
+      "Cible ./app.html et conserve le bouton de téléchargement actif pour actualiser les ressources."
     ]
   }
 };
@@ -1443,6 +1453,96 @@ const state = (() => {
 let openHistoryId = null, activeIdx = 0, pointSign = 1, toastTimer = null, lastTick = Date.now(), isVisible = document.visibilityState === "visible", remoteRelease = null, forcedUpdate = false, modeBusy = false, isDownloadingUpdate = false;
 let audioCtx = null, compressorNode = null;
 const mediaGains = {};
+
+const offlineBlobUrls = {};
+const loadedFontFamilies = new Set();
+
+function getAssetMimeType(path) {
+  const clean = String(path || "").split("?")[0].toLowerCase();
+  if (clean.endsWith(".ttf")) return "font/ttf";
+  if (clean.endsWith(".wav")) return "audio/wav";
+  if (clean.endsWith(".mp3")) return "audio/mpeg";
+  if (clean.endsWith(".mp4")) return "video/mp4";
+  if (clean.endsWith(".html")) return "text/html; charset=utf-8";
+  if (clean.endsWith(".js")) return "application/javascript; charset=utf-8";
+  return "application/octet-stream";
+}
+
+function getAssetKey(path) {
+  return String(path || "").split("?")[0].replace(/^\.\//, "/").replace(/^(?!\/)/, "/");
+}
+
+function registerBlobUrl(path, blob) {
+  const key = getAssetKey(path);
+  if (offlineBlobUrls[key]) {
+    try { URL.revokeObjectURL(offlineBlobUrls[key]); } catch {}
+  }
+  const url = URL.createObjectURL(blob);
+  offlineBlobUrls[key] = url;
+  return url;
+}
+
+async function applyOfflineAsset(path, dataOrBlob) {
+  const key = getAssetKey(path);
+  const mime = getAssetMimeType(key);
+  const blob = dataOrBlob instanceof Blob
+    ? (dataOrBlob.type ? dataOrBlob : new Blob([dataOrBlob], { type: mime }))
+    : new Blob([dataOrBlob], { type: mime });
+  const blobUrl = registerBlobUrl(key, blob);
+
+  if (key.endsWith(".ttf")) {
+    const family = key.includes("cairo") ? "Cairo" : "Pricedown";
+    const fontKey = `${family}:${key}`;
+    if (!loadedFontFamilies.has(fontKey) && "FontFace" in window && document.fonts) {
+      try {
+        const face = new FontFace(family, `url(${blobUrl})`);
+        const loaded = await face.load();
+        document.fonts.add(loaded);
+        loadedFontFamilies.add(fontKey);
+      } catch {}
+    }
+  } else if (key.endsWith(".wav") || key.endsWith(".mp3")) {
+    const audioMap = {
+      "/Added.wav": { id: "audioAdd", type: "add" },
+      "/Points.wav": { id: "audioType", type: "type" },
+      "/Delete.mp3": { id: "audioDelete", type: "delete" },
+      "/game-rached-2065.wav": { id: "audioWin", type: "win" }
+    };
+    const meta = audioMap[key];
+    if (meta) {
+      AUDIO_SOURCES[meta.type] = blobUrl;
+      const el = $(meta.id);
+      if (el && el.src !== blobUrl) {
+        el.src = blobUrl;
+        try { el.load(); } catch {}
+      }
+    }
+  } else if (key.endsWith(".mp4")) {
+    document.querySelectorAll("video[data-offline-src='./intro.mp4'], video#introVideo").forEach(v => {
+      v.src = blobUrl;
+      try { v.load(); } catch {}
+    });
+  }
+
+  return blobUrl;
+}
+
+async function loadCachedOfflineAssets() {
+  if (!("caches" in window)) return;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    const paths = [...new Set([...OFFLINE_ASSETS, ...FOLDER_FILES])];
+    for (const relPath of paths) {
+      const match = await cache.match(relPath) || await cache.match(getAssetKey(relPath));
+      if (match) {
+        const buf = await match.arrayBuffer();
+        if (buf && buf.byteLength > 0) {
+          await applyOfflineAsset(relPath, buf);
+        }
+      }
+    }
+  } catch {}
+}
 
 function getAudioElement(type) {
   if (type === "win") return $("audioWin");
@@ -1524,7 +1624,9 @@ function playSound(type) {
 }
 
 function playFallbackClip(type, vol) {
-  const src = AUDIO_SOURCES[type] || "./sounds/Added.wav";
+  const rawSrc = AUDIO_SOURCES[type] || "./Added.wav";
+  const key = getAssetKey(rawSrc);
+  const src = offlineBlobUrls[key] || rawSrc;
   const clamped = Math.max(0, Math.min(1, vol));
   try {
     const clip = new Audio(src);
@@ -1645,8 +1747,8 @@ document.addEventListener("visibilitychange", () => {
   isVisible = document.visibilityState === "visible";
   save();
 });
-window.addEventListener("blur", () => { syncTimer(); isVisible = false; save(); });
-window.addEventListener("focus", () => { syncTimer(); isVisible = document.visibilityState === "visible"; });
+window.blur = () => { syncTimer(); isVisible = false; save(); };
+window.focus = () => { syncTimer(); isVisible = document.visibilityState === "visible"; };
 
 function syncVolumeUI() {
   const vol = Math.max(0, Math.min(300, Number(state.soundVolume) || 0));
@@ -1900,7 +2002,6 @@ window.handleRename = (idx, val) => {
 
 function renderCards(names, totals) {
   const d = t(), grid = $("teamsGrid"), max = Math.max(...totals, 0);
-  grid.classList.toggle("mode-double-blank", isDouble());
   const focused = document.activeElement?.dataset?.cidx;
   if (grid.children.length !== names.length) {
     grid.innerHTML = names.map((name, i) => `
@@ -1956,11 +2057,6 @@ function renderTable(names, plays, totals) {
   box.querySelectorAll("tbody tr[data-ridx]").forEach(tr => attachRowSwipe(tr, Number(tr.dataset.ridx)));
 }
 
-window.toggleHistoryItem = id => {
-  openHistoryId = openHistoryId === id ? null : id;
-  renderHistory();
-};
-
 function renderHistory() {
   const d = t(), list = $("historyList");
   $("historyCountLabel").textContent = d.matches(state.history.length);
@@ -1972,14 +2068,14 @@ function renderHistory() {
     const max = Math.max(...totals), winners = names.filter((_, i) => totals[i] === max);
     const winTxt = winners.length === 1 ? d.won(winners[0]) : d.draw;
     const head = dbl ? names.map((n, i) => `${esc(n)} <span>${totals[i]}</span>`).join(" • ") : `${esc(m.nameA)} <span>${m.totalA}</span> — <span>${m.totalB}</span> ${esc(m.nameB)}`;
-    return `<div class="hist-item ${open ? "open" : ""}"><div class="hist-head" onclick="toggleHistoryItem(${esc(JSON.stringify(m.id))})"><div><div class="hist-teams">${head}</div><div class="hist-sub">${esc(m.startedDate)}${m.duration ? ` • ${d.activeShort}: ${m.duration}` : ""} • ${esc(winTxt)}</div></div>${SVG_ICONS.chevron}</div><div class="hist-body">${
+    return `<div class="hist-item ${open ? "open" : ""}"><div class="hist-head" onclick="openHistoryId=openHistoryId==='${esc(m.id)}'?null:'${esc(m.id)}';renderHistory()"><div><div class="hist-teams">${head}</div><div class="hist-sub">${esc(m.startedDate)}${m.duration ? ` • ${d.activeShort}: ${m.duration}` : ""} • ${esc(winTxt)}</div></div>${SVG_ICONS.chevron}</div><div class="hist-body">${
       (m.rounds || []).length ? `<table class="hist-table"><thead><tr><th>#</th>${names.map(n => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${
         m.rounds.map((r, i) => {
           const vals = dbl ? (r.scores || [0, 0, 0, 0]) : [r.a || 0, r.b || 0];
           return `<tr class="${r.deleted ? "deleted-row" : ""}"><td>#${i + 1}</td>${vals.map(v => `<td>${r.deleted ? `0 (${d.deleted})` : (v > 0 ? `+${v}` : (v < 0 ? `${v}` : "—"))}</td>`).join("")}</tr>`;
         }).join("")
       }</tbody></table>` : `<div class="empty-note">${d.noEntries}</div>`
-    }<div class="hist-actions"><button class="mini-btn" type="button" onclick="openMatchPicture(${esc(JSON.stringify(m.id))},event)">${SVG_ICONS.picture}<span>${d.tablePic}</span></button><button class="mini-btn" type="button" onclick="copyMatch(${esc(JSON.stringify(m.id))},event)">${SVG_ICONS.copy}</button><button class="mini-btn danger" type="button" onclick="delMatch(${esc(JSON.stringify(m.id))},event)">${SVG_ICONS.trash}</button></div></div></div>`;
+    }<div class="hist-actions"><button class="mini-btn" type="button" onclick="openMatchPicture('${esc(m.id)}',event)">${SVG_ICONS.picture}<span>${d.tablePic}</span></button><button class="mini-btn" type="button" onclick="copyMatch('${esc(m.id)}',event)">${SVG_ICONS.copy}</button><button class="mini-btn danger" type="button" onclick="delMatch('${esc(m.id)}',event)">${SVG_ICONS.trash}</button></div></div></div>`;
   }).join("");
 }
 
@@ -2261,23 +2357,28 @@ function setUpdateProgressUI(pct, speedText, etaText) {
 }
 
 async function overwriteStoredIndexHtml(htmlText, baseUrl) {
-  const indexUrl = resolveRemoteFileUrl("./index.html", baseUrl);
-  const bustUrl = `${indexUrl}${indexUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
-  const res = await fetch(bustUrl, { cache: "no-store" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-  const latestHtml = htmlText || await res.text();
+  const targetUrl = resolveRemoteFileUrl("./app.html", baseUrl);
+  const bustUrl = `${targetUrl}${targetUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
+  let latestHtml = htmlText || "";
+  if (!latestHtml) {
+    const res = await fetch(bustUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    latestHtml = await res.text();
+  }
   if (!latestHtml || (!latestHtml.includes("<!DOCTYPE html") && !latestHtml.includes("<html"))) {
-    throw new Error("Invalid index.html");
+    throw new Error("Invalid app.html");
   }
 
   if (typeof window.writeLocalIndexFile === "function") {
-    await window.writeLocalIndexFile(latestHtml);
+    await window.writeLocalIndexFile(latestHtml, "./app.html");
+  }
+  if (typeof window.writeLocalAppFile === "function") {
+    await window.writeLocalAppFile(latestHtml);
   }
 
-  if ("caches" in window && /^https?:$/i.test(location.protocol)) {
+  if ("caches" in window) {
     const cache = await caches.open(CACHE_NAME);
-    await cache.put("./index.html", new Response(latestHtml, {
+    await cache.put("./app.html", new Response(latestHtml, {
       status: 200,
       headers: { "Content-Type": "text/html; charset=utf-8" }
     }));
@@ -2294,20 +2395,21 @@ async function applyRemoteContent(verLabel) {
   save();
 
   $("appUpdateModal").classList.remove("open");
-  $("syncContentBtn").style.display = "none";
+  $("syncContentBtn").disabled = true;
   $("checkUpdateBtn").disabled = true;
   $("updateStatusText").textContent = d.updateDownloading;
   setUpdateProgressUI(0, "0 KB/s", "--:--");
 
-  const filesToFetch = Array.isArray(remoteRelease?.files) && remoteRelease.files.length
-    ? [...new Set(["./index.html", ...remoteRelease.files])]
-    : [...FOLDER_FILES];
+  const releaseFiles = Array.isArray(remoteRelease?.files) && remoteRelease.files.length
+    ? remoteRelease.files.map(p => p === "./index.html" ? "./app.html" : p)
+    : [];
+  const filesToFetch = [...new Set(["./app.html", ...OFFLINE_ASSETS, ...releaseFiles, ...FOLDER_FILES])];
 
   const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
-  const cache = ("caches" in window && /^https?:$/i.test(location.protocol)) ? await caches.open(CACHE_NAME) : null;
+  const cache = ("caches" in window) ? await caches.open(CACHE_NAME) : null;
   const startTime = performance.now();
   let totalBytesDownloaded = 0;
-  let downloadedIndexHtmlText = "";
+  let downloadedAppHtmlText = "";
   const items = [];
 
   try {
@@ -2321,13 +2423,13 @@ async function applyRemoteContent(verLabel) {
       const buf = await res.arrayBuffer();
       if (!buf.byteLength) throw new Error("Empty file");
 
-      if (relPath === "./index.html" || relPath.endsWith("/index.html") || relPath.endsWith(".html")) {
+      if (relPath === "./app.html" || relPath.endsWith("/app.html") || relPath.endsWith(".html")) {
         const text = new TextDecoder().decode(buf);
         if (!text.includes("<!DOCTYPE html") && !text.includes("<html")) {
           throw new Error("Invalid HTML");
         }
-        if (relPath === "./index.html" || relPath.endsWith("/index.html")) {
-          downloadedIndexHtmlText = text;
+        if (relPath === "./app.html" || relPath.endsWith("/app.html")) {
+          downloadedAppHtmlText = text;
         }
       }
 
@@ -2361,7 +2463,11 @@ async function applyRemoteContent(verLabel) {
       }
     }
 
-    await overwriteStoredIndexHtml(downloadedIndexHtmlText, baseUrl);
+    for (const item of items) {
+      await applyOfflineAsset(item.relPath, item.buf);
+    }
+
+    await overwriteStoredIndexHtml(downloadedAppHtmlText, baseUrl);
 
     const appliedCode = Number(remoteRelease?.versionCode) || APP_VERSION_CODE;
     try { localStorage.setItem(APPLIED_UPDATE_KEY, String(appliedCode)); } catch {}
@@ -2375,22 +2481,20 @@ async function applyRemoteContent(verLabel) {
       }
     }
 
-    showToast(d.toastSynced(verLabel || remoteRelease?.versionName || APP_VERSION_NAME));
-    setTimeout(() => {
-      if (/^https?:$/i.test(location.protocol)) {
-        const nextUrl = new URL(location.href);
-        nextUrl.searchParams.set("v", String(appliedCode));
-        location.replace(nextUrl.toString());
-      } else {
-        location.reload();
-      }
-    }, 550);
+    const targetVer = verLabel || remoteRelease?.versionName || APP_VERSION_NAME;
+    showToast(d.toastSynced(targetVer));
+    isDownloadingUpdate = false;
+    $("checkUpdateBtn").disabled = false;
+    $("syncContentBtn").disabled = false;
+    $("syncContentBtn").style.display = "flex";
+    $("updateStatusText").textContent = d.updateOk(targetVer);
   } catch {
     isDownloadingUpdate = false;
     $("checkUpdateBtn").disabled = false;
+    $("syncContentBtn").disabled = false;
     $("updateProgressWrap").classList.remove("active");
     $("updateStatusText").textContent = d.toastSyncErr;
-    if (remoteRelease) $("syncContentBtn").style.display = "flex";
+    $("syncContentBtn").style.display = "flex";
     showToast(d.toastSyncErr);
   }
 }
@@ -2414,6 +2518,7 @@ async function checkUpdate(silent = false) {
       $("updateBadge").classList.remove("ok");
       $("updateStatusText").innerHTML = d.updateAvail(ver, notes);
       $("syncContentBtn").style.display = "flex";
+      $("syncContentBtn").disabled = false;
       forcedUpdate = gap >= 5;
       $("updateModalBadge").textContent = forcedUpdate ? d.forceBadge : d.whatsNew;
       $("updateModalTitle").innerHTML = forcedUpdate ? d.forceT(ver) : d.updateModalT(ver);
@@ -2427,10 +2532,13 @@ async function checkUpdate(silent = false) {
       $("updateBadge").textContent = APP_VERSION_NAME;
       $("updateBadge").classList.add("ok");
       $("updateStatusText").textContent = d.updateOk(APP_VERSION_NAME);
-      $("syncContentBtn").style.display = "none";
+      $("syncContentBtn").style.display = "flex";
+      $("syncContentBtn").disabled = false;
       if (!silent) showToast(d.toastUpToDate);
     }
   } catch (err) {
+    $("syncContentBtn").style.display = "flex";
+    $("syncContentBtn").disabled = false;
     if (!silent) $("updateStatusText").textContent = `${d.updateFail} (${err?.message || "Error"})`;
   }
 }
@@ -2549,7 +2657,6 @@ document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click
   document.querySelectorAll(".nav-btn, .page").forEach(el => el.classList.remove("active"));
   btn.classList.add("active");
   $(`page-${btn.dataset.target}`)?.classList.add("active");
-  window.scrollTo({ top: 0, behavior: "instant" });
 }));
 
 if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
@@ -2572,7 +2679,8 @@ setInterval(syncTimer, 1000);
 applyLang();
 setTheme(state.theme);
 render();
+loadCachedOfflineAssets();
 checkUpdate(true);
 </script>
 </body>
-  </html>
+                                   </html>
