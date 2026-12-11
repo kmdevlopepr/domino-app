@@ -1169,7 +1169,7 @@ const UI = {
     copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
     updateIdle: "Check for updates to download and apply the latest version automatically.",
     updateChecking: "Checking for updates...",
-    updateDownloading: "Downloading and applying update...",
+    updateDownloading: "Downloading and overwriting index.html...",
     updateApplying: "Applying update...",
     speedLabel: s => `Speed: ${s}`,
     etaLabel: s => `ETA: ${s}`,
@@ -1200,8 +1200,8 @@ const UI = {
     toastSynced: v => `Update ${v} applied`, toastSyncErr: "Update download failed",
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: [
+      "Automatically fetches and overwrites index.html when applying an update.",
       "Progress bar with download speed and estimated time replaces file names during updates.",
-      "Updates apply automatically and clear prompts once installed.",
       "Classic Theme refined with clean surfaces, crisp borders, and clear scoreboard typography."
     ]
   },
@@ -1237,7 +1237,7 @@ const UI = {
     copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
     updateIdle: "تحقق من التحديثات لتحميل وتطبيق أحدث إصدار تلقائياً.",
     updateChecking: "جاري التحقق من التحديثات...",
-    updateDownloading: "جاري تحميل وتطبيق التحديث...",
+    updateDownloading: "جاري تحميل وتحديث index.html...",
     updateApplying: "جاري تطبيق التحديث...",
     speedLabel: s => `السرعة: ${s}`,
     etaLabel: s => `الوقت المتبقي: ${s}`,
@@ -1268,8 +1268,8 @@ const UI = {
     toastSynced: v => `تم تطبيق التحديث ${v}`, toastSyncErr: "فشل تحميل التحديث",
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: [
+      "جلب واستبدال ملف index.html تلقائياً عند تطبيق التحديث.",
       "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث.",
-      "تطبيق التحديث تلقائياً وإخفاء نوافذ التحديث بعد التثبيت.",
       "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط واضحة."
     ]
   },
@@ -1305,7 +1305,7 @@ const UI = {
     copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
     updateIdle: "Vérifier les mises à jour pour télécharger et appliquer automatiquement.",
     updateChecking: "Vérification des mises à jour...",
-    updateDownloading: "Téléchargement et application de la mise à jour...",
+    updateDownloading: "Téléchargement et écrasement de index.html...",
     updateApplying: "Application de la mise à jour...",
     speedLabel: s => `Vitesse : ${s}`,
     etaLabel: s => `Temps restant : ${s}`,
@@ -1336,8 +1336,8 @@ const UI = {
     toastSynced: v => `Mise à jour ${v} appliquée`, toastSyncErr: "Échec du téléchargement de la mise à jour",
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: [
+      "Récupère et remplace automatiquement index.html lors de la mise à jour.",
       "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers.",
-      "Application automatique et fermeture des fenêtres de mise à jour après installation.",
       "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible."
     ]
   }
@@ -2227,6 +2227,32 @@ function setUpdateProgressUI(pct, speedText, etaText) {
   $("updateEtaLabel").textContent = t().etaLabel(etaText);
 }
 
+async function overwriteStoredIndexHtml(htmlText, baseUrl) {
+  const indexUrl = resolveRemoteFileUrl("./index.html", baseUrl);
+  const bustUrl = `${indexUrl}${indexUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
+  const res = await fetch(bustUrl, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  const latestHtml = htmlText || await res.text();
+  if (!latestHtml || (!latestHtml.includes("<!DOCTYPE html") && !latestHtml.includes("<html"))) {
+    throw new Error("Invalid index.html");
+  }
+
+  if (typeof window.writeLocalIndexFile === "function") {
+    await window.writeLocalIndexFile(latestHtml);
+  }
+
+  if ("caches" in window) {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put("./index.html", new Response(latestHtml, {
+      status: 200,
+      headers: { "Content-Type": "text/html; charset=utf-8" }
+    }));
+  }
+
+  return latestHtml;
+}
+
 async function applyRemoteContent(verLabel) {
   if (isDownloadingUpdate) return;
   const d = t();
@@ -2248,6 +2274,7 @@ async function applyRemoteContent(verLabel) {
   const cache = ("caches" in window) ? await caches.open(CACHE_NAME) : null;
   const startTime = performance.now();
   let totalBytesDownloaded = 0;
+  let downloadedIndexHtmlText = "";
   const items = [];
 
   try {
@@ -2261,10 +2288,13 @@ async function applyRemoteContent(verLabel) {
       const buf = await res.arrayBuffer();
       if (!buf.byteLength) throw new Error("Empty file");
 
-      if (relPath.endsWith(".html")) {
+      if (relPath === "./index.html" || relPath.endsWith("/index.html") || relPath.endsWith(".html")) {
         const text = new TextDecoder().decode(buf);
         if (!text.includes("<!DOCTYPE html") && !text.includes("<html")) {
           throw new Error("Invalid HTML");
+        }
+        if (relPath === "./index.html" || relPath.endsWith("/index.html")) {
+          downloadedIndexHtmlText = text;
         }
       }
 
@@ -2298,6 +2328,8 @@ async function applyRemoteContent(verLabel) {
       }
     }
 
+    await overwriteStoredIndexHtml(downloadedIndexHtmlText, baseUrl);
+
     const appliedCode = Number(remoteRelease?.versionCode) || APP_VERSION_CODE;
     try { localStorage.setItem(APPLIED_UPDATE_KEY, String(appliedCode)); } catch {}
     forcedUpdate = false;
@@ -2312,9 +2344,13 @@ async function applyRemoteContent(verLabel) {
 
     showToast(d.toastSynced(verLabel || remoteRelease?.versionName || APP_VERSION_NAME));
     setTimeout(() => {
-      const nextUrl = new URL(location.href);
-      nextUrl.searchParams.set("v", String(appliedCode));
-      location.replace(nextUrl.toString());
+      if (/^https?:$/i.test(location.protocol)) {
+        const nextUrl = new URL(location.href);
+        nextUrl.searchParams.set("v", String(appliedCode));
+        location.replace(nextUrl.toString());
+      } else {
+        location.reload();
+      }
     }, 550);
   } catch {
     isDownloadingUpdate = false;
