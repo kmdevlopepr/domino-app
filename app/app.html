@@ -16,15 +16,13 @@
 <style>
 @font-face {
   font-family: 'Pricedown';
-  src: url('./fonts/pricedown.ttf') format('truetype'),
-       local('Pricedown'), local('Pricedown Bl'), local('Pricedown-Black');
+  src: local('Pricedown'), local('Pricedown Bl'), local('Pricedown-Black'),
+       url('./fonts/pricedown.ttf') format('truetype');
   font-weight: 400 900;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
-</style>
-<style id="offlinePricedownStyle"></style>
-<style>
+
 :root {
   color-scheme: dark;
   --gta-font: 'Pricedown', Impact, 'Arial Black', sans-serif;
@@ -281,7 +279,7 @@ body {
   background-color: var(--bg); background-image: var(--page-bg);
   background-repeat: repeat; background-size: 240px 240px;
   font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
-  color: var(--text); padding: calc(12px + env(safe-area-inset-top)) 0 calc(64px + env(safe-area-inset-bottom));
+  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom));
   transition: background-color .2s ease, color .2s ease;
 }
 html[dir="rtl"] body { font-family: var(--ar-font); line-height: 1.45; }
@@ -292,7 +290,7 @@ button, input, select { font: inherit; touch-action: manipulation; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
-.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 8px 16px 8px; }
+.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 10px 16px 24px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .icon-btn {
   width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%;
@@ -359,7 +357,7 @@ body.theme-gta6 .mode-switch-btn.active { color: #fff; }
 .double-blank-flash.active { opacity: 1; }
 
 .page { display: none; animation: fade .16s ease; }
-.page.active { display: block; padding-bottom: 4px; }
+.page.active { display: block; padding-bottom: 16px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 2px 10px; }
 .section-head h2 { font-family: var(--gta-font); font-size: 20px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0; font-weight: 900; }
 html[dir="rtl"] .section-head h2 { font-family: var(--ar-font); letter-spacing: 0; text-transform: none; font-size: 16px; }
@@ -1198,8 +1196,8 @@ const UI = {
     copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
     updateIdle: "Check for updates to download and apply the latest version automatically.",
     updateChecking: "Checking for updates...",
-    updateDownloading: "Downloading update and offline Pricedown font...",
-    updateApplying: "Applying update and caching Pricedown font...",
+    updateDownloading: "Downloading and overwriting index.html...",
+    updateApplying: "Applying update...",
     speedLabel: s => `Speed: ${s}`,
     etaLabel: s => `ETA: ${s}`,
     updateOk: v => `You are on the latest version (${esc(v)}).`,
@@ -1226,12 +1224,12 @@ const UI = {
     toastSaved: "Match auto-saved to History", toastRematch: "Match saved • Rematch started", toastCleared: "History cleared",
     toastCopied: "Summary copied", toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
     toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date",
-    toastSynced: v => `Update ${v} applied (Pricedown ready offline)`, toastSyncErr: "Update download failed",
+    toastSynced: v => `Update ${v} applied`, toastSyncErr: "Update download failed",
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: [
       "Automatically fetches and overwrites index.html when applying an update.",
-      "Caches and loads Pricedown font offline immediately after download.",
-      "Progress bar with download speed and estimated time replaces file names during updates."
+      "Progress bar with download speed and estimated time replaces file names during updates.",
+      "Classic Theme refined with clean surfaces, crisp borders, and clear scoreboard typography."
     ]
   },
   ar: {
@@ -1266,8 +1264,8 @@ const UI = {
     copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
     updateIdle: "تحقق من التحديثات لتحميل وتطبيق أحدث إصدار تلقائياً.",
     updateChecking: "جاري التحقق من التحديثات...",
-    updateDownloading: "جاري تحميل التحديث وخط Pricedown للعمل دون إنترنت...",
-    updateApplying: "جاري تطبيق التحديث وتخزين خط Pricedown...",
+    updateDownloading: "جاري تحميل وتحديث index.html...",
+    updateApplying: "جاري تطبيق التحديث...",
     speedLabel: s => `السرعة: ${s}`,
     etaLabel: s => `الوقت المتبقي: ${s}`,
     updateOk: v => `أنت على أحدث إصدار (${esc(v)}).`,
@@ -1294,12 +1292,12 @@ const UI = {
     toastSaved: "تم حفظ المباراة تلقائياً في السجل", toastRematch: "تم الحفظ • بدأت مباراة الإعادة", toastCleared: "تم مسح السجل",
     toastCopied: "تم نسخ الملخص", toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
     toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل",
-    toastSynced: v => `تم تطبيق التحديث ${v} وتفعيل الخط دون إنترنت`, toastSyncErr: "فشل تحميل التحديث",
+    toastSynced: v => `تم تطبيق التحديث ${v}`, toastSyncErr: "فشل تحميل التحديث",
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: [
       "جلب واستبدال ملف index.html تلقائياً عند تطبيق التحديث.",
-      "حفظ وتشغيل خط Pricedown دون إنترنت مباشرة بعد التحميل.",
-      "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث."
+      "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث.",
+      "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط واضحة."
     ]
   },
   fr: {
@@ -1334,8 +1332,8 @@ const UI = {
     copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
     updateIdle: "Vérifier les mises à jour pour télécharger et appliquer automatiquement.",
     updateChecking: "Vérification des mises à jour...",
-    updateDownloading: "Téléchargement de la mise à jour et de la police Pricedown...",
-    updateApplying: "Application de la mise à jour et mise en cache de Pricedown...",
+    updateDownloading: "Téléchargement et écrasement de index.html...",
+    updateApplying: "Application de la mise à jour...",
     speedLabel: s => `Vitesse : ${s}`,
     etaLabel: s => `Temps restant : ${s}`,
     updateOk: v => `Vous utilisez la dernière version (${esc(v)}).`,
@@ -1343,7 +1341,7 @@ const UI = {
     updateFail: "Impossible de joindre le serveur de mise à jour.", checkUpdate: "Vérifier", syncContent: "Télécharger la mise à jour",
     updateModalSyncBtn: "Télécharger la mise à jour",
     updateModalT: v => `Nouveautés de <span>${esc(v)}</span>`, forceBadge: "Mise à jour requise",
-    forceT: v => `Mise à jour vers <span>${esc(v)}</span> requise",
+    forceT: v => `Mise à jour vers <span>${esc(v)}</span> requise`,
     forceNotes: (g, n) => `Votre version a ${g} versions de retard. Téléchargez la mise à jour pour continuer.${n ? `\n\n${n}` : ""}`,
     later: "Plus tard", appInfo: "Informations", about: "À propos et contact",
     aboutPill: `${APP_VERSION_NAME} • Prêt hors ligne`,
@@ -1362,12 +1360,12 @@ const UI = {
     toastSaved: "Match enregistré automatiquement", toastRematch: "Enregistré • Revanche lancée", toastCleared: "Historique effacé",
     toastCopied: "Résumé copié", toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
     toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour",
-    toastSynced: v => `Mise à jour ${v} appliquée (Pricedown hors ligne)`, toastSyncErr: "Échec du téléchargement de la mise à jour",
+    toastSynced: v => `Mise à jour ${v} appliquée`, toastSyncErr: "Échec du téléchargement de la mise à jour",
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: [
       "Récupère et remplace automatiquement index.html lors de la mise à jour.",
-      "Met en cache et active la police Pricedown hors ligne après téléchargement.",
-      "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers."
+      "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers.",
+      "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible."
     ]
   }
 };
@@ -1396,44 +1394,6 @@ function fmtEta(seconds) {
   const m = Math.floor(ceilSec / 60);
   const s = ceilSec % 60;
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
-let activePricedownBlobUrl = null;
-
-async function injectOfflinePricedownFromBuffer(buf) {
-  if (!buf || !buf.byteLength) return false;
-  try {
-    const blob = new Blob([buf], { type: "font/ttf" });
-    const blobUrl = URL.createObjectURL(blob);
-    const styleEl = $("offlinePricedownStyle");
-    if (styleEl) {
-      styleEl.textContent = `@font-face { font-family: 'Pricedown'; src: url('${blobUrl}') format('truetype'); font-weight: 400 900; font-style: normal; font-display: block; }`;
-    }
-    if (activePricedownBlobUrl) {
-      try { URL.revokeObjectURL(activePricedownBlobUrl); } catch {}
-    }
-    activePricedownBlobUrl = blobUrl;
-    if (document.fonts && typeof document.fonts.load === "function") {
-      await document.fonts.load('900 36px "Pricedown"').catch(() => {});
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-async function restoreOfflinePricedownFont() {
-  if (!("caches" in window)) return false;
-  try {
-    const cache = await caches.open(CACHE_NAME);
-    const cachedRes = await cache.match("./fonts/pricedown.ttf");
-    if (!cachedRes || !cachedRes.ok) return false;
-    const buf = await cachedRes.arrayBuffer();
-    if (!buf.byteLength) return false;
-    return await injectOfflinePricedownFromBuffer(buf);
-  } catch {
-    return false;
-  }
 }
 
 const initNow = new Date();
@@ -2334,7 +2294,7 @@ async function applyRemoteContent(verLabel) {
   setUpdateProgressUI(0, "0 KB/s", "--:--");
 
   const filesToFetch = Array.isArray(remoteRelease?.files) && remoteRelease.files.length
-    ? [...new Set(["./index.html", "./fonts/pricedown.ttf", ...remoteRelease.files])]
+    ? [...new Set(["./index.html", ...remoteRelease.files])]
     : [...FOLDER_FILES];
 
   const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
@@ -2342,7 +2302,6 @@ async function applyRemoteContent(verLabel) {
   const startTime = performance.now();
   let totalBytesDownloaded = 0;
   let downloadedIndexHtmlText = "";
-  let downloadedFontBuffer = null;
   const items = [];
 
   try {
@@ -2364,10 +2323,6 @@ async function applyRemoteContent(verLabel) {
         if (relPath === "./index.html" || relPath.endsWith("/index.html")) {
           downloadedIndexHtmlText = text;
         }
-      }
-
-      if (relPath === "./fonts/pricedown.ttf" || relPath.endsWith("/pricedown.ttf")) {
-        downloadedFontBuffer = buf.slice(0);
       }
 
       totalBytesDownloaded += buf.byteLength;
@@ -2396,13 +2351,8 @@ async function applyRemoteContent(verLabel) {
       for (const item of items) {
         const headers = new Headers();
         if (item.contentType) headers.set("Content-Type", item.contentType);
-        else if (item.relPath.endsWith(".ttf")) headers.set("Content-Type", "font/ttf");
         await cache.put(new Request(item.relPath), new Response(item.buf, { status: 200, headers }));
       }
-    }
-
-    if (downloadedFontBuffer) {
-      await injectOfflinePricedownFromBuffer(downloadedFontBuffer);
     }
 
     await overwriteStoredIndexHtml(downloadedIndexHtmlText, baseUrl);
@@ -2599,7 +2549,6 @@ document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click
 if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
   let swReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    restoreOfflinePricedownFont().catch(() => {});
     if (swReloaded || isDownloadingUpdate) return;
     swReloaded = true;
     location.reload();
@@ -2614,7 +2563,6 @@ if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
 }
 
 setInterval(syncTimer, 1000);
-restoreOfflinePricedownFont().catch(() => {});
 applyLang();
 setTheme(state.theme);
 render();
