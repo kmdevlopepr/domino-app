@@ -1,11 +1,21 @@
 {
   "versionCode": 46,
   "versionName": "v4.6",
-  "contentUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/index.html",
+  "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/github/",
   "downloadUrl": "https://github.com/kmdevlopepr/domino-app/releases/latest",
+  "files": [
+    "./index.html",
+    "./sw.js",
+    "./fonts/pricedown.otf",
+    "./fonts/pricedown.ttf",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav"
+  ],
   "notes": {
-    "en": "Updated UI and content from GitHub.",
-    "ar": "تم تحديث الواجهة والمحتوى من GitHub.",
-    "fr": "Interface et contenu mis à jour depuis GitHub."
+    "en": "Downloaded index.html, sw.js, fonts, and sounds from GitHub.",
+    "ar": "تم تحميل index.html و sw.js والخطوط والأصوات من GitHub.",
+    "fr": "Téléchargement de index.html, sw.js, polices et sons depuis GitHub."
   }
 }
