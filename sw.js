@@ -1,4 +1,4 @@
-const CACHE_NAME = "km-domino-v47";
+const CACHE_NAME = "km-domino-v48";
 const CORE_ASSETS = [
   "./",
   "./index.html",
