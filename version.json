@@ -1,6 +1,6 @@
 {
-  "versionCode": 46,
-  "versionName": "v4.6",
+  "versionCode": 47,
+  "versionName": "v4.7",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
@@ -10,5 +10,27 @@
     "./sounds/Points.wav",
     "./sounds/Delete.mp3",
     "./sounds/game-rached-2065.wav"
-  ]
+  ],
+  "notes": {
+    "en": "v4.7 release: progress bar with speed and ETA, automatic update apply, and refined Classic Theme.",
+    "ar": "إصدار v4.7: شريط تقدم مع السرعة والوقت المتبقي، تطبيق تلقائي للتحديث، وتحسين المظهر الكلاسيكي.",
+    "fr": "Version v4.7 : barre de progression avec vitesse et estimation, application auto et thème classique affiné."
+  },
+  "whatsNew": {
+    "en": [
+      "Progress bar with download speed and estimated time replaces file names during updates.",
+      "Updates apply automatically and clear prompts once installed.",
+      "Classic Theme refined with clean light surfaces, crisp borders, and clear scoreboard typography."
+    ],
+    "ar": [
+      "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث.",
+      "تطبيق التحديث تلقائياً وإخفاء نوافذ التحديث بعد التثبيت.",
+      "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط واضحة."
+    ],
+    "fr": [
+      "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers.",
+      "Application automatique et fermeture des fenêtres de mise à jour après installation.",
+      "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible."
+    ]
+  }
 }
