@@ -77,6 +77,19 @@ body.theme-gta6 {
   --shadow: 0 16px 34px rgba(7, 3, 15, 0.72);
 }
 
+body.theme-cyber {
+  --bg: #040b12; --panel: #091622; --panel2: #0e2133; --line: #1a3d5c;
+  --text: #eefaff; --muted: #8ec5dc; --accent: #00e5ff; --accent2: #0284c7;
+  --accent-soft: #7ef2ff; --orange: #38bdf8; --green: #2dd4bf;
+  --btn-fg: #03151e; --card-blur: 6px;
+  --card1-bg: linear-gradient(150deg, rgba(0, 229, 255, 0.22), rgba(2, 132, 199, 0.14) 52%, rgba(9, 22, 34, 0.9) 100%);
+  --card1-line: rgba(0, 229, 255, 0.5);
+  --card2-bg: linear-gradient(150deg, rgba(56, 189, 248, 0.18), rgba(14, 33, 51, 0.88) 65%, rgba(9, 22, 34, 0.92) 100%);
+  --card2-line: rgba(56, 189, 248, 0.45);
+  --btn2-bg: linear-gradient(135deg, #38bdf8, #0369a1); --btn2-fg: #041521;
+  --shadow: 0 16px 34px rgba(2, 10, 18, 0.75);
+}
+
 body.theme-light {
   color-scheme: light;
   --bg: #f4f5f7;
@@ -214,9 +227,11 @@ body.bg-off .theme-bg-layer { opacity: 0 !important; visibility: hidden !importa
 .doom-bg-layer { background: radial-gradient(circle at 50% 34%, rgba(255,123,28,0.24), rgba(255,42,42,0.14) 42%, #0b0506 78%); }
 .broly-bg-layer { background: radial-gradient(circle at 50% 28%, rgba(53,245,100,0.22), rgba(20,148,54,0.13) 40%, #051109 78%); }
 .gta6-bg-layer { background: radial-gradient(circle at 50% 24%, rgba(255,122,47,0.25), rgba(255,45,149,0.15) 36%, #0d0717 76%); }
+.cyber-bg-layer { background: radial-gradient(circle at 50% 26%, rgba(0,229,255,0.22), rgba(2,132,199,0.13) 40%, #040b12 78%); }
 body.theme-crimson:not(.bg-off) .doom-bg-layer,
 body.theme-green:not(.bg-off) .broly-bg-layer,
-body.theme-gta6:not(.bg-off) .gta6-bg-layer { opacity: 1; visibility: visible; }
+body.theme-gta6:not(.bg-off) .gta6-bg-layer,
+body.theme-cyber:not(.bg-off) .cyber-bg-layer { opacity: 1; visibility: visible; }
 
 .pulse-aura { animation: pulseAura 3.4s ease-in-out infinite; }
 .spin-cw { animation: spinRing 24s linear infinite; }
@@ -256,25 +271,26 @@ body.anim-off .winner-modal-card.shake-win { animation: none !important; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
-html { scroll-behavior: smooth; overscroll-behavior: none; }
+html { scroll-behavior: smooth; overflow-y: auto; overscroll-behavior-y: auto; touch-action: pan-y; }
 body {
-  margin: 0; min-height: 100dvh; overscroll-behavior: none; touch-action: manipulation;
+  margin: 0; min-height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto; touch-action: pan-y;
   user-select: none; -webkit-user-select: none;
   background-color: var(--bg); background-image: var(--page-bg);
   background-repeat: repeat; background-size: 240px 240px;
   font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
-  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) 0 68px;
+  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) 0 calc(96px + env(safe-area-inset-bottom));
   transition: background-color .2s ease, color .2s ease;
 }
 html[dir="rtl"] body { font-family: var(--ar-font); line-height: 1.45; }
 html[dir="rtl"] .team-name { text-align: right; }
 html[dir="rtl"] .info-val { text-align: left; }
 input, textarea { user-select: text; -webkit-user-select: text; }
-button, input, select { font: inherit; }
+button, input, select { font: inherit; touch-action: manipulation; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
-.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 10px 16px 6px; }
+.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 10px 16px 24px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .icon-btn {
   width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%;
@@ -285,7 +301,7 @@ a { color: inherit; text-decoration: none; }
 .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .brand { text-align: center; flex: 1; }
 .brand-mark { font-size: 10px; letter-spacing: 4px; color: var(--muted); font-weight: 800; }
-body.theme-crimson .brand-mark, body.theme-green .brand-mark, body.theme-gta6 .brand-mark { color: var(--orange); }
+body.theme-crimson .brand-mark, body.theme-green .brand-mark, body.theme-gta6 .brand-mark, body.theme-cyber .brand-mark { color: var(--orange); }
 html[dir="rtl"] .brand-mark { letter-spacing: 0; }
 .brand h1 {
   font-family: var(--gta-font); font-size: 36px; line-height: .95; margin: 3px 0 0;
@@ -341,7 +357,7 @@ body.theme-gta6 .mode-switch-btn.active { color: #fff; }
 .double-blank-flash.active { opacity: 1; }
 
 .page { display: none; animation: fade .16s ease; }
-.page.active { display: block; }
+.page.active { display: block; padding-bottom: 16px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 2px 10px; }
 .section-head h2 { font-family: var(--gta-font); font-size: 20px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0; font-weight: 900; }
 html[dir="rtl"] .section-head h2 { font-family: var(--ar-font); letter-spacing: 0; text-transform: none; font-size: 16px; }
@@ -593,7 +609,7 @@ html[dir="rtl"] .winner-modal-title { font-family: var(--ar-font); font-size: 22
 .winner-pill { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
 .winner-pill strong { color: var(--text); font-weight: 850; }
 
-.toast { position: fixed; left: 50%; bottom: 68px; transform: translate3d(-50%,16px,0); max-width: min(92vw,520px); background: var(--panel); color: var(--text); border: 1px solid var(--accent); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast { position: fixed; left: 50%; bottom: 76px; transform: translate3d(-50%,16px,0); max-width: min(92vw,520px); background: var(--panel); color: var(--text); border: 1px solid var(--accent); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toast.show { opacity: 1; transform: translate3d(-50%,0,0); }
 
 .hist-item { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); margin-bottom: 10px; overflow: hidden; }
@@ -639,7 +655,7 @@ body.theme-light .chip-btn { font-family: Inter, var(--ar-font), system-ui, sans
 .share-canvas-wrap { margin: 12px 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel2); }
 .share-canvas-wrap canvas { width: 100%; height: auto; display: block; }
 
-.bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); padding: 6px 8px 8px; background: var(--panel); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
+.bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
 .nav-btn { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 4px 2px; transition: color .15s ease, transform .14s ease; }
 html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 .nav-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -676,6 +692,16 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <rect x="0" y="545" width="430" height="3" fill="#00c2b8" opacity="0.55"/>
     <circle class="anim-part float-spark" cx="95" cy="220" r="5" fill="#ff2d95"/>
     <circle class="anim-part float-spark" cx="335" cy="240" r="4" fill="#ff7a2f"/>
+  </svg>
+</div>
+
+<div class="theme-bg-layer cyber-bg-layer" aria-hidden="true">
+  <svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
+    <circle class="anim-part pulse-aura" cx="215" cy="360" r="175" fill="#00e5ff" opacity="0.18"/>
+    <polygon class="anim-part spin-cw" points="215,175 360,360 215,545 70,360" fill="none" stroke="#00e5ff" stroke-opacity="0.25" stroke-width="2"/>
+    <circle class="anim-part spin-ccw" cx="215" cy="360" r="125" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.8" stroke-dasharray="10 8"/>
+    <circle class="anim-part float-spark" cx="105" cy="235" r="4.5" fill="#00e5ff"/>
+    <circle class="anim-part float-spark" cx="325" cy="255" r="4" fill="#38bdf8"/>
   </svg>
 </div>
 
@@ -850,6 +876,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
             <option value="crimson" id="optThemeCrimson">DOOM Eternal — Hellfire</option>
             <option value="green" id="optThemeGreen">DBS Broly — Full Power</option>
             <option value="gta6" id="optThemeGta6">GTA 6 — Vice City</option>
+            <option value="cyber" id="optThemeCyber">Cyber Neon — Grid</option>
             <option value="light" id="optThemeLight">Classic Theme</option>
           </select>
         </div>
@@ -1074,7 +1101,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 const STORAGE_KEY = "km_domino_app_v47";
 const APPLIED_UPDATE_KEY = "km_domino_applied_ver_code";
 const CACHE_NAME = "km-domino-v47";
-const THEMES = ["crimson", "green", "gta6", "light"];
+const THEMES = ["crimson", "green", "gta6", "cyber", "light"];
 const LANGUAGES = ["en", "ar", "fr"];
 const LANG_FLAGS = { en: "🇺🇸", ar: "🇩🇿", fr: "🇫🇷" };
 const APP_VERSION_NAME = "v4.7";
@@ -1163,7 +1190,7 @@ const UI = {
     duration: "Active Duration", biggest: "Biggest Play", biggestVal: (p, s) => `${p} • ${s}`,
     settings: "Settings", rules: "Game Rules & Backup", lang: "Language",
     limitInp: "Points Limit", quickChipsInp: "Quick Chips (4)", themeMode: "Theme Mode",
-    tCrimson: "DOOM Eternal — Hellfire", tGreen: "DBS Broly — Full Power", tGta6: "GTA 6 — Vice City", tLight: "Classic Theme",
+    tCrimson: "DOOM Eternal — Hellfire", tGreen: "DBS Broly — Full Power", tGta6: "GTA 6 — Vice City", tCyber: "Cyber Neon — Grid", tLight: "Classic Theme",
     bg: "Theme Background", anim: "Background Animations", sound: "Sound Effects", volume: "Sound Volume (0–300%)", testSound: "Test", haptic: "Haptic Vibration",
     on: "ON", off: "OFF", whatsNew: "What's New", releaseNotes: "View Release Notes",
     copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
@@ -1231,7 +1258,7 @@ const UI = {
     duration: "المدة الفعلية", biggest: "أعلى ضربة", biggestVal: (p, s) => `${p} • ${s}`,
     settings: "الإعدادات", rules: "قواعد اللعب والنسخ الاحتياطي", lang: "اللغة",
     limitInp: "حد النقاط", quickChipsInp: "الأزرار السريعة (4)", themeMode: "نمط المظهر",
-    tCrimson: "DOOM Eternal — نيران الجحيم", tGreen: "برولي — طاقة كاملة", tGta6: "GTA 6 — فايس سيتي", tLight: "المظهر الكلاسيكي",
+    tCrimson: "DOOM Eternal — نيران الجحيم", tGreen: "برولي — طاقة كاملة", tGta6: "GTA 6 — فايس سيتي", tCyber: "سايبر نيون — الشبكة", tLight: "المظهر الكلاسيكي",
     bg: "خلفية المظهر", anim: "الرسوم المتحركة للخلفية", sound: "المؤثرات الصوتية", volume: "مستوى الصوت (حتى 300%)", testSound: "تجربة", haptic: "الاهتزاز اللمسي",
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد", releaseNotes: "عرض ملاحظات الإصدار",
     copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
@@ -1299,7 +1326,7 @@ const UI = {
     duration: "Durée active", biggest: "Meilleure action", biggestVal: (p, s) => `${p} • ${s}`,
     settings: "Paramètres", rules: "Règles et sauvegarde", lang: "Langue",
     limitInp: "Limite de points", quickChipsInp: "Boutons rapides (4)", themeMode: "Mode du thème",
-    tCrimson: "DOOM Eternal — Enfer", tGreen: "DBS Broly — Pleine puissance", tGta6: "GTA 6 — Vice City", tLight: "Thème Classique",
+    tCrimson: "DOOM Eternal — Enfer", tGreen: "DBS Broly — Pleine puissance", tGta6: "GTA 6 — Vice City", tCyber: "Cyber Néon — Grille", tLight: "Thème Classique",
     bg: "Arrière-plan du thème", anim: "Animations d'arrière-plan", sound: "Effets sonores", volume: "Volume (0–300%)", testSound: "Test", haptic: "Vibration haptique",
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés", releaseNotes: "Voir les notes de version",
     copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
@@ -1653,9 +1680,9 @@ function setTheme(name) {
   document.body.className = document.body.className.replace(/\btheme-\S+/g, "").trim();
   document.body.classList.add(`theme-${state.theme}`);
   $("themeSelect").value = state.theme;
-  $("themeBtn").style.color = { crimson: "#ff2a2a", green: "#35f564", gta6: "#ff2d95", light: "#181a20" }[state.theme];
-  $("brandMark").textContent = { crimson: "DOOM ETERNAL • HELLFIRE", green: "DBS BROLY • FULL POWER", gta6: "LEONIDA • VICE CITY", light: "KM STUDIO" }[state.theme];
-  $("winnerBadgeText").textContent = { crimson: "Glory Kill • DOOM", green: "Limit Breaker • Broly", gta6: "Mission Passed", light: t().victory }[state.theme];
+  $("themeBtn").style.color = { crimson: "#ff2a2a", green: "#35f564", gta6: "#ff2d95", cyber: "#00e5ff", light: "#181a20" }[state.theme];
+  $("brandMark").textContent = { crimson: "DOOM ETERNAL • HELLFIRE", green: "DBS BROLY • FULL POWER", gta6: "LEONIDA • VICE CITY", cyber: "CYBER NEON • GRID", light: "KM STUDIO" }[state.theme];
+  $("winnerBadgeText").textContent = { crimson: "Glory Kill • DOOM", green: "Limit Breaker • Broly", gta6: "Mission Passed", cyber: "System Breach • Win", light: t().victory }[state.theme];
   applyToggles(); save();
 }
 
@@ -1690,7 +1717,7 @@ function applyLang() {
     statDurationLabel: d.duration, statBiggestPlayLabel: d.biggest, settingsTitle: d.settings,
     settingsEyebrow: d.rules, langSettingLabel: d.lang,
     settingsLimitLabel: d.limitInp, quickChipsSettingLabel: d.quickChipsInp, settingsThemeLabel: d.themeMode,
-    optThemeCrimson: d.tCrimson, optThemeGreen: d.tGreen, optThemeGta6: d.tGta6, optThemeLight: d.tLight,
+    optThemeCrimson: d.tCrimson, optThemeGreen: d.tGreen, optThemeGta6: d.tGta6, optThemeCyber: d.tCyber, optThemeLight: d.tLight,
     bgToggleLabel: d.bg, animToggleLabel: d.anim, soundToggleLabel: d.sound, volumeToggleLabel: d.volume,
     testSoundBtn: d.testSound, hapticToggleLabel: d.haptic, whatsNewCardTitle: d.whatsNew, openWhatsNewModalBtn: d.releaseNotes,
     copySummaryBtnText: d.copySummary, importJsonBtnText: d.importJson, exportJsonBtnText: d.exportJson,
@@ -2489,7 +2516,7 @@ $("langSelect").addEventListener("change", e => { state.lang = e.target.value; a
 $("themeBtn").addEventListener("click", () => {
   const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
   setTheme(next); feedback("tap");
-  showToast(t()[{ crimson: "tCrimson", green: "tGreen", gta6: "tGta6", light: "tLight" }[next]]);
+  showToast(t()[{ crimson: "tCrimson", green: "tGreen", gta6: "tGta6", cyber: "tCyber", light: "tLight" }[next]]);
 });
 $("themeSelect").addEventListener("change", e => { setTheme(e.target.value); feedback("tap"); });
 $("targetInput").addEventListener("change", e => { state.target = Math.max(10, parseInt(e.target.value, 10) || 100); state.winnerAnnouncedFor = ""; render(); });
@@ -2516,6 +2543,7 @@ document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click
   document.querySelectorAll(".nav-btn, .page").forEach(el => el.classList.remove("active"));
   btn.classList.add("active");
   $(`page-${btn.dataset.target}`)?.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "instant" });
 }));
 
 if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
