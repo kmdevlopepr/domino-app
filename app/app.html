@@ -1645,8 +1645,8 @@ document.addEventListener("visibilitychange", () => {
   isVisible = document.visibilityState === "visible";
   save();
 });
-window.blur = () => { syncTimer(); isVisible = false; save(); };
-window.focus = () => { syncTimer(); isVisible = document.visibilityState === "visible"; };
+window.addEventListener("blur", () => { syncTimer(); isVisible = false; save(); });
+window.addEventListener("focus", () => { syncTimer(); isVisible = document.visibilityState === "visible"; });
 
 function syncVolumeUI() {
   const vol = Math.max(0, Math.min(300, Number(state.soundVolume) || 0));
@@ -1900,6 +1900,7 @@ window.handleRename = (idx, val) => {
 
 function renderCards(names, totals) {
   const d = t(), grid = $("teamsGrid"), max = Math.max(...totals, 0);
+  grid.classList.toggle("mode-double-blank", isDouble());
   const focused = document.activeElement?.dataset?.cidx;
   if (grid.children.length !== names.length) {
     grid.innerHTML = names.map((name, i) => `
@@ -1955,6 +1956,11 @@ function renderTable(names, plays, totals) {
   box.querySelectorAll("tbody tr[data-ridx]").forEach(tr => attachRowSwipe(tr, Number(tr.dataset.ridx)));
 }
 
+window.toggleHistoryItem = id => {
+  openHistoryId = openHistoryId === id ? null : id;
+  renderHistory();
+};
+
 function renderHistory() {
   const d = t(), list = $("historyList");
   $("historyCountLabel").textContent = d.matches(state.history.length);
@@ -1966,14 +1972,14 @@ function renderHistory() {
     const max = Math.max(...totals), winners = names.filter((_, i) => totals[i] === max);
     const winTxt = winners.length === 1 ? d.won(winners[0]) : d.draw;
     const head = dbl ? names.map((n, i) => `${esc(n)} <span>${totals[i]}</span>`).join(" • ") : `${esc(m.nameA)} <span>${m.totalA}</span> — <span>${m.totalB}</span> ${esc(m.nameB)}`;
-    return `<div class="hist-item ${open ? "open" : ""}"><div class="hist-head" onclick="openHistoryId=openHistoryId==='${esc(m.id)}'?null:'${esc(m.id)}';renderHistory()"><div><div class="hist-teams">${head}</div><div class="hist-sub">${esc(m.startedDate)}${m.duration ? ` • ${d.activeShort}: ${m.duration}` : ""} • ${esc(winTxt)}</div></div>${SVG_ICONS.chevron}</div><div class="hist-body">${
+    return `<div class="hist-item ${open ? "open" : ""}"><div class="hist-head" onclick="toggleHistoryItem(${esc(JSON.stringify(m.id))})"><div><div class="hist-teams">${head}</div><div class="hist-sub">${esc(m.startedDate)}${m.duration ? ` • ${d.activeShort}: ${m.duration}` : ""} • ${esc(winTxt)}</div></div>${SVG_ICONS.chevron}</div><div class="hist-body">${
       (m.rounds || []).length ? `<table class="hist-table"><thead><tr><th>#</th>${names.map(n => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${
         m.rounds.map((r, i) => {
           const vals = dbl ? (r.scores || [0, 0, 0, 0]) : [r.a || 0, r.b || 0];
           return `<tr class="${r.deleted ? "deleted-row" : ""}"><td>#${i + 1}</td>${vals.map(v => `<td>${r.deleted ? `0 (${d.deleted})` : (v > 0 ? `+${v}` : (v < 0 ? `${v}` : "—"))}</td>`).join("")}</tr>`;
         }).join("")
       }</tbody></table>` : `<div class="empty-note">${d.noEntries}</div>`
-    }<div class="hist-actions"><button class="mini-btn" type="button" onclick="openMatchPicture('${esc(m.id)}',event)">${SVG_ICONS.picture}<span>${d.tablePic}</span></button><button class="mini-btn" type="button" onclick="copyMatch('${esc(m.id)}',event)">${SVG_ICONS.copy}</button><button class="mini-btn danger" type="button" onclick="delMatch('${esc(m.id)}',event)">${SVG_ICONS.trash}</button></div></div></div>`;
+    }<div class="hist-actions"><button class="mini-btn" type="button" onclick="openMatchPicture(${esc(JSON.stringify(m.id))},event)">${SVG_ICONS.picture}<span>${d.tablePic}</span></button><button class="mini-btn" type="button" onclick="copyMatch(${esc(JSON.stringify(m.id))},event)">${SVG_ICONS.copy}</button><button class="mini-btn danger" type="button" onclick="delMatch(${esc(JSON.stringify(m.id))},event)">${SVG_ICONS.trash}</button></div></div></div>`;
   }).join("");
 }
 
@@ -2269,7 +2275,7 @@ async function overwriteStoredIndexHtml(htmlText, baseUrl) {
     await window.writeLocalIndexFile(latestHtml);
   }
 
-  if ("caches" in window) {
+  if ("caches" in window && /^https?:$/i.test(location.protocol)) {
     const cache = await caches.open(CACHE_NAME);
     await cache.put("./index.html", new Response(latestHtml, {
       status: 200,
@@ -2298,7 +2304,7 @@ async function applyRemoteContent(verLabel) {
     : [...FOLDER_FILES];
 
   const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
-  const cache = ("caches" in window) ? await caches.open(CACHE_NAME) : null;
+  const cache = ("caches" in window && /^https?:$/i.test(location.protocol)) ? await caches.open(CACHE_NAME) : null;
   const startTime = performance.now();
   let totalBytesDownloaded = 0;
   let downloadedIndexHtmlText = "";
@@ -2569,4 +2575,4 @@ render();
 checkUpdate(true);
 </script>
 </body>
-</html>
+  </html>
