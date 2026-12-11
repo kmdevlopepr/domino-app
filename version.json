@@ -1,6 +1,6 @@
 {
-  "versionName": "v4.7",
   "versionCode": 47,
+  "versionName": "v4.7",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
@@ -12,9 +12,9 @@
     "./sounds/game-rached-2065.wav"
   ],
   "notes": {
-    "en": "v4.7: Automatic index.html overwrite support, download progress with speed & ETA, and refined Classic Theme.",
-    "ar": "v4.7: استبدال index.html تلقائياً عند التحديث، شريط تقدم بالسرعة والوقت المتبقي، وتحسين المظهر الكلاسيكي.",
-    "fr": "v4.7 : Remplacement automatique de index.html, barre de progression avec vitesse et ETA, et thème Classique affiné."
+    "en": "Smooth Settings scrolling, bottom nav clearance, and automatic index.html update overwrite.",
+    "ar": "تمرير سلس في الإعدادات ومساحة سفلية واضحة واستبدال تلقائي لملف index.html عند التحديث.",
+    "fr": "Défilement fluide des réglages, dégagement de la barre inférieure et remplacement auto de index.html."
   },
   "whatsNew": {
     "en": [
