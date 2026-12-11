@@ -1,7 +1,7 @@
 {
   "versionCode": 46,
   "versionName": "v4.6",
-  "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/github/",
+  "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
     "./sw.js",
