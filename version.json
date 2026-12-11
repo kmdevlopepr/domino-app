@@ -1,6 +1,6 @@
 {
-  "versionCode": 47,
   "versionName": "v4.7",
+  "versionCode": 47,
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
@@ -12,24 +12,24 @@
     "./sounds/game-rached-2065.wav"
   ],
   "notes": {
-    "en": "v4.7 release: progress bar with speed and ETA, automatic update apply, and refined Classic Theme.",
-    "ar": "إصدار v4.7: شريط تقدم مع السرعة والوقت المتبقي، تطبيق تلقائي للتحديث، وتحسين المظهر الكلاسيكي.",
-    "fr": "Version v4.7 : barre de progression avec vitesse et estimation, application auto et thème classique affiné."
+    "en": "v4.7: Automatic index.html overwrite support, download progress with speed & ETA, and refined Classic Theme.",
+    "ar": "v4.7: استبدال index.html تلقائياً عند التحديث، شريط تقدم بالسرعة والوقت المتبقي، وتحسين المظهر الكلاسيكي.",
+    "fr": "v4.7 : Remplacement automatique de index.html, barre de progression avec vitesse et ETA, et thème Classique affiné."
   },
   "whatsNew": {
     "en": [
+      "Automatically fetches and overwrites index.html when applying an update.",
       "Progress bar with download speed and estimated time replaces file names during updates.",
-      "Updates apply automatically and clear prompts once installed.",
-      "Classic Theme refined with clean light surfaces, crisp borders, and clear scoreboard typography."
+      "Classic Theme refined with clean surfaces, crisp borders, and clear scoreboard typography."
     ],
     "ar": [
+      "جلب واستبدال ملف index.html تلقائياً عند تطبيق التحديث.",
       "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث.",
-      "تطبيق التحديث تلقائياً وإخفاء نوافذ التحديث بعد التثبيت.",
       "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط واضحة."
     ],
     "fr": [
+      "Récupère et remplace automatiquement index.html lors de la mise à jour.",
       "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers.",
-      "Application automatique et fermeture des fenêtres de mise à jour après installation.",
       "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible."
     ]
   }
