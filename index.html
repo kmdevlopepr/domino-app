@@ -14,7 +14,6 @@
 @font-face {
   font-family: 'Pricedown';
   src: local('Pricedown'), local('Pricedown Bl'), local('Pricedown-Black'),
-       url('./fonts/pricedown.otf') format('opentype'),
        url('./fonts/pricedown.ttf') format('truetype');
   font-weight: 400 900;
   font-style: normal;
@@ -538,6 +537,24 @@ html[dir="rtl"] .about-studio-badge { font-family: var(--ar-font); letter-spacin
   font-size: 12px; color: var(--muted); line-height: 1.5; text-align: start;
 }
 .update-status strong { color: var(--text); }
+.update-progress-wrap {
+  display: none; flex-direction: column; gap: 7px;
+}
+.update-progress-wrap.active { display: flex; }
+.update-progress-bar {
+  width: 100%; height: 10px; border-radius: 999px;
+  background: var(--panel2); border: 1px solid var(--line); overflow: hidden;
+}
+.update-progress-fill {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--orange));
+  transition: width .18s ease;
+}
+.update-metrics {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; font-weight: 800; color: var(--muted);
+}
+.update-metrics strong { color: var(--text); }
 .update-badge { font-size: 11px; font-weight: 850; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-soft); }
 .update-badge.ok { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
 .update-actions { display: flex; align-items: stretch; gap: 8px; }
@@ -875,10 +892,20 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 
     <div class="update-box">
       <div class="update-top">
-        <span class="info-label" id="updateTitleLabel">Direct Folder Update</span>
+        <span class="info-label" id="updateTitleLabel">App Update</span>
         <span class="update-badge" id="updateBadge">v4.6</span>
       </div>
-      <div class="update-status" id="updateStatusText">Check GitHub to download all files directly into cache and reload.</div>
+      <div class="update-status" id="updateStatusText">Check for updates to download and apply the latest version automatically.</div>
+      <div class="update-progress-wrap" id="updateProgressWrap">
+        <div class="update-progress-bar">
+          <div class="update-progress-fill" id="updateProgressFill"></div>
+        </div>
+        <div class="update-metrics">
+          <span id="updatePercentLabel">0%</span>
+          <span id="updateSpeedLabel">0 KB/s</span>
+          <span id="updateEtaLabel">ETA --:--</span>
+        </div>
+      </div>
       <div class="update-actions">
         <button class="btn btn-secondary" id="checkUpdateBtn" type="button">
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
@@ -886,7 +913,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
         </button>
         <button class="btn btn-primary" id="syncContentBtn" type="button" style="display:none">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span id="syncContentBtnText">Download Folder</span>
+          <span id="syncContentBtnText">Download Update</span>
         </button>
       </div>
     </div>
@@ -943,7 +970,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v4.6</span></h2>
     <div class="update-notes-box" id="updateModalNotes"></div>
     <div class="modal-actions">
-      <button class="btn btn-primary full" id="updateModalSyncBtn" type="button">Download All Folder Files</button>
+      <button class="btn btn-primary full" id="updateModalSyncBtn" type="button">Download Update</button>
       <button class="btn btn-quiet full" id="updateModalLaterBtn" type="button">Maybe Later</button>
     </div>
   </div>
@@ -1042,12 +1069,13 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 
 <script>
 const STORAGE_KEY = "km_domino_app_v46";
+const APPLIED_UPDATE_KEY = "km_domino_applied_ver_code";
 const CACHE_NAME = "km-domino-v46";
 const THEMES = ["crimson", "green", "gta6", "light"];
 const LANGUAGES = ["en", "ar", "fr"];
 const LANG_FLAGS = { en: "🇺🇸", ar: "🇩🇿", fr: "🇫🇷" };
-const APP_VERSION_NAME = "v4.6.1";
-const APP_VERSION_CODE = 46.1;
+const APP_VERSION_NAME = "v4.6";
+const APP_VERSION_CODE = 46;
 const VERSION_URLS = [
   "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/version.json",
   "https://cdn.jsdelivr.net/gh/kmdevlopepr/domino-app@main/version.json"
@@ -1056,7 +1084,6 @@ const DEFAULT_REMOTE_BASE = "https://raw.githubusercontent.com/kmdevlopepr/domin
 const FOLDER_FILES = [
   "./index.html",
   "./sw.js",
-  "./fonts/pricedown.otf",
   "./fonts/pricedown.ttf",
   "./sounds/Added.wav",
   "./sounds/Points.wav",
@@ -1136,16 +1163,20 @@ const UI = {
     tCrimson: "DOOM Eternal — Hellfire", tGreen: "DBS Broly — Full Power", tGta6: "GTA 6 — Vice City", tLight: "Classic Theme",
     bg: "Theme Background", anim: "Background Animations", sound: "Sound Effects", volume: "Sound Volume (0–300%)", testSound: "Test", haptic: "Haptic Vibration",
     on: "ON", off: "OFF", whatsNew: "What's New", releaseNotes: "View Release Notes",
-    copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "Direct Folder Update",
-    updateIdle: "Check GitHub to download all files directly into cache and reload.", updateChecking: "Checking GitHub...",
-    updateSyncingFile: (cur, tot, name) => `Downloading (${cur}/${tot}): ${esc(name)}`,
+    copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
+    updateIdle: "Check for updates to download and apply the latest version automatically.",
+    updateChecking: "Checking for updates...",
+    updateDownloading: "Downloading and applying update...",
+    updateApplying: "Applying update...",
+    speedLabel: s => `Speed: ${s}`,
+    etaLabel: s => `ETA: ${s}`,
     updateOk: v => `You are on the latest version (${esc(v)}).`,
-    updateAvail: (v, n) => `New version <strong>${esc(v)}</strong> ready for direct download.${n ? `\n${esc(n)}` : ""}`,
-    updateFail: "Could not reach GitHub.", checkUpdate: "Check Update", syncContent: "Download Folder",
-    updateModalSyncBtn: "Download All Folder Files",
+    updateAvail: (v, n) => `Update <strong>${esc(v)}</strong> is available.${n ? `\n${esc(n)}` : ""}`,
+    updateFail: "Could not reach update server.", checkUpdate: "Check Update", syncContent: "Download Update",
+    updateModalSyncBtn: "Download Update",
     updateModalT: v => `What's New in <span>${esc(v)}</span>`, forceBadge: "Update Required",
     forceT: v => `Update to <span>${esc(v)}</span> Required`,
-    forceNotes: (g, n) => `Your app is ${g} versions behind. Direct download is required.${n ? `\n\n${n}` : ""}`,
+    forceNotes: (g, n) => `Your app is ${g} versions behind. Please download the update to continue.${n ? `\n\n${n}` : ""}`,
     later: "Maybe Later", appInfo: "App Information", about: "About & Contact",
     aboutPill: `${APP_VERSION_NAME} • Offline Ready`,
     app: "Application", author: "Author", studio: "Studio", version: "Version",
@@ -1163,12 +1194,12 @@ const UI = {
     toastSaved: "Match auto-saved to History", toastRematch: "Match saved • Rematch started", toastCleared: "History cleared",
     toastCopied: "Summary copied", toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
     toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date",
-    toastSynced: (v, n) => `Downloaded ${n} files for ${v} — reloading`, toastSyncErr: "Could not download all folder files",
+    toastSynced: v => `Update ${v} applied`, toastSyncErr: "Update download failed",
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: [
-      "Refined Classic Theme with clean light surfaces, subtle borders, and uncluttered scoreboard typography.",
-      "Direct folder download fetches all files into cache and reloads without APK links.",
-      "Patch notes and update status aligned cleanly with align-items across LTR and RTL."
+      "Progress bar with download speed and estimated time replaces file names during updates.",
+      "Updates apply automatically and clear prompts once installed.",
+      "Classic Theme refined with clean surfaces, crisp borders, and clear scoreboard typography."
     ]
   },
   ar: {
@@ -1200,16 +1231,20 @@ const UI = {
     tCrimson: "DOOM Eternal — نيران الجحيم", tGreen: "برولي — طاقة كاملة", tGta6: "GTA 6 — فايس سيتي", tLight: "المظهر الكلاسيكي",
     bg: "خلفية المظهر", anim: "الرسوم المتحركة للخلفية", sound: "المؤثرات الصوتية", volume: "مستوى الصوت (حتى 300%)", testSound: "تجربة", haptic: "الاهتزاز اللمسي",
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد", releaseNotes: "عرض ملاحظات الإصدار",
-    copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحميل مباشر للمجلد",
-    updateIdle: "تحقق من GitHub لتحميل جميع الملفات مباشرة في الكاش وإعادة التحميل.", updateChecking: "جاري التحقق...",
-    updateSyncingFile: (cur, tot, name) => `جاري التحميل (${cur}/${tot}): ${esc(name)}`,
+    copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
+    updateIdle: "تحقق من التحديثات لتحميل وتطبيق أحدث إصدار تلقائياً.",
+    updateChecking: "جاري التحقق من التحديثات...",
+    updateDownloading: "جاري تحميل وتطبيق التحديث...",
+    updateApplying: "جاري تطبيق التحديث...",
+    speedLabel: s => `السرعة: ${s}`,
+    etaLabel: s => `الوقت المتبقي: ${s}`,
     updateOk: v => `أنت على أحدث إصدار (${esc(v)}).`,
-    updateAvail: (v, n) => `يتوفر إصدار جديد <strong>${esc(v)}</strong> للتحميل المباشر.${n ? `\n${esc(n)}` : ""}`,
-    updateFail: "تعذر الوصول إلى GitHub.", checkUpdate: "فحص التحديث", syncContent: "تحميل المجلد",
-    updateModalSyncBtn: "تحميل جميع ملفات المجلد",
+    updateAvail: (v, n) => `يتوفر تحديث <strong>${esc(v)}</strong>.${n ? `\n${esc(n)}` : ""}`,
+    updateFail: "تعذر الوصول إلى خادم التحديث.", checkUpdate: "فحص التحديث", syncContent: "تحميل التحديث",
+    updateModalSyncBtn: "تحميل التحديث",
     updateModalT: v => `ما الجديد في <span>${esc(v)}</span>`, forceBadge: "تحديث إجباري",
     forceT: v => `مطلوب التحديث إلى <span>${esc(v)}</span>`,
-    forceNotes: (g, n) => `نسختك متأخرة بـ ${g} إصدارات. التحميل المباشر مطلوب.${n ? `\n\n${n}` : ""}`,
+    forceNotes: (g, n) => `نسختك متأخرة بـ ${g} إصدارات. يرجى تحميل التحديث للمتابعة.${n ? `\n\n${n}` : ""}`,
     later: "لاحقاً", appInfo: "معلومات التطبيق", about: "حول والتواصل",
     aboutPill: `${APP_VERSION_NAME} • جاهز دون إنترنت`,
     app: "التطبيق", author: "المطور", studio: "الاستوديو", version: "الإصدار",
@@ -1227,12 +1262,12 @@ const UI = {
     toastSaved: "تم حفظ المباراة تلقائياً في السجل", toastRematch: "تم الحفظ • بدأت مباراة الإعادة", toastCleared: "تم مسح السجل",
     toastCopied: "تم نسخ الملخص", toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
     toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل",
-    toastSynced: (v, n) => `تم تحميل ${n} ملفات للإصدار ${v} — جاري إعادة التحميل`, toastSyncErr: "تعذر تحميل جميع ملفات المجلد",
+    toastSynced: v => `تم تطبيق التحديث ${v}`, toastSyncErr: "فشل تحميل التحديث",
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: [
-      "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط أوضح للوحة النتائج.",
-      "التحميل المباشر يجلب جميع الملفات إلى الكاش ويعيد التحميل بدون روابط APK.",
-      "محاذاة ملاحظات التحديث وحالة التحميل عبر align-items للاتجاهين."
+      "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث.",
+      "تطبيق التحديث تلقائياً وإخفاء نوافذ التحديث بعد التثبيت.",
+      "تحسين المظهر الكلاسيكي بسطوح نظيفة وحدود بسيطة وخطوط واضحة."
     ]
   },
   fr: {
@@ -1264,16 +1299,20 @@ const UI = {
     tCrimson: "DOOM Eternal — Enfer", tGreen: "DBS Broly — Pleine puissance", tGta6: "GTA 6 — Vice City", tLight: "Thème Classique",
     bg: "Arrière-plan du thème", anim: "Animations d'arrière-plan", sound: "Effets sonores", volume: "Volume (0–300%)", testSound: "Test", haptic: "Vibration haptique",
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés", releaseNotes: "Voir les notes de version",
-    copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour directe du dossier",
-    updateIdle: "Vérifier GitHub pour télécharger tous les fichiers directement en cache et recharger.", updateChecking: "Vérification...",
-    updateSyncingFile: (cur, tot, name) => `Téléchargement (${cur}/${tot}) : ${esc(name)}`,
+    copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
+    updateIdle: "Vérifier les mises à jour pour télécharger et appliquer automatiquement.",
+    updateChecking: "Vérification des mises à jour...",
+    updateDownloading: "Téléchargement et application de la mise à jour...",
+    updateApplying: "Application de la mise à jour...",
+    speedLabel: s => `Vitesse : ${s}`,
+    etaLabel: s => `Temps restant : ${s}`,
     updateOk: v => `Vous utilisez la dernière version (${esc(v)}).`,
-    updateAvail: (v, n) => `Nouvelle version <strong>${esc(v)}</strong> prête pour téléchargement direct.${n ? `\n${esc(n)}` : ""}`,
-    updateFail: "Impossible de joindre GitHub.", checkUpdate: "Vérifier", syncContent: "Télécharger dossier",
-    updateModalSyncBtn: "Télécharger tout le dossier",
+    updateAvail: (v, n) => `Mise à jour <strong>${esc(v)}</strong> disponible.${n ? `\n${esc(n)}` : ""}`,
+    updateFail: "Impossible de joindre le serveur de mise à jour.", checkUpdate: "Vérifier", syncContent: "Télécharger la mise à jour",
+    updateModalSyncBtn: "Télécharger la mise à jour",
     updateModalT: v => `Nouveautés de <span>${esc(v)}</span>`, forceBadge: "Mise à jour requise",
     forceT: v => `Mise à jour vers <span>${esc(v)}</span> requise`,
-    forceNotes: (g, n) => `Votre version a ${g} versions de retard. Le téléchargement direct est requis.${n ? `\n\n${n}` : ""}`,
+    forceNotes: (g, n) => `Votre version a ${g} versions de retard. Téléchargez la mise à jour pour continuer.${n ? `\n\n${n}` : ""}`,
     later: "Plus tard", appInfo: "Informations", about: "À propos et contact",
     aboutPill: `${APP_VERSION_NAME} • Prêt hors ligne`,
     app: "Application", author: "Auteur", studio: "Studio", version: "Version",
@@ -1291,12 +1330,12 @@ const UI = {
     toastSaved: "Match enregistré automatiquement", toastRematch: "Enregistré • Revanche lancée", toastCleared: "Historique effacé",
     toastCopied: "Résumé copié", toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
     toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour",
-    toastSynced: (v, n) => `${n} fichiers téléchargés pour ${v} — rechargement`, toastSyncErr: "Échec du téléchargement du dossier",
+    toastSynced: v => `Mise à jour ${v} appliquée`, toastSyncErr: "Échec du téléchargement de la mise à jour",
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: [
-      "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible.",
-      "Téléchargement direct des fichiers en cache et rechargement sans liens APK.",
-      "Notes de version et statut alignés via align-items en LTR et RTL."
+      "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers.",
+      "Application automatique et fermeture des fenêtres de mise à jour après installation.",
+      "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible."
     ]
   }
 };
@@ -1312,6 +1351,20 @@ const fmtDur = ms => {
   const pad = n => String(n).padStart(2, "0");
   return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
 };
+
+function fmtSpeed(bytesPerSec) {
+  if (!Number.isFinite(bytesPerSec) || bytesPerSec <= 0) return "0 KB/s";
+  if (bytesPerSec >= 1024 * 1024) return `${(bytesPerSec / (1024 * 1024)).toFixed(2)} MB/s`;
+  return `${Math.max(1, Math.round(bytesPerSec / 1024))} KB/s`;
+}
+
+function fmtEta(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
+  const ceilSec = Math.ceil(seconds);
+  const m = Math.floor(ceilSec / 60);
+  const s = ceilSec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 
 const initNow = new Date();
 const baseState = {
@@ -1357,7 +1410,7 @@ const state = (() => {
   }
 })();
 
-let openHistoryId = null, activeIdx = 0, pointSign = 1, toastTimer = null, lastTick = Date.now(), isVisible = document.visibilityState === "visible", remoteRelease = null, forcedUpdate = false, modeBusy = false;
+let openHistoryId = null, activeIdx = 0, pointSign = 1, toastTimer = null, lastTick = Date.now(), isVisible = document.visibilityState === "visible", remoteRelease = null, forcedUpdate = false, modeBusy = false, isDownloadingUpdate = false;
 let audioCtx = null, compressorNode = null;
 const mediaGains = {};
 
@@ -1638,7 +1691,7 @@ function applyLang() {
     bgToggleLabel: d.bg, animToggleLabel: d.anim, soundToggleLabel: d.sound, volumeToggleLabel: d.volume,
     testSoundBtn: d.testSound, hapticToggleLabel: d.haptic, whatsNewCardTitle: d.whatsNew, openWhatsNewModalBtn: d.releaseNotes,
     copySummaryBtnText: d.copySummary, importJsonBtnText: d.importJson, exportJsonBtnText: d.exportJson,
-    updateTitleLabel: d.updateTitle, updateStatusText: d.updateIdle, checkUpdateBtnText: d.checkUpdate,
+    updateTitleLabel: d.updateTitle, checkUpdateBtnText: d.checkUpdate,
     syncContentBtnText: d.syncContent, updateModalSyncBtn: d.updateModalSyncBtn, updateModalLaterBtn: d.later,
     aboutTitle: d.appInfo, aboutEyebrow: d.about, aboutStatusPill: d.aboutPill,
     infoAppLabel: d.app, infoAuthorLabel: d.author,
@@ -1647,6 +1700,9 @@ function applyLang() {
     signPlusBtn: d.signPlus, signMinusBtn: d.signMinus, downloadShareCardBtn: d.downloadPic
   };
   Object.entries(textMap).forEach(([id, val]) => { if ($(id)) $(id).textContent = val; });
+  if (!isDownloadingUpdate) {
+    $("updateStatusText").textContent = d.updateIdle;
+  }
   document.querySelectorAll('[data-close="winnerModal"]').forEach(el => { el.textContent = d.backBoard; });
 
   $("customPointsInput").placeholder = d.addPlaceholder;
@@ -2159,10 +2215,27 @@ async function fetchManifestData() {
   throw new Error(lastStatus);
 }
 
+function setUpdateProgressUI(pct, speedText, etaText) {
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  $("updateProgressWrap").classList.add("active");
+  $("updateProgressFill").style.width = `${clamped}%`;
+  $("updatePercentLabel").textContent = `${clamped}%`;
+  $("updateSpeedLabel").textContent = t().speedLabel(speedText);
+  $("updateEtaLabel").textContent = t().etaLabel(etaText);
+}
+
 async function applyRemoteContent(verLabel) {
+  if (isDownloadingUpdate) return;
   const d = t();
+  isDownloadingUpdate = true;
   feedback("tap");
   save();
+
+  $("appUpdateModal").classList.remove("open");
+  $("syncContentBtn").style.display = "none";
+  $("checkUpdateBtn").disabled = true;
+  $("updateStatusText").textContent = d.updateDownloading;
+  setUpdateProgressUI(0, "0 KB/s", "--:--");
 
   const filesToFetch = Array.isArray(remoteRelease?.files) && remoteRelease.files.length
     ? [...new Set(["./index.html", ...remoteRelease.files])]
@@ -2170,60 +2243,89 @@ async function applyRemoteContent(verLabel) {
 
   const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
   const cache = ("caches" in window) ? await caches.open(CACHE_NAME) : null;
-  let downloadedCount = 0;
+  const startTime = performance.now();
+  let totalBytesDownloaded = 0;
+  const items = [];
 
   try {
     for (let i = 0; i < filesToFetch.length; i++) {
       const relPath = filesToFetch[i];
-      $("updateStatusText").innerHTML = d.updateSyncingFile(i + 1, filesToFetch.length, relPath);
-
       const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
       const bustUrl = `${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`;
       const res = await fetch(bustUrl, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Failed: ${relPath}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       const buf = await res.arrayBuffer();
-      if (!buf.byteLength) throw new Error(`Empty: ${relPath}`);
+      if (!buf.byteLength) throw new Error("Empty file");
 
       if (relPath.endsWith(".html")) {
         const text = new TextDecoder().decode(buf);
         if (!text.includes("<!DOCTYPE html") && !text.includes("<html")) {
-          throw new Error("Invalid index.html");
+          throw new Error("Invalid HTML");
         }
       }
 
-      if (cache) {
-        const headers = new Headers();
-        const ct = res.headers.get("content-type");
-        if (ct) headers.set("Content-Type", ct);
-        await cache.put(new Request(relPath), new Response(buf, { status: 200, headers }));
-      }
-      downloadedCount++;
+      totalBytesDownloaded += buf.byteLength;
+      const elapsedSec = Math.max(0.05, (performance.now() - startTime) / 1000);
+      const speedBps = totalBytesDownloaded / elapsedSec;
+      const completedCount = i + 1;
+      const avgBytesPerFile = totalBytesDownloaded / completedCount;
+      const remainingFiles = Math.max(0, filesToFetch.length - completedCount);
+      const etaSec = speedBps > 0 ? (remainingFiles * avgBytesPerFile) / speedBps : 0;
+      const pct = (completedCount / filesToFetch.length) * 100;
+
+      setUpdateProgressUI(pct, fmtSpeed(speedBps), fmtEta(etaSec));
+      items.push({ relPath, buf, contentType: res.headers.get("content-type") });
     }
+
+    $("updateStatusText").textContent = d.updateApplying;
+    setUpdateProgressUI(100, fmtSpeed(totalBytesDownloaded / Math.max(0.05, (performance.now() - startTime) / 1000)), "00:00");
+
+    if (cache) {
+      for (const item of items) {
+        const headers = new Headers();
+        if (item.contentType) headers.set("Content-Type", item.contentType);
+        await cache.put(new Request(item.relPath), new Response(item.buf, { status: 200, headers }));
+      }
+    }
+
+    const appliedCode = Number(remoteRelease?.versionCode) || APP_VERSION_CODE;
+    try { localStorage.setItem(APPLIED_UPDATE_KEY, String(appliedCode)); } catch {}
+    forcedUpdate = false;
 
     if (navigator.serviceWorker?.controller) {
       navigator.serviceWorker.controller.postMessage({ type: "SKIP_WAITING" });
     }
 
-    $("appUpdateModal").classList.remove("open");
-    showToast(d.toastSynced(verLabel || remoteRelease?.versionName || "latest", downloadedCount));
-    setTimeout(() => location.reload(), 650);
+    showToast(d.toastSynced(verLabel || remoteRelease?.versionName || APP_VERSION_NAME));
+    setTimeout(() => location.reload(), 550);
   } catch {
+    isDownloadingUpdate = false;
+    $("checkUpdateBtn").disabled = false;
+    $("updateProgressWrap").classList.remove("active");
     $("updateStatusText").textContent = d.toastSyncErr;
+    if (remoteRelease) $("syncContentBtn").style.display = "flex";
     showToast(d.toastSyncErr);
   }
 }
 
 async function checkUpdate(silent = false) {
+  if (isDownloadingUpdate) return;
   const d = t();
   if (!silent) { feedback("tap"); $("updateStatusText").textContent = d.updateChecking; }
   try {
     const data = await fetchManifestData();
     remoteRelease = data;
-    const code = Number(data.versionCode) || 0, ver = data.versionName || `v${code}`, gap = code - APP_VERSION_CODE;
+    const code = Number(data.versionCode) || 0;
+    const ver = data.versionName || `v${code}`;
+    const appliedCode = Number(localStorage.getItem(APPLIED_UPDATE_KEY) || "0");
+    const effectiveCurrentCode = Math.max(APP_VERSION_CODE, appliedCode);
+    const gap = code - effectiveCurrentCode;
     const notes = typeof data.notes === "string" ? data.notes : (data.notes?.[state.lang] || data.notes?.en || "");
+
     if (gap > 0) {
-      $("updateBadge").textContent = ver; $("updateBadge").classList.remove("ok");
+      $("updateBadge").textContent = ver;
+      $("updateBadge").classList.remove("ok");
       $("updateStatusText").innerHTML = d.updateAvail(ver, notes);
       $("syncContentBtn").style.display = "flex";
       forcedUpdate = gap >= 5;
@@ -2234,8 +2336,10 @@ async function checkUpdate(silent = false) {
       $("appUpdateModal").classList.add("open");
       if (!silent) showToast(d.toastNewVer(ver));
     } else {
-      forcedUpdate = false; $("appUpdateModal").classList.remove("open");
-      $("updateBadge").textContent = ver; $("updateBadge").classList.add("ok");
+      forcedUpdate = false;
+      $("appUpdateModal").classList.remove("open");
+      $("updateBadge").textContent = ver;
+      $("updateBadge").classList.add("ok");
       $("updateStatusText").textContent = d.updateOk(ver);
       $("syncContentBtn").style.display = "none";
       if (!silent) showToast(d.toastUpToDate);
