@@ -28,41 +28,18 @@
   --gta-font: 'Pricedown', Impact, 'Arial Black', sans-serif;
   --ar-font: 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif;
   --bg: #08080b; --panel: #121216; --panel2: #19191f; --line: #303038;
-  --text: #ffffff; --muted: #d4d4d8; --accent: #dc2625; --accent2: #991b1b;
-  --accent-soft: #ffffff; --orange: #ef4444; --green: #22c55e;
-  --btn-fg: #ffffff; --card-blur: 4px;
-  --card1-bg: linear-gradient(155deg, rgba(220, 38, 37, 0.24), rgba(18, 18, 22, 0.9) 76%);
-  --card1-line: rgba(255, 255, 255, 0.22);
-  --card2-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(220, 38, 37, 0.14) 55%, rgba(18, 18, 22, 0.92) 100%);
-  --card2-line: rgba(220, 38, 37, 0.5);
-  --btn2-bg: linear-gradient(135deg, #ffffff, #e4e4e7);
-  --btn2-fg: #09090b;
-  --shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
-  --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%230c0607'/%3E%3Cg transform='translate(46,42) rotate(-14)' fill='none' stroke='%23ff2a2a' stroke-opacity='0.14' stroke-width='1.5'%3E%3Crect width='28' height='52' rx='6'/%3E%3Cline x1='0' y1='26' x2='28' y2='26'/%3E%3Ccircle cx='14' cy='13' r='2' fill='%23ff7b1c' fill-opacity='0.22'/%3E%3Ccircle cx='14' cy='39' r='2' fill='%23ff2a2a' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  --text: #f7f7f8; --muted: #a1a1aa; --accent: #ff2638; --accent2: #b90d20;
+  --accent-soft: #ff6b78; --orange: #f97316; --green: #22c55e;
+  --btn-fg: #fff; --card-blur: 0px;
+  --card1-bg: linear-gradient(150deg, color-mix(in srgb, var(--accent) 20%, var(--panel2)), var(--panel) 78%);
+  --card1-line: color-mix(in srgb, var(--accent) 45%, var(--line));
+  --card2-bg: linear-gradient(150deg, color-mix(in srgb, var(--orange) 16%, var(--panel2)), var(--panel) 78%);
+  --card2-line: color-mix(in srgb, var(--orange) 40%, var(--line));
+  --btn2-bg: linear-gradient(135deg, var(--orange), color-mix(in srgb, var(--orange) 68%, #000));
+  --btn2-fg: #fff;
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%230c0607'/%3E%3Cg transform='translate(46,42) rotate(-14)' fill='none' stroke='%23ff2a2a' stroke-opacity='0.14' stroke-width='1.5'%3E%3Crect width='28' height='52' rx='6'/%3E%3Cline x1='0' y1='26' x2='28' y2='26'/%3E%3Ccircle cx='14' cy='13' r='2' fill='%23ff7b1c' fill-opacity='0.22'/%3E%3Ccircle cx='14' cy='39' r='2' fill='%23ff2a2a' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
   --page-bg: none;
-}
-
-body.theme-default {
-  --bg: #08080a;
-  --panel: rgba(17, 17, 20, 0.86);
-  --panel2: rgba(26, 26, 31, 0.9);
-  --line: rgba(255, 255, 255, 0.16);
-  --text: #ffffff;
-  --muted: #d4d4d8;
-  --accent: #dc2625;
-  --accent2: #991b1b;
-  --accent-soft: #ffffff;
-  --orange: #ef4444;
-  --green: #22c55e;
-  --btn-fg: #ffffff;
-  --card-blur: 5px;
-  --card1-bg: linear-gradient(155deg, rgba(220, 38, 37, 0.28), rgba(14, 14, 17, 0.88) 78%);
-  --card1-line: rgba(220, 38, 37, 0.55);
-  --card2-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(14, 14, 17, 0.9) 78%);
-  --card2-line: rgba(255, 255, 255, 0.34);
-  --btn2-bg: linear-gradient(135deg, #ffffff, #e4e4e7);
-  --btn2-fg: #09090b;
-  --shadow: 0 16px 34px rgba(0, 0, 0, 0.72);
 }
 
 body.theme-crimson {
@@ -125,8 +102,7 @@ body.theme-light {
   --page-bg: none;
 }
 
-body.theme-light .theme-bg-layer,
-body.theme-light .theme-video-bg {
+body.theme-light .theme-bg-layer {
   opacity: 0 !important;
   visibility: hidden !important;
 }
@@ -223,24 +199,7 @@ body.theme-light .bottom-nav {
 }
 
 body.bg-off { --page-bg: var(--stones); --card-blur: 0px; }
-body.bg-off .theme-bg-layer,
-body.bg-off .theme-video-bg { opacity: 0 !important; visibility: hidden !important; }
-
-.theme-video-bg {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; overflow: hidden;
-  background: #08080a;
-}
-.theme-video-bg video {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-}
-.theme-video-bg::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 50% 24%, rgba(220, 38, 37, 0.2), transparent 62%),
-    linear-gradient(180deg, rgba(8, 8, 10, 0.38) 0%, rgba(8, 8, 10, 0.62) 55%, rgba(8, 8, 10, 0.88) 100%);
-}
-body.theme-default:not(.bg-off) .theme-video-bg { opacity: 1; visibility: visible; }
+body.bg-off .theme-bg-layer { opacity: 0 !important; visibility: hidden !important; }
 
 .theme-bg-layer {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -326,7 +285,7 @@ a { color: inherit; text-decoration: none; }
 .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .brand { text-align: center; flex: 1; }
 .brand-mark { font-size: 10px; letter-spacing: 4px; color: var(--muted); font-weight: 800; }
-body.theme-default .brand-mark, body.theme-crimson .brand-mark, body.theme-green .brand-mark, body.theme-gta6 .brand-mark { color: var(--orange); }
+body.theme-crimson .brand-mark, body.theme-green .brand-mark, body.theme-gta6 .brand-mark { color: var(--orange); }
 html[dir="rtl"] .brand-mark { letter-spacing: 0; }
 .brand h1 {
   font-family: var(--gta-font); font-size: 36px; line-height: .95; margin: 3px 0 0;
@@ -690,12 +649,6 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 </style>
 </head>
 <body>
-<div class="theme-video-bg" aria-hidden="true">
-  <video id="themeBgVideo" autoplay loop muted playsinline preload="auto">
-    <source src="./theme/DominoPulse_animated_theme_120fps.mp4" type="video/mp4">
-  </video>
-</div>
-
 <div class="theme-bg-layer doom-bg-layer" aria-hidden="true">
   <svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
     <circle class="anim-part pulse-aura" cx="215" cy="390" r="190" fill="#ff2a2a" opacity="0.18"/>
@@ -894,11 +847,18 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
         <div class="field-row">
           <span id="settingsThemeLabel">Theme Mode</span>
           <select id="themeSelect">
-            <option value="default" id="optThemeDefault">Default (Red, White &amp; Black)</option>
             <option value="crimson" id="optThemeCrimson">DOOM Eternal — Hellfire</option>
             <option value="green" id="optThemeGreen">DBS Broly — Full Power</option>
             <option value="gta6" id="optThemeGta6">GTA 6 — Vice City</option>
             <option value="light" id="optThemeLight">Classic Theme</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <span id="scoreTagModeLabel">Score Badges</span>
+          <select id="scoreTagModeSelect">
+            <option value="wilayas" id="optTagWilayas">states (01–58)</option>
+            <option value="players" id="optTagPlayers">Famous Players (01–99)</option>
+            <option value="off" id="optTagOff">Off</option>
           </select>
         </div>
         <div class="field-row"><span id="bgToggleLabel">Theme Background</span><button class="toggle-chip is-on" id="bgToggleBtn" type="button">ON</button></div>
@@ -1113,7 +1073,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <span id="navStats">Stats</span>
   </button>
   <button class="nav-btn" data-target="settings" type="button">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06.06a2 2 0 0 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
     <span id="navSettings">Settings</span>
   </button>
 </nav>
@@ -1121,8 +1081,8 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 <script>
 const STORAGE_KEY = "km_domino_app_v48";
 const APPLIED_UPDATE_KEY = "km_domino_applied_ver_code";
-const CACHE_NAME = "km-domino-v48";
-const THEMES = ["default", "crimson", "green", "gta6", "light"];
+const CACHE_NAME = "km-domino-v4.8";
+const THEMES = ["crimson", "green", "gta6", "light"];
 const LANGUAGES = ["en", "ar", "fr"];
 const LANG_FLAGS = { en: "🇺🇸", ar: "🇩🇿", fr: "🇫🇷" };
 const APP_VERSION_NAME = "v4.8";
@@ -1133,7 +1093,6 @@ const VERSION_URLS = [
 ];
 const DEFAULT_REMOTE_BASE = "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/";
 const MEDIA_ASSET_FILES = [
-  "./theme/DominoPulse_animated_theme_120fps.mp4",
   "./fonts/pricedown.ttf",
   "./sounds/Added.wav",
   "./sounds/Points.wav",
@@ -1161,6 +1120,83 @@ const SVG_ICONS = {
 };
 
 const REGIONS_DZ = ["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - إن صالح","54 - إن قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"];
+
+const FAMOUS_PLAYERS = {
+  1: "01 - Gianluigi Buffon",
+  2: "02 - Cafu",
+  3: "03 - Paolo Maldini",
+  4: "04 - Sergio Ramos",
+  5: "05 - Zinedine Zidane",
+  6: "06 - Xavi Hernández",
+  7: "07 - Cristiano Ronaldo",
+  8: "08 - Andrés Iniesta",
+  9: "09 - Ronaldo Nazário",
+  10: "10 - Lionel Messi",
+  11: "11 - Neymar Jr",
+  12: "12 - Marcelo",
+  13: "13 - Michael Ballack",
+  14: "14 - Thierry Henry",
+  15: "15 - Nemanja Vidić",
+  16: "16 - Roy Keane",
+  17: "17 - Kevin De Bruyne",
+  18: "18 - Paul Scholes",
+  19: "19 - Karim Benzema",
+  20: "20 - Vinícius Júnior",
+  21: "21 - Andrea Pirlo",
+  22: "22 - Kaká",
+  23: "23 - David Beckham",
+  24: "24 - Kobe Bryant",
+  25: "25 - Thomas Müller",
+  26: "26 - Riyad Mahrez",
+  27: "27 - David Alaba",
+  28: "28 - César Azpilicueta",
+  29: "29 - Kai Havertz",
+  30: "30 - Stephen Curry",
+  31: "31 - Bastian Schweinsteiger",
+  32: "32 - Carlos Tevez",
+  33: "33 - Petr Čech",
+  34: "34 - Granit Xhaka",
+  35: "35 - Oleksandr Zinchenko",
+  36: "36 - Matteo Darmian",
+  37: "37 - Martin Škrtel",
+  38: "38 - Ryan Gravenberch",
+  39: "39 - Nicolas Anelka",
+  40: "40 - Morgan Rogers",
+  41: "41 - Declan Rice",
+  42: "42 - Yaya Touré",
+  43: "43 - Trent Alexander-Arnold",
+  44: "44 - Ivan Perišić",
+  45: "45 - Mario Balotelli",
+  46: "46 - Valentino Rossi",
+  47: "47 - Phil Foden",
+  48: "48 - Harry Winks",
+  49: "49 - Ravel Morrison",
+  50: "50 - Giorgi Mamardashvili",
+  52: "52 - Nicklas Bendtner",
+  55: "55 - Yuto Nagatomo",
+  66: "66 - Trent Alexander-Arnold",
+  68: "68 - Jaromír Jágr",
+  69: "69 - Bixente Lizarazu",
+  70: "70 - Robinho",
+  71: "71 - Marek Hamšík",
+  72: "72 - Josip Iličić",
+  73: "73 - Rayan Cherki",
+  77: "77 - Gianluigi Buffon",
+  80: "80 - Ronaldinho",
+  84: "84 - Jérémy Mathieu",
+  88: "88 - Gianluigi Buffon",
+  90: "90 - Luuk de Jong",
+  91: "91 - Tanguy Ndombele",
+  99: "99 - Gianluigi Donnarumma"
+};
+
+function getScoreBadgeLabel(score) {
+  if (score <= 0 || state.scoreTagMode === "off") return "";
+  if (state.scoreTagMode === "players") {
+    return FAMOUS_PLAYERS[score] || "";
+  }
+  return score <= REGIONS_DZ.length ? REGIONS_DZ[score - 1] : "";
+}
 
 const DEFAULT_TEAM_NAMES = { en: { a: "Team A", b: "Team B" }, ar: { a: "الفريق أ", b: "الفريق ب" }, fr: { a: "Équipe A", b: "Équipe B" } };
 const DEFAULT_SOLO_NAMES = { en: ["Player 1","Player 2","Player 3","Player 4"], ar: ["اللاعب 1","اللاعب 2","اللاعب 3","اللاعب 4"], fr: ["Joueur 1","Joueur 2","Joueur 3","Joueur 4"] };
@@ -1211,13 +1247,16 @@ const UI = {
     duration: "Active Duration", biggest: "Biggest Play", biggestVal: (p, s) => `${p} • ${s}`,
     settings: "Settings", rules: "Game Rules & Backup", lang: "Language",
     limitInp: "Points Limit", quickChipsInp: "Quick Chips (4)", themeMode: "Theme Mode",
-    tDefault: "Default (Red, White & Black)", tCrimson: "DOOM Eternal — Hellfire", tGreen: "DBS Broly — Full Power", tGta6: "GTA 6 — Vice City", tLight: "Classic Theme",
+    tCrimson: "DOOM Eternal — Hellfire", tGreen: "DBS Broly — Full Power", tGta6: "GTA 6 — Vice City", tLight: "Classic Theme",
+    scoreTagMode: "Score Badges", tagWilayas: "States (01–58)", tagPlayers: "Famous Players (01–99)", tagOff: "Off",
+    toastTagMode: m => m === "players" ? "Score badges: Famous Players" : m === "wilayas" ? "Score badges: States" : "Score badges: Off",
+    modeOnline: "Online Mode", modeOffline: "Offline Mode",
     bg: "Theme Background", anim: "Background Animations", sound: "Sound Effects", volume: "Sound Volume (0–300%)", testSound: "Test", haptic: "Haptic Vibration",
     on: "ON", off: "OFF", whatsNew: "What's New", releaseNotes: "View Release Notes",
     copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
-    updateIdle: "Check for updates to download index.html, theme video, sounds, and fonts automatically.",
+    updateIdle: "Check for updates to download index.html, sounds, and fonts automatically.",
     updateChecking: "Checking for updates...",
-    updateDownloading: "Downloading index.html, theme video, sounds & fonts...",
+    updateDownloading: "Downloading index.html, sounds & fonts...",
     updateApplying: "Applying update and caching assets...",
     speedLabel: s => `Speed: ${s}`,
     etaLabel: s => `ETA: ${s}`,
@@ -1232,7 +1271,7 @@ const UI = {
     aboutPill: `${APP_VERSION_NAME} • Offline Ready`,
     app: "Application", author: "Author", studio: "Studio", version: "Version",
     storage: "Data Storage", offline: "Local Device (Offline)", openProfile: "Open Profile ↗",
-    notice: "Double-tap any card to open the add score popup. Automatically checks & downloads missing theme video, sounds, and fonts, and uses ./sounds/Added.wav on score add/Apply, ./sounds/Points.wav while typing in inputs, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.",
+    notice: "Double-tap any card to open the add score popup. Automatically checks & downloads missing sounds and fonts, and uses ./sounds/Added.wav on score add/Apply, ./sounds/Points.wav while typing in inputs, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.",
     victory: "Match Victory", wins: s => `<span>${esc(s)}</span> Wins!`,
     wLimit: n => `Limit: <strong>${n}</strong>`, wMargin: n => `Margin: <strong>+${n}</strong>`, wTime: s => `Time: <strong>${s}</strong>`,
     backBoard: "Back to Scoreboard",
@@ -1246,12 +1285,12 @@ const UI = {
     toastCopied: "Summary copied", toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
     toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date",
     toastSynced: v => `Update ${v} applied`, toastSyncErr: "Update download failed",
-    toastAssetsSynced: n => `Downloaded ${n} missing theme/sound/font asset(s)`,
+    toastAssetsSynced: n => `Downloaded ${n} missing sound/font asset(s)`,
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: [
-      "Added Default (Red, White & Black) theme with ./theme/DominoPulse_animated_theme_120fps.mp4 animated background.",
-      "Included ./theme/DominoPulse_animated_theme_120fps.mp4 in update downloads and offline cache.",
-      "Updated version to v4.8 across index.html, version.json, and sw.js."
+      "Switch Score Badges in Settings between States (01–58), Famous Players (01–99), or Off.",
+      "Online/Offline startup toast notification with live connection status updates.",
+      "Network-first service worker caching for seamless updates without clearing saved game data."
     ]
   },
   ar: {
@@ -1280,13 +1319,16 @@ const UI = {
     duration: "المدة الفعلية", biggest: "أعلى ضربة", biggestVal: (p, s) => `${p} • ${s}`,
     settings: "الإعدادات", rules: "قواعد اللعب والنسخ الاحتياطي", lang: "اللغة",
     limitInp: "حد النقاط", quickChipsInp: "الأزرار السريعة (4)", themeMode: "نمط المظهر",
-    tDefault: "الافتراضي (أحمر، أبيض وأسود)", tCrimson: "DOOM Eternal — نيران الجحيم", tGreen: "برولي — طاقة كاملة", tGta6: "GTA 6 — فايس سيتي", tLight: "المظهر الكلاسيكي",
+    tCrimson: "DOOM Eternal — نيران الجحيم", tGreen: "برولي — طاقة كاملة", tGta6: "GTA 6 — فايس سيتي", tLight: "المظهر الكلاسيكي",
+    scoreTagMode: "شارات النقاط", tagWilayas: "ولايات الجزائر (01–58)", tagPlayers: "أشهر اللاعبين (01–99)", tagOff: "إيقاف",
+    toastTagMode: m => m === "players" ? "شارات النقاط: أشهر اللاعبين" : m === "wilayas" ? "شارات النقاط: ولايات الجزائر" : "شارات النقاط: متوقفة",
+    modeOnline: "الوضع متصل بالإنترنت", modeOffline: "الوضع غير متصل (أوفلاين)",
     bg: "خلفية المظهر", anim: "الرسوم المتحركة للخلفية", sound: "المؤثرات الصوتية", volume: "مستوى الصوت (حتى 300%)", testSound: "تجربة", haptic: "الاهتزاز اللمسي",
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد", releaseNotes: "عرض ملاحظات الإصدار",
     copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
-    updateIdle: "تحقق من التحديثات لتحميل index.html وفيديو المظهر وملفات الصوت والخطوط تلقائياً.",
+    updateIdle: "تحقق من التحديثات لتحميل index.html وملفات الصوت والخطوط تلقائياً.",
     updateChecking: "جاري التحقق من التحديثات...",
-    updateDownloading: "جاري تحميل index.html وفيديو المظهر وملفات الصوت والخطوط...",
+    updateDownloading: "جاري تحميل index.html وملفات الصوت والخطوط...",
     updateApplying: "جاري تطبيق التحديث وحفظ الملفات...",
     speedLabel: s => `السرعة: ${s}`,
     etaLabel: s => `الوقت المتبقي: ${s}`,
@@ -1301,7 +1343,7 @@ const UI = {
     aboutPill: `${APP_VERSION_NAME} • جاهز دون إنترنت`,
     app: "التطبيق", author: "المطور", studio: "الاستوديو", version: "الإصدار",
     storage: "تخزين البيانات", offline: "محلي على الجهاز (بدون إنترنت)", openProfile: "فتح الحساب ↗",
-    notice: "انقر مرتين على البطاقة لفتح نافذة إضافة النقاط. يفحص ويحمّل فيديو المظهر وملفات الصوت والخطوط الناقصة تلقائياً، ويشغّل ./sounds/Added.wav عند الإضافة أو التطبيق، و ./sounds/Points.wav أثناء الكتابة، و ./sounds/Delete.mp3 عند حذف سطر نقاط، و ./sounds/game-rached-2065.wav عند الفوز.",
+    notice: "انقر مرتين على البطاقة لفتح نافذة إضافة النقاط. يفحص ويحمّل ملفات الصوت والخطوط الناقصة تلقائياً، ويشغّل ./sounds/Added.wav عند الإضافة أو التطبيق، و ./sounds/Points.wav أثناء الكتابة، و ./sounds/Delete.mp3 عند حذف سطر نقاط، و ./sounds/game-rached-2065.wav عند الفوز.",
     victory: "نهاية المباراة", wins: s => `فاز <span>${esc(s)}</span>!`,
     wLimit: n => `الحد: <strong>${n}</strong>`, wMargin: n => `الفارق: <strong>+${n}</strong>`, wTime: s => `الوقت: <strong>${s}</strong>`,
     backBoard: "العودة إلى لوحة النتائج",
@@ -1315,12 +1357,12 @@ const UI = {
     toastCopied: "تم نسخ الملخص", toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
     toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل",
     toastSynced: v => `تم تطبيق التحديث ${v}`, toastSyncErr: "فشل تحميل التحديث",
-    toastAssetsSynced: n => `تم تحميل ${n} من ملفات المظهر/الصوت/الخطوط الناقصة`,
+    toastAssetsSynced: n => `تم تحميل ${n} من ملفات الصوت/الخطوط الناقصة`,
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: [
-      "إضافة المظهر الافتراضي (أحمر، أبيض وأسود) مع خلفية الفيديو ./theme/DominoPulse_animated_theme_120fps.mp4.",
-      "إدراج ./theme/DominoPulse_animated_theme_120fps.mp4 ضمن ملفات التحديث والتخزين المؤقت دون إنترنت.",
-      "تحديث رقم الإصدار إلى v4.8 في index.html و version.json و sw.js."
+      "تبديل شارات النقاط في الإعدادات بين ولايات الجزائر (01–58) أو أشهر اللاعبين (01–99) أو إيقافها.",
+      "إشعار منبثق عند فتح التطبيق يوضح حالة الاتصال (متصل أو أوفلاين).",
+      "تحديث تلقائي دون الحاجة لحذف بيانات المباريات المحفوظة."
     ]
   },
   fr: {
@@ -1349,13 +1391,16 @@ const UI = {
     duration: "Durée active", biggest: "Meilleure action", biggestVal: (p, s) => `${p} • ${s}`,
     settings: "Paramètres", rules: "Règles et sauvegarde", lang: "Langue",
     limitInp: "Limite de points", quickChipsInp: "Boutons rapides (4)", themeMode: "Mode du thème",
-    tDefault: "Défaut (Rouge, Blanc & Noir)", tCrimson: "DOOM Eternal — Enfer", tGreen: "DBS Broly — Pleine puissance", tGta6: "GTA 6 — Vice City", tLight: "Thème Classique",
+    tCrimson: "DOOM Eternal — Enfer", tGreen: "DBS Broly — Pleine puissance", tGta6: "GTA 6 — Vice City", tLight: "Thème Classique",
+    scoreTagMode: "Badges de score", tagWilayas: "Wilayas d'Algérie (01–58)", tagPlayers: "Joueurs célèbres (01–99)", tagOff: "Désactivé",
+    toastTagMode: m => m === "players" ? "Badges : Joueurs célèbres" : m === "wilayas" ? "Badges : Wilayas d'Algérie" : "Badges : Désactivés",
+    modeOnline: "Mode en ligne", modeOffline: "Mode hors ligne",
     bg: "Arrière-plan du thème", anim: "Animations d'arrière-plan", sound: "Effets sonores", volume: "Volume (0–300%)", testSound: "Test", haptic: "Vibration haptique",
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés", releaseNotes: "Voir les notes de version",
     copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
-    updateIdle: "Vérifier pour télécharger index.html, la vidéo du thème, les sons et polices automatiquement.",
+    updateIdle: "Vérifier pour télécharger index.html, les sons et polices automatiquement.",
     updateChecking: "Vérification des mises à jour...",
-    updateDownloading: "Téléchargement de index.html, vidéo du thème, sons et polices...",
+    updateDownloading: "Téléchargement de index.html, sons et polices...",
     updateApplying: "Application de la mise à jour et mise en cache...",
     speedLabel: s => `Vitesse : ${s}`,
     etaLabel: s => `Temps restant : ${s}`,
@@ -1370,7 +1415,7 @@ const UI = {
     aboutPill: `${APP_VERSION_NAME} • Prêt hors ligne`,
     app: "Application", author: "Auteur", studio: "Studio", version: "Version",
     storage: "Stockage des données", offline: "Appareil local (Hors ligne)", openProfile: "Ouvrir le profil ↗",
-    notice: "Double-cliquez sur une carte pour ouvrir la fenêtre d'ajout de points. Vérifie et télécharge automatiquement la vidéo du thème, les sons et polices manquants, et joue ./sounds/Added.wav à l'ajout/Appliquer, ./sounds/Points.wav pendant la saisie, ./sounds/Delete.mp3 à la suppression d'une ligne et ./sounds/game-rached-2065.wav à la victoire.",
+    notice: "Double-cliquez sur une carte pour ouvrir la fenêtre d'ajout de points. Vérifie et télécharge automatiquement les sons et polices manquants, et joue ./sounds/Added.wav à l'ajout/Appliquer, ./sounds/Points.wav pendant la saisie, ./sounds/Delete.mp3 à la suppression d'une ligne et ./sounds/game-rached-2065.wav à la victoire.",
     victory: "Victoire", wins: s => `<span>${esc(s)}</span> gagne !`,
     wLimit: n => `Limite : <strong>${n}</strong>`, wMargin: n => `Écart : <strong>+${n}</strong>`, wTime: s => `Temps : <strong>${s}</strong>`,
     backBoard: "Retour au tableau",
@@ -1384,12 +1429,12 @@ const UI = {
     toastCopied: "Résumé copié", toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
     toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour",
     toastSynced: v => `Mise à jour ${v} appliquée`, toastSyncErr: "Échec du téléchargement de la mise à jour",
-    toastAssetsSynced: n => `${n} vidéo(s)/son(s)/police(s) manquant(s) téléchargé(s)`,
+    toastAssetsSynced: n => `${n} son(s)/police(s) manquant(s) téléchargé(s)`,
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: [
-      "Ajout du thème Par défaut (Rouge, Blanc et Noir) avec vidéo d'arrière-plan ./theme/DominoPulse_animated_theme_120fps.mp4.",
-      "Ajout de ./theme/DominoPulse_animated_theme_120fps.mp4 dans les téléchargements de mise à jour et le cache hors ligne.",
-      "Mise à jour de la version vers v4.8 dans index.html, version.json et sw.js."
+      "Changez les badges de score dans les réglages : Wilayas d'Algérie (01–58), Joueurs célèbres (01–99) ou Désactivé.",
+      "Notification au démarrage indiquant le mode En ligne ou Hors ligne.",
+      "Mise en cache réseau prioritaire pour appliquer les mises à jour sans effacer vos scores."
     ]
   }
 };
@@ -1422,7 +1467,8 @@ function fmtEta(seconds) {
 
 const initNow = new Date();
 const baseState = {
-  lang: "en", gameMode: "classic", target: 100, quickChips: [...DEFAULT_CHIPS], theme: "default",
+  lang: "en", gameMode: "classic", target: 100, quickChips: [...DEFAULT_CHIPS], theme: "crimson",
+  scoreTagMode: "wilayas",
   bgEnabled: true, animEnabled: true, soundEnabled: true, soundVolume: 250, hapticEnabled: true,
   nameA: "Team A", nameB: "Team B", soloNames: ["Player 1", "Player 2", "Player 3", "Player 4"],
   startedAt: fmtTime(initNow), startedDate: fmtDate(initNow),
@@ -1447,6 +1493,7 @@ function normalizeState(raw, fallback = baseState) {
     target: Math.max(10, parseInt(raw.target, 10) || fallback.target || 100),
     quickChips: chips,
     theme: THEMES.includes(raw.theme) ? raw.theme : fallback.theme,
+    scoreTagMode: ["wilayas", "players", "off"].includes(raw.scoreTagMode) ? raw.scoreTagMode : fallback.scoreTagMode,
     soundVolume,
     soloNames: Array.isArray(raw.soloNames) && raw.soloNames.length === 4 ? raw.soloNames : [...DEFAULT_SOLO_NAMES.en],
     plays: Array.isArray(raw.plays) ? raw.plays : [],
@@ -1523,18 +1570,6 @@ function unlockAudioOnGesture() {
       }
     });
   } catch {}
-}
-
-function syncThemeVideoPlayback() {
-  const vid = $("themeBgVideo");
-  if (!vid) return;
-  const active = state.theme === "default" && state.bgEnabled;
-  if (active) {
-    const p = vid.play();
-    if (p && typeof p.catch === "function") p.catch(() => {});
-  } else {
-    try { vid.pause(); } catch {}
-  }
 }
 
 function playSound(type) {
@@ -1681,11 +1716,10 @@ window.toggleManualTimer = () => {
 document.addEventListener("visibilitychange", () => {
   syncTimer();
   isVisible = document.visibilityState === "visible";
-  if (isVisible) syncThemeVideoPlayback();
   save();
 });
 window.blur = () => { syncTimer(); isVisible = false; save(); };
-window.focus = () => { syncTimer(); isVisible = document.visibilityState === "visible"; syncThemeVideoPlayback(); };
+window.focus = () => { syncTimer(); isVisible = document.visibilityState === "visible"; };
 
 function syncVolumeUI() {
   const vol = Math.max(0, Math.min(300, Number(state.soundVolume) || 0));
@@ -1704,7 +1738,6 @@ function applyToggles() {
     b.classList.toggle("is-on", on);
   });
   syncVolumeUI();
-  syncThemeVideoPlayback();
 }
 
 function bindToggle(id, prop, msgOn, msgOff, sound = "tap") {
@@ -1716,13 +1749,13 @@ function bindToggle(id, prop, msgOn, msgOff, sound = "tap") {
 }
 
 function setTheme(name) {
-  state.theme = THEMES.includes(name) ? name : "default";
+  state.theme = THEMES.includes(name) ? name : "crimson";
   document.body.className = document.body.className.replace(/\btheme-\S+/g, "").trim();
   document.body.classList.add(`theme-${state.theme}`);
   $("themeSelect").value = state.theme;
-  $("themeBtn").style.color = { default: "#ffffff", crimson: "#ff2a2a", green: "#35f564", gta6: "#ff2d95", light: "#181a20" }[state.theme];
-  $("brandMark").textContent = { default: "KM STUDIO • DEFAULT", crimson: "DOOM ETERNAL • HELLFIRE", green: "DBS BROLY • FULL POWER", gta6: "LEONIDA • VICE CITY", light: "KM STUDIO" }[state.theme];
-  $("winnerBadgeText").textContent = { default: "Match Victory • KM STUDIO", crimson: "Glory Kill • DOOM", green: "Limit Breaker • Broly", gta6: "Mission Passed", light: t().victory }[state.theme];
+  $("themeBtn").style.color = { crimson: "#ff2a2a", green: "#35f564", gta6: "#ff2d95", light: "#181a20" }[state.theme];
+  $("brandMark").textContent = { crimson: "DOOM ETERNAL • HELLFIRE", green: "DBS BROLY • FULL POWER", gta6: "LEONIDA • VICE CITY", light: "KM STUDIO" }[state.theme];
+  $("winnerBadgeText").textContent = { crimson: "Glory Kill • DOOM", green: "Limit Breaker • Broly", gta6: "Mission Passed", light: t().victory }[state.theme];
   applyToggles(); save();
 }
 
@@ -1745,6 +1778,7 @@ function applyLang() {
   document.documentElement.dir = d.dir;
   $("langSelect").value = state.lang;
   $("langFlagBadge").textContent = LANG_FLAGS[state.lang];
+  $("scoreTagModeSelect").value = state.scoreTagMode;
 
   const textMap = {
     startedLabel: d.started, activeTimeLabel: d.activeTime, pointsLimitLabel: d.pointsLimit,
@@ -1757,7 +1791,8 @@ function applyLang() {
     statDurationLabel: d.duration, statBiggestPlayLabel: d.biggest, settingsTitle: d.settings,
     settingsEyebrow: d.rules, langSettingLabel: d.lang,
     settingsLimitLabel: d.limitInp, quickChipsSettingLabel: d.quickChipsInp, settingsThemeLabel: d.themeMode,
-    optThemeDefault: d.tDefault, optThemeCrimson: d.tCrimson, optThemeGreen: d.tGreen, optThemeGta6: d.tGta6, optThemeLight: d.tLight,
+    optThemeCrimson: d.tCrimson, optThemeGreen: d.tGreen, optThemeGta6: d.tGta6, optThemeLight: d.tLight,
+    scoreTagModeLabel: d.scoreTagMode, optTagWilayas: d.tagWilayas, optTagPlayers: d.tagPlayers, optTagOff: d.tagOff,
     bgToggleLabel: d.bg, animToggleLabel: d.anim, soundToggleLabel: d.sound, volumeToggleLabel: d.volume,
     testSoundBtn: d.testSound, hapticToggleLabel: d.haptic, whatsNewCardTitle: d.whatsNew, openWhatsNewModalBtn: d.releaseNotes,
     copySummaryBtnText: d.copySummary, importJsonBtnText: d.importJson, exportJsonBtnText: d.exportJson,
@@ -1961,7 +1996,7 @@ function renderCards(names, totals) {
     if (Number(focused) !== i) inp.value = isDouble() ? state.soloNames[i] : (i === 0 ? state.nameA : state.nameB);
     $(`tot_${i}`).textContent = score;
     $(`st_${i}`).textContent = score >= state.target ? d.winner : d.limit(state.target);
-    $(`reg_${i}`).textContent = score > 0 && score <= REGIONS_DZ.length ? REGIONS_DZ[score - 1] : "";
+    $(`reg_${i}`).textContent = getScoreBadgeLabel(score);
   });
 }
 
@@ -2323,20 +2358,7 @@ function applyCachedMediaToDom(relPath, blob) {
     "./sounds/game-rached-2065.wav": "audioWin"
   };
 
-  if (relPath === "./theme/DominoPulse_animated_theme_120fps.mp4" || relPath.endsWith(".mp4")) {
-    const vid = $("themeBgVideo");
-    if (vid) {
-      const srcEl = vid.querySelector("source");
-      if (srcEl) {
-        srcEl.src = objectUrl;
-        srcEl.type = blob.type || "video/mp4";
-      } else {
-        vid.src = objectUrl;
-      }
-      try { vid.load(); } catch {}
-      syncThemeVideoPlayback();
-    }
-  } else if (audioMap[relPath]) {
+  if (audioMap[relPath]) {
     const el = $(audioMap[relPath]);
     if (el) {
       el.src = objectUrl;
@@ -2377,7 +2399,7 @@ async function ensureSoundsAndFontsDownloaded(baseUrl = DEFAULT_REMOTE_BASE, not
       try {
         const { buf, contentType } = await fetchArrayBufferResilient(relPath);
         if (buf && buf.byteLength > 0) {
-          const b = new Blob([buf], { type: contentType || (relPath.endsWith(".mp4") ? "video/mp4" : "application/octet-stream") });
+          const b = new Blob([buf], { type: contentType || "application/octet-stream" });
           resolvedBlob = b;
           if (cache) {
             await cache.put(new Request(relPath), new Response(b, {
@@ -2395,7 +2417,7 @@ async function ensureSoundsAndFontsDownloaded(baseUrl = DEFAULT_REMOTE_BASE, not
         const bustUrl = `${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`;
         const { buf, contentType } = await fetchArrayBufferResilient(bustUrl);
         if (buf && buf.byteLength > 0) {
-          const b = new Blob([buf], { type: contentType || (relPath.endsWith(".mp4") ? "video/mp4" : "application/octet-stream") });
+          const b = new Blob([buf], { type: contentType || "application/octet-stream" });
           resolvedBlob = b;
           downloadedCount++;
           if (cache) {
@@ -2547,12 +2569,11 @@ async function applyRemoteContent(verLabel) {
         }
         for (const item of items) {
           const headers = new Headers();
-          const mimeType = item.contentType || (item.relPath.endsWith(".mp4") ? "video/mp4" : "");
-          if (mimeType) headers.set("Content-Type", mimeType);
+          if (item.contentType) headers.set("Content-Type", item.contentType);
           const resp = new Response(item.buf, { status: 200, headers });
           await cache.put(new Request(item.relPath), resp);
           if (MEDIA_ASSET_FILES.includes(item.relPath)) {
-            applyCachedMediaToDom(item.relPath, new Blob([item.buf], { type: mimeType || "application/octet-stream" }));
+            applyCachedMediaToDom(item.relPath, new Blob([item.buf], { type: item.contentType || "application/octet-stream" }));
           }
         }
       } catch {}
@@ -2634,10 +2655,7 @@ async function checkUpdate(silent = false) {
   }
 }
 
-document.addEventListener("pointerdown", () => {
-  unlockAudioOnGesture();
-  syncThemeVideoPlayback();
-}, { once: true, passive: true });
+document.addEventListener("pointerdown", unlockAudioOnGesture, { once: true, passive: true });
 
 document.querySelectorAll("[data-close]").forEach(btn => {
   btn.addEventListener("click", () => $(btn.dataset.close)?.classList.remove("open"));
@@ -2724,9 +2742,16 @@ $("langSelect").addEventListener("change", e => { state.lang = e.target.value; a
 $("themeBtn").addEventListener("click", () => {
   const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
   setTheme(next); feedback("tap");
-  showToast(t()[{ default: "tDefault", crimson: "tCrimson", green: "tGreen", gta6: "tGta6", light: "tLight" }[next]]);
+  showToast(t()[{ crimson: "tCrimson", green: "tGreen", gta6: "tGta6", light: "tLight" }[next]]);
 });
 $("themeSelect").addEventListener("change", e => { setTheme(e.target.value); feedback("tap"); });
+$("scoreTagModeSelect").addEventListener("change", e => {
+  state.scoreTagMode = e.target.value;
+  save();
+  render();
+  feedback("tap");
+  showToast(t().toastTagMode(state.scoreTagMode));
+});
 $("targetInput").addEventListener("change", e => { state.target = Math.max(10, parseInt(e.target.value, 10) || 100); state.winnerAnnouncedFor = ""; render(); });
 $("checkUpdateBtn").addEventListener("click", () => checkUpdate(false));
 $("syncContentBtn").addEventListener("click", () => applyRemoteContent(remoteRelease?.versionName));
@@ -2753,6 +2778,42 @@ document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click
   $(`page-${btn.dataset.target}`)?.classList.add("active");
 }));
 
+let lastKnownOnlineState = null;
+
+async function verifyRealConnectivity() {
+  if (navigator.onLine === false) return false;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+    const probeUrl = `./version.json?_=${Date.now()}`;
+    const res = await fetch(probeUrl, {
+      method: "GET",
+      cache: "no-store",
+      signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+    return !!(res && res.ok);
+  } catch {
+    return false;
+  }
+}
+
+async function notifyConnectionMode(announceIfUnchanged = false) {
+  const isOnline = await verifyRealConnectivity();
+  if (!announceIfUnchanged && lastKnownOnlineState === isOnline) return;
+  lastKnownOnlineState = isOnline;
+  showToast(isOnline ? t().modeOnline : t().modeOffline);
+}
+
+window.addEventListener("online", () => {
+  notifyConnectionMode(false);
+});
+
+window.addEventListener("offline", () => {
+  lastKnownOnlineState = false;
+  showToast(t().modeOffline);
+});
+
 if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
   let swReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
@@ -2773,8 +2834,9 @@ setInterval(syncTimer, 1000);
 applyLang();
 setTheme(state.theme);
 render();
+notifyConnectionMode(true);
 ensureSoundsAndFontsDownloaded(DEFAULT_REMOTE_BASE, false);
 checkUpdate(true);
 </script>
 </body>
-</html>
+                                                                      </html>
