@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v4.8";
+const CACHE_VERSION = "v4.9";
 const CACHE_NAME = `km-domino-${CACHE_VERSION}`;
 const PRECACHE_URLS = [
   "./",
