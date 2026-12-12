@@ -1117,11 +1117,7 @@ const MEDIA_ASSET_FILES = [
   "./sounds/Delete.mp3",
   "./sounds/game-rached-2065.wav"
 ];
-const FOLDER_FILES = [
-  "./index.html",
-  "./sw.js",
-  ...MEDIA_ASSET_FILES
-];
+const OPTIONAL_EXTRA_FILES = ["./sw.js"];
 const DEFAULT_CHIPS = [5, 10, 15, 20];
 
 const AUDIO_SOURCES = {
@@ -1570,7 +1566,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
 }
 
 function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
@@ -2234,6 +2230,46 @@ function resolveRemoteFileUrl(relPath, baseUrl) {
   return new URL(cleanPath, cleanBase).href;
 }
 
+async function fetchArrayBufferResilient(url) {
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const buf = await res.arrayBuffer();
+    return { buf, contentType: res.headers.get("content-type") || "" };
+  } catch (fetchErr) {
+    return new Promise((resolve, reject) => {
+      try {
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.responseType = "arraybuffer";
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300 && xhr.response) {
+            resolve({
+              buf: xhr.response,
+              contentType: xhr.getResponseHeader("content-type") || ""
+            });
+          } else {
+            reject(new Error(`HTTP ${xhr.status || 0}`));
+          }
+        };
+        xhr.onerror = () => reject(fetchErr || new Error("Network error"));
+        xhr.send();
+      } catch (xhrErr) {
+        reject(xhrErr || fetchErr);
+      }
+    });
+  }
+}
+
+async function openCacheSafe() {
+  if (!("caches" in window) || typeof caches.open !== "function") return null;
+  try {
+    return await caches.open(CACHE_NAME);
+  } catch {
+    return null;
+  }
+}
+
 function applyCachedMediaToDom(relPath, blob) {
   if (!blob || !blob.size) return;
   const oldUrl = blobUrlCache.get(relPath);
@@ -2272,7 +2308,7 @@ async function ensureSoundsAndFontsDownloaded(baseUrl = DEFAULT_REMOTE_BASE, not
     ? [...new Set([...MEDIA_ASSET_FILES, ...remoteRelease.assets])]
     : [...MEDIA_ASSET_FILES];
 
-  const cache = ("caches" in window) ? await caches.open(CACHE_NAME).catch(() => null) : null;
+  const cache = await openCacheSafe();
   let downloadedCount = 0;
 
   for (const relPath of assetList) {
@@ -2289,17 +2325,15 @@ async function ensureSoundsAndFontsDownloaded(baseUrl = DEFAULT_REMOTE_BASE, not
 
     if (!resolvedBlob || !resolvedBlob.size) {
       try {
-        const localRes = await fetch(relPath, { cache: "no-store" });
-        if (localRes && localRes.ok) {
-          const b = await localRes.blob();
-          if (b && b.size > 0) {
-            resolvedBlob = b;
-            if (cache) {
-              await cache.put(new Request(relPath), new Response(b, {
-                status: 200,
-                headers: { "Content-Type": b.type || "application/octet-stream" }
-              })).catch(() => {});
-            }
+        const { buf, contentType } = await fetchArrayBufferResilient(relPath);
+        if (buf && buf.byteLength > 0) {
+          const b = new Blob([buf], { type: contentType || "application/octet-stream" });
+          resolvedBlob = b;
+          if (cache) {
+            await cache.put(new Request(relPath), new Response(b, {
+              status: 200,
+              headers: { "Content-Type": b.type || "application/octet-stream" }
+            })).catch(() => {});
           }
         }
       } catch {}
@@ -2309,18 +2343,16 @@ async function ensureSoundsAndFontsDownloaded(baseUrl = DEFAULT_REMOTE_BASE, not
       try {
         const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
         const bustUrl = `${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`;
-        const remoteRes = await fetch(bustUrl, { cache: "no-store" });
-        if (remoteRes && remoteRes.ok) {
-          const b = await remoteRes.blob();
-          if (b && b.size > 0) {
-            resolvedBlob = b;
-            downloadedCount++;
-            if (cache) {
-              await cache.put(new Request(relPath), new Response(b, {
-                status: 200,
-                headers: { "Content-Type": b.type || remoteRes.headers.get("content-type") || "application/octet-stream" }
-              })).catch(() => {});
-            }
+        const { buf, contentType } = await fetchArrayBufferResilient(bustUrl);
+        if (buf && buf.byteLength > 0) {
+          const b = new Blob([buf], { type: contentType || "application/octet-stream" });
+          resolvedBlob = b;
+          downloadedCount++;
+          if (cache) {
+            await cache.put(new Request(relPath), new Response(b, {
+              status: 200,
+              headers: { "Content-Type": b.type || "application/octet-stream" }
+            })).catch(() => {});
           }
         }
       } catch {}
@@ -2342,12 +2374,9 @@ async function fetchManifestData() {
   for (const baseUrl of VERSION_URLS) {
     try {
       const url = `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) {
-        lastStatus = `HTTP ${res.status}`;
-        continue;
-      }
-      return await res.json();
+      const { buf } = await fetchArrayBufferResilient(url);
+      const text = new TextDecoder().decode(buf);
+      return JSON.parse(text);
     } catch (err) {
       lastStatus = err?.message || "Network error";
     }
@@ -2365,26 +2394,31 @@ function setUpdateProgressUI(pct, speedText, etaText) {
 }
 
 async function overwriteStoredIndexHtml(htmlText, baseUrl) {
-  const indexUrl = resolveRemoteFileUrl("./index.html", baseUrl);
-  const bustUrl = `${indexUrl}${indexUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
-  const res = await fetch(bustUrl, { cache: "no-store" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  let latestHtml = htmlText;
+  if (!latestHtml) {
+    const indexUrl = resolveRemoteFileUrl("./index.html", baseUrl);
+    const bustUrl = `${indexUrl}${indexUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
+    const { buf } = await fetchArrayBufferResilient(bustUrl);
+    latestHtml = new TextDecoder().decode(buf);
+  }
 
-  const latestHtml = htmlText || await res.text();
-  if (!latestHtml || (!latestHtml.includes("<!DOCTYPE html") && !latestHtml.includes("<html"))) {
-    throw new Error("Invalid index.html");
+  const lower = String(latestHtml || "").toLowerCase();
+  if (!latestHtml || (!lower.includes("<!doctype html") && !lower.includes("<html"))) {
+    throw new Error("./index.html -> Invalid HTML");
   }
 
   if (typeof window.writeLocalIndexFile === "function") {
-    await window.writeLocalIndexFile(latestHtml);
+    try { await window.writeLocalIndexFile(latestHtml); } catch {}
   }
 
-  if ("caches" in window) {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.put("./index.html", new Response(latestHtml, {
-      status: 200,
-      headers: { "Content-Type": "text/html; charset=utf-8" }
-    }));
+  const cache = await openCacheSafe();
+  if (cache) {
+    try {
+      await cache.put("./index.html", new Response(latestHtml, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8" }
+      }));
+    } catch {}
   }
 
   return latestHtml;
@@ -2406,10 +2440,10 @@ async function applyRemoteContent(verLabel) {
   const manifestFiles = Array.isArray(remoteRelease?.files) && remoteRelease.files.length
     ? remoteRelease.files
     : [];
-  const filesToFetch = [...new Set(["./index.html", ...MEDIA_ASSET_FILES, ...manifestFiles])];
+  const filesToFetch = [...new Set(["./index.html", ...MEDIA_ASSET_FILES, ...OPTIONAL_EXTRA_FILES, ...manifestFiles])];
 
   const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
-  const cache = ("caches" in window) ? await caches.open(CACHE_NAME) : null;
+  const cache = await openCacheSafe();
   const startTime = performance.now();
   let totalBytesDownloaded = 0;
   let downloadedIndexHtmlText = "";
@@ -2418,56 +2452,59 @@ async function applyRemoteContent(verLabel) {
   try {
     for (let i = 0; i < filesToFetch.length; i++) {
       const relPath = filesToFetch[i];
+      const isRequiredIndex = relPath === "./index.html" || relPath.endsWith("/index.html");
       const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
       const bustUrl = `${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`;
-      const res = await fetch(bustUrl, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      const buf = await res.arrayBuffer();
-      if (!buf.byteLength) throw new Error("Empty file");
+      try {
+        const { buf, contentType } = await fetchArrayBufferResilient(bustUrl);
+        if (!buf || !buf.byteLength) throw new Error(`${relPath} -> Empty file`);
 
-      if (relPath === "./index.html" || relPath.endsWith("/index.html") || relPath.endsWith(".html")) {
-        const text = new TextDecoder().decode(buf);
-        if (!text.includes("<!DOCTYPE html") && !text.includes("<html")) {
-          throw new Error("Invalid HTML");
+        if (isRequiredIndex || relPath.endsWith(".html")) {
+          const text = new TextDecoder().decode(buf);
+          const lower = text.toLowerCase();
+          if (!lower.includes("<!doctype html") && !lower.includes("<html")) {
+            throw new Error(`${relPath} -> Invalid HTML`);
+          }
+          if (isRequiredIndex) downloadedIndexHtmlText = text;
         }
-        if (relPath === "./index.html" || relPath.endsWith("/index.html")) {
-          downloadedIndexHtmlText = text;
-        }
+
+        totalBytesDownloaded += buf.byteLength;
+        items.push({ relPath, buf, contentType });
+      } catch (fileErr) {
+        if (isRequiredIndex) throw fileErr;
       }
 
-      totalBytesDownloaded += buf.byteLength;
       const elapsedSec = Math.max(0.05, (performance.now() - startTime) / 1000);
       const speedBps = totalBytesDownloaded / elapsedSec;
       const completedCount = i + 1;
-      const avgBytesPerFile = totalBytesDownloaded / completedCount;
+      const avgBytesPerFile = totalBytesDownloaded / Math.max(1, items.length);
       const remainingFiles = Math.max(0, filesToFetch.length - completedCount);
       const etaSec = speedBps > 0 ? (remainingFiles * avgBytesPerFile) / speedBps : 0;
-      const pct = (completedCount / filesToFetch.length) * 100;
-
-      setUpdateProgressUI(pct, fmtSpeed(speedBps), fmtEta(etaSec));
-      items.push({ relPath, buf, contentType: res.headers.get("content-type") });
+      setUpdateProgressUI((completedCount / filesToFetch.length) * 100, fmtSpeed(speedBps), fmtEta(etaSec));
     }
 
     $("updateStatusText").textContent = d.updateApplying;
     setUpdateProgressUI(100, fmtSpeed(totalBytesDownloaded / Math.max(0.05, (performance.now() - startTime) / 1000)), "00:00");
 
     if (cache) {
-      const existingKeys = await caches.keys();
-      for (const key of existingKeys) {
-        if (key !== CACHE_NAME) {
-          await caches.delete(key).catch(() => {});
+      try {
+        const existingKeys = await caches.keys();
+        for (const key of existingKeys) {
+          if (key !== CACHE_NAME) {
+            await caches.delete(key).catch(() => {});
+          }
         }
-      }
-      for (const item of items) {
-        const headers = new Headers();
-        if (item.contentType) headers.set("Content-Type", item.contentType);
-        const resp = new Response(item.buf, { status: 200, headers });
-        await cache.put(new Request(item.relPath), resp);
-        if (MEDIA_ASSET_FILES.includes(item.relPath)) {
-          applyCachedMediaToDom(item.relPath, new Blob([item.buf], { type: item.contentType || "application/octet-stream" }));
+        for (const item of items) {
+          const headers = new Headers();
+          if (item.contentType) headers.set("Content-Type", item.contentType);
+          const resp = new Response(item.buf, { status: 200, headers });
+          await cache.put(new Request(item.relPath), resp);
+          if (MEDIA_ASSET_FILES.includes(item.relPath)) {
+            applyCachedMediaToDom(item.relPath, new Blob([item.buf], { type: item.contentType || "application/octet-stream" }));
+          }
         }
-      }
+      } catch {}
     }
 
     await overwriteStoredIndexHtml(downloadedIndexHtmlText, baseUrl);
@@ -2476,7 +2513,7 @@ async function applyRemoteContent(verLabel) {
     try { localStorage.setItem(APPLIED_UPDATE_KEY, String(appliedCode)); } catch {}
     forcedUpdate = false;
 
-    if (navigator.serviceWorker) {
+    if (navigator.serviceWorker && /^https?:$/i.test(location.protocol)) {
       const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
       if (reg?.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
       if (navigator.serviceWorker.controller) {
@@ -2486,7 +2523,7 @@ async function applyRemoteContent(verLabel) {
 
     showToast(d.toastSynced(verLabel || remoteRelease?.versionName || APP_VERSION_NAME));
     setTimeout(() => {
-      if (/^https?:$/i.test(location.protocol)) {
+      if (location.protocol === "https:") {
         const nextUrl = new URL(location.href);
         nextUrl.searchParams.set("v", String(appliedCode));
         location.replace(nextUrl.toString());
@@ -2494,13 +2531,14 @@ async function applyRemoteContent(verLabel) {
         location.reload();
       }
     }, 550);
-  } catch {
+  } catch (err) {
+    const reason = err?.message || "Error";
     isDownloadingUpdate = false;
     $("checkUpdateBtn").disabled = false;
     $("updateProgressWrap").classList.remove("active");
-    $("updateStatusText").textContent = d.toastSyncErr;
+    $("updateStatusText").textContent = `${d.toastSyncErr}: ${reason}`;
     if (remoteRelease) $("syncContentBtn").style.display = "flex";
-    showToast(d.toastSyncErr);
+    showToast(`${d.toastSyncErr}: ${reason}`);
   }
 }
 
