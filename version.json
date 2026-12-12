@@ -1,10 +1,19 @@
 {
-  "versionCode": 47,
-  "versionName": "v4.7",
+  "versionCode": 48,
+  "versionName": "v4.8",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
     "./sw.js",
+    "./theme/DominoPulse_animated_theme_120fps.mp4",
+    "./fonts/pricedown.ttf",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav"
+  ],
+  "assets": [
+    "./theme/DominoPulse_animated_theme_120fps.mp4",
     "./fonts/pricedown.ttf",
     "./sounds/Added.wav",
     "./sounds/Points.wav",
@@ -12,25 +21,25 @@
     "./sounds/game-rached-2065.wav"
   ],
   "notes": {
-    "en": "Smooth Settings scrolling, bottom nav clearance, and automatic index.html update overwrite.",
-    "ar": "تمرير سلس في الإعدادات ومساحة سفلية واضحة واستبدال تلقائي لملف index.html عند التحديث.",
-    "fr": "Défilement fluide des réglages, dégagement de la barre inférieure et remplacement auto de index.html."
+    "en": "Added the Default (Red, White & Black) theme with ./theme/DominoPulse_animated_theme_120fps.mp4 animated background and automatic media download/caching.",
+    "ar": "تمت إضافة المظهر الافتراضي (أحمر، أبيض وأسود) مع خلفية الفيديو المتحركة ./theme/DominoPulse_animated_theme_120fps.mp4 والتحميل والتخزين التلقائي للملفات.",
+    "fr": "Ajout du thème Par défaut (Rouge, Blanc et Noir) avec arrière-plan vidéo animé ./theme/DominoPulse_animated_theme_120fps.mp4 et téléchargement/mise en cache automatique."
   },
   "whatsNew": {
     "en": [
-      "Automatically fetches and overwrites index.html when applying an update.",
-      "Progress bar with download speed and estimated time replaces file names during updates.",
-      "Classic Theme refined with clean surfaces, crisp borders, and clear scoreboard typography."
+      "Added Default (Red, White & Black) theme with ./theme/DominoPulse_animated_theme_120fps.mp4 animated background.",
+      "Included ./theme/DominoPulse_animated_theme_120fps.mp4 in update downloads and offline cache.",
+      "Updated version to v4.8 across index.html, version.json, and sw.js."
     ],
     "ar": [
-      "جلب واستبدال ملف index.html تلقائياً عند تطبيق التحديث.",
-      "شريط تقدم مع سرعة التحميل والوقت المتبقي بدلاً من أسماء الملفات أثناء التحديث.",
-      "تحسين المظهر الكلاسيكي بسطوح هادئة وحدود بسيطة وخطوط واضحة."
+      "إضافة المظهر الافتراضي (أحمر، أبيض وأسود) مع خلفية الفيديو ./theme/DominoPulse_animated_theme_120fps.mp4.",
+      "إدراج ./theme/DominoPulse_animated_theme_120fps.mp4 ضمن ملفات التحديث والتخزين المؤقت دون إنترنت.",
+      "تحديث رقم الإصدار إلى v4.8 في index.html و version.json و sw.js."
     ],
     "fr": [
-      "Récupère et remplace automatiquement index.html lors de la mise à jour.",
-      "Barre de progression avec vitesse et temps estimé à la place des noms de fichiers.",
-      "Thème Classique affiné avec surfaces claires, bordures sobres et typographie lisible."
+      "Ajout du thème Par défaut (Rouge, Blanc et Noir) avec vidéo d'arrière-plan ./theme/DominoPulse_animated_theme_120fps.mp4.",
+      "Ajout de ./theme/DominoPulse_animated_theme_120fps.mp4 dans les téléchargements de mise à jour et le cache hors ligne.",
+      "Mise à jour de la version vers v4.8 dans index.html, version.json et sw.js."
     ]
   }
 }
