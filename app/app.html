@@ -38,7 +38,7 @@
   --btn2-bg: linear-gradient(135deg, var(--orange), color-mix(in srgb, var(--orange) 68%, #000));
   --btn2-fg: #fff;
   --shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
-  --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%230c0607'/%3E%3Cg transform='translate(46,42) rotate(-14)' fill='none' stroke='%23ff2a2a' stroke-opacity='0.14' stroke-width='1.5'%3E%3Crect width='28' height='52' rx='6'/%3E%3Cline x1='0' y1='26' x2='28' y2='26'/%3E%3Ccircle cx='14' cy='13' r='2' fill='%23ff7b1c' fill-opacity='0.22'/%3E%3Ccircle cx='14' cy='39' r='2' fill='%23ff2a2a' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%230c0607'/%3E%3Cg transform='translate(46,42) rotate(-14)' fill='none' stroke='%23ff2a2a' stroke-opacity='0.14' stroke-width='1.5'%3E%3Crect width='28' height='52' rx='6'/%3E%3Cline x1='0' y1='26' x2='28' y2='26'/%3E%3Ccircle cx='14' cy='13' r='2' fill='%23ff7b1c' fill-opacity='0.22'/%3E%3Ccircle cx='14' cy='39' r='2' fill='%23ff2a2a' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
   --page-bg: none;
 }
 
@@ -856,7 +856,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
         <div class="field-row">
           <span id="scoreTagModeLabel">Score Badges</span>
           <select id="scoreTagModeSelect">
-            <option value="wilayas" id="optTagWilayas">states (01–58)</option>
+            <option value="wilayas" id="optTagWilayas">States (01–58)</option>
             <option value="players" id="optTagPlayers">Famous Players (01–99)</option>
             <option value="off" id="optTagOff">Off</option>
           </select>
@@ -1215,7 +1215,7 @@ const ACHIEVEMENTS = [
   { id: "marathon_table", icon: "⏳", xp: 70, target: 1, name: { en: "Marathon Table", ar: "طاولة الماراثون", fr: "Table Marathon" }, desc: { en: "Finish with limit 300+ or 15+ active mins.", ar: "أنهِ مباراة بحد 300+ أو 15+ دقيقة.", fr: "Terminez à 300+ pts ou 15+ min." } },
   { id: "comeback_kid", icon: "🛡️", xp: 85, target: 35, name: { en: "Comeback Kid", ar: "عودة مستحيلة", fr: "Remontada" }, desc: { en: "Trail by 35+ points and still win.", ar: "تأخر بفارق 35+ نقطة ثم اربح.", fr: "Revenez d'un retard de 35+ pts et gagnez." } },
   { id: "undo_architect", icon: "↶", xp: 45, target: 1, name: { en: "Undo Architect", ar: "مهندس التراجع", fr: "Maître de l'Annulation" }, desc: { en: "Use Undo/restore and win the match.", ar: "استخدم التراجع أو الاستعادة ثم اربح.", fr: "Utilisez Annuler/Restaurer et gagnez." } },
-  { id: "wilaya_explorer", icon: "🗺️", xp: 50, target: 25, name: { en: "Wilaya Explorer", ar: "رحالة الولايات", fr: "Explorateur Régional" }, desc: { en: "Reach 25+ points on a side in one match.", ar: "صل إلى 25 نقطة أو أكثر في مباراة.", fr: "Atteignez 25+ points en un match." } },
+  { id: "wilaya_explorer", icon: "🗺️", xp: 50, target: 25, name: { en: "State Explorer", ar: "رحالة الولايات", fr: "Explorateur d'États" }, desc: { en: "Reach 25+ points on a side in one match.", ar: "صل إلى 25 نقطة أو أكثر في مباراة.", fr: "Atteignez 25+ points en un match." } },
   { id: "archivist", icon: "📚", xp: 80, secret: true, target: 5, name: { en: "Archivist", ar: "حارس السجل", fr: "Archiviste" }, desc: { en: "Save 5 matches to History.", ar: "احفظ 5 مباريات في السجل.", fr: "Enregistrez 5 matchs." } },
   { id: "clutch_closer", icon: "👑", xp: 90, secret: true, target: 1, name: { en: "Clutch Closer", ar: "حاسم سريع", fr: "Finisseur Rapide" }, desc: { en: "Win in 10 plays or fewer.", ar: "فُز في 10 إدخالات أو أقل.", fr: "Gagnez en 10 actions ou moins." } }
 ];
@@ -1320,8 +1320,8 @@ const UI = {
     settings: "الإعدادات", rules: "قواعد اللعب والنسخ الاحتياطي", lang: "اللغة",
     limitInp: "حد النقاط", quickChipsInp: "الأزرار السريعة (4)", themeMode: "نمط المظهر",
     tCrimson: "DOOM Eternal — نيران الجحيم", tGreen: "برولي — طاقة كاملة", tGta6: "GTA 6 — فايس سيتي", tLight: "المظهر الكلاسيكي",
-    scoreTagMode: "شارات النقاط", tagWilayas: "ولايات الجزائر (01–58)", tagPlayers: "أشهر اللاعبين (01–99)", tagOff: "إيقاف",
-    toastTagMode: m => m === "players" ? "شارات النقاط: أشهر اللاعبين" : m === "wilayas" ? "شارات النقاط: ولايات الجزائر" : "شارات النقاط: متوقفة",
+    scoreTagMode: "شارات النقاط", tagWilayas: "الولايات (01–58)", tagPlayers: "أشهر اللاعبين (01–99)", tagOff: "إيقاف",
+    toastTagMode: m => m === "players" ? "شارات النقاط: أشهر اللاعبين" : m === "wilayas" ? "شارات النقاط: الولايات" : "شارات النقاط: متوقفة",
     modeOnline: "الوضع متصل بالإنترنت", modeOffline: "الوضع غير متصل (أوفلاين)",
     bg: "خلفية المظهر", anim: "الرسوم المتحركة للخلفية", sound: "المؤثرات الصوتية", volume: "مستوى الصوت (حتى 300%)", testSound: "تجربة", haptic: "الاهتزاز اللمسي",
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد", releaseNotes: "عرض ملاحظات الإصدار",
@@ -1360,7 +1360,7 @@ const UI = {
     toastAssetsSynced: n => `تم تحميل ${n} من ملفات الصوت/الخطوط الناقصة`,
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: [
-      "تبديل شارات النقاط في الإعدادات بين ولايات الجزائر (01–58) أو أشهر اللاعبين (01–99) أو إيقافها.",
+      "تبديل شارات النقاط في الإعدادات بين الولايات (01–58) أو أشهر اللاعبين (01–99) أو إيقافها.",
       "إشعار منبثق عند فتح التطبيق يوضح حالة الاتصال (متصل أو أوفلاين).",
       "تحديث تلقائي دون الحاجة لحذف بيانات المباريات المحفوظة."
     ]
@@ -1392,8 +1392,8 @@ const UI = {
     settings: "Paramètres", rules: "Règles et sauvegarde", lang: "Langue",
     limitInp: "Limite de points", quickChipsInp: "Boutons rapides (4)", themeMode: "Mode du thème",
     tCrimson: "DOOM Eternal — Enfer", tGreen: "DBS Broly — Pleine puissance", tGta6: "GTA 6 — Vice City", tLight: "Thème Classique",
-    scoreTagMode: "Badges de score", tagWilayas: "Wilayas d'Algérie (01–58)", tagPlayers: "Joueurs célèbres (01–99)", tagOff: "Désactivé",
-    toastTagMode: m => m === "players" ? "Badges : Joueurs célèbres" : m === "wilayas" ? "Badges : Wilayas d'Algérie" : "Badges : Désactivés",
+    scoreTagMode: "Badges de score", tagWilayas: "États (01–58)", tagPlayers: "Joueurs célèbres (01–99)", tagOff: "Désactivé",
+    toastTagMode: m => m === "players" ? "Badges : Joueurs célèbres" : m === "wilayas" ? "Badges : États" : "Badges : Désactivés",
     modeOnline: "Mode en ligne", modeOffline: "Mode hors ligne",
     bg: "Arrière-plan du thème", anim: "Animations d'arrière-plan", sound: "Effets sonores", volume: "Volume (0–300%)", testSound: "Test", haptic: "Vibration haptique",
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés", releaseNotes: "Voir les notes de version",
@@ -1432,7 +1432,7 @@ const UI = {
     toastAssetsSynced: n => `${n} son(s)/police(s) manquant(s) téléchargé(s)`,
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: [
-      "Changez les badges de score dans les réglages : Wilayas d'Algérie (01–58), Joueurs célèbres (01–99) ou Désactivé.",
+      "Changez les badges de score dans les réglages : États (01–58), Joueurs célèbres (01–99) ou Désactivé.",
       "Notification au démarrage indiquant le mode En ligne ou Hors ligne.",
       "Mise en cache réseau prioritaire pour appliquer les mises à jour sans effacer vos scores."
     ]
@@ -2839,4 +2839,4 @@ ensureSoundsAndFontsDownloaded(DEFAULT_REMOTE_BASE, false);
 checkUpdate(true);
 </script>
 </body>
-                                                                      </html>
+</html>
