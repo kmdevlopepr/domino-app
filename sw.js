@@ -22,7 +22,11 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k.startsWith("km-domino-") && k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter(key => key.startsWith("km-domino-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
     )
   );
   self.clients.claim();
@@ -39,15 +43,24 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith("/version.json") || url.pathname.endsWith("/index.html")) {
+  const isManifestOrHtml =
+    url.pathname.endsWith("/version.json") ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/");
+
+  if (isManifestOrHtml) {
     event.respondWith(
-      fetch(event.request)
+      fetch(new Request(event.request.url, { cache: "no-store" }))
         .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(event.request).then(r => r || caches.match("./index.html")))
+        .catch(() =>
+          caches.match(event.request).then(cached => cached || caches.match("./index.html"))
+        )
     );
     return;
   }
@@ -58,7 +71,7 @@ self.addEventListener("fetch", event => {
       return fetch(event.request).then(res => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
         }
         return res;
       });
