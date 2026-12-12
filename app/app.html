@@ -593,8 +593,32 @@ html[dir="rtl"] .winner-modal-title { font-family: var(--ar-font); font-size: 22
 .winner-pill { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
 .winner-pill strong { color: var(--text); font-weight: 850; }
 
-.toast { position: fixed; left: 50%; bottom: 68px; transform: translate3d(-50%,16px,0); max-width: min(92vw,520px); background: var(--panel); color: var(--text); border: 1px solid var(--accent); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.toast.show { opacity: 1; transform: translate3d(-50%,0,0); }
+.toast {
+  position: fixed;
+  left: 50%;
+  top: calc(14px + env(safe-area-inset-top));
+  bottom: auto;
+  transform: translate3d(-50%, -18px, 0);
+  max-width: min(92vw, 520px);
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+  z-index: 35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
 
 .hist-item { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); margin-bottom: 10px; overflow: hidden; }
 .hist-item.open { border-color: var(--accent); }
