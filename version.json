@@ -5,6 +5,7 @@
   "files": [
     "./index.html",
     "./sw.js",
+    "./app/file_00000000086081f4bc684d4e34717eaf.png",
     "./theme/DominoPulse_animated_theme_120fps.mp4",
     "./fonts/pricedown.ttf",
     "./sounds/Added.wav",
@@ -13,6 +14,7 @@
     "./sounds/game-rached-2065.wav"
   ],
   "assets": [
+    "./app/file_00000000086081f4bc684d4e34717eaf.png",
     "./theme/DominoPulse_animated_theme_120fps.mp4",
     "./fonts/pricedown.ttf",
     "./sounds/Added.wav",
