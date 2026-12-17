@@ -435,7 +435,25 @@ body.theme-light .btn-secondary { background: #ffffff; }
 .toolbar .btn-undo { flex: 0 0 auto; padding: 12px 16px; color: var(--accent-soft); }
 .mini-btn { height: 38px; min-width: 38px; padding: 0 10px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 800; }
 .mini-btn.danger { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
-.notice { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line)); color: var(--muted); font-size: 12px; line-height: 1.5; margin: 12px 0 4px; text-align: start; }
+
+/* Fixed overflow & wrapping for .notice and long strings */
+.notice {
+  max-width: 100%;
+  width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 12px 0 4px;
+  text-align: start;
+}
 body.theme-light .notice { background: #ffffff; border-color: var(--line); }
 
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; padding: 14px; }
@@ -472,7 +490,7 @@ body.theme-light .notice { background: #ffffff; border-color: var(--line); }
 .ach-prog-text { font-size: 10.5px; font-weight: 800; color: var(--muted); }
 
 .field-group { padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-.field-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.field-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); min-width: 0; }
 .field-row:last-child { border-bottom: 0; }
 .field-control-wrap { display: inline-flex; align-items: center; gap: 8px; }
 .flag-badge { font-size: 18px; line-height: 1; }
@@ -485,8 +503,8 @@ body.theme-light .notice { background: #ffffff; border-color: var(--line); }
 .toggle-chip { min-width: 96px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--muted); font-size: 12px; font-weight: 850; }
 .toggle-chip.is-on { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-fg); border-color: transparent; }
 body.theme-gta6 .toggle-chip.is-on { color: #fff; }
-.info-label { color: var(--muted); font-size: 13px; font-weight: 600; text-align: start; }
-.info-val { color: var(--text); font-size: 13px; font-weight: 800; text-align: end; }
+.info-label { color: var(--muted); font-size: 13px; font-weight: 600; text-align: start; min-width: 0; }
+.info-val { color: var(--text); font-size: 13px; font-weight: 800; text-align: end; overflow-wrap: anywhere; word-break: break-word; }
 .info-val.accent { color: var(--orange); }
 .info-val.creator-pill {
   color: var(--accent-soft);
@@ -522,6 +540,7 @@ html[dir="rtl"] .about-studio-badge { font-family: var(--ar-font); letter-spacin
   color: var(--orange); font-size: 12.5px; font-weight: 800;
   padding: 6px 11px; border-radius: 10px;
   background: var(--panel2); border: 1px solid var(--line);
+  overflow-wrap: anywhere; word-break: break-word;
   transition: transform .14s ease, border-color .14s ease, color .14s ease;
 }
 .social-link:active { transform: scale(.96); border-color: var(--accent); color: var(--accent-soft); }
@@ -530,6 +549,8 @@ html[dir="rtl"] .about-studio-badge { font-family: var(--ar-font); letter-spacin
 .backup-actions .btn { min-height: 46px; font-size: 12px; padding: 10px 8px; }
 
 .whatsnew-card, .update-box {
+  max-width: 100%;
+  overflow: hidden;
   margin-top: 12px; padding: 14px; border-radius: 18px;
   background: var(--panel); border: 1px solid var(--line);
   display: flex; flex-direction: column; align-items: stretch; gap: 10px;
@@ -538,6 +559,7 @@ html[dir="rtl"] .about-studio-badge { font-family: var(--ar-font); letter-spacin
 .update-status {
   display: flex; flex-direction: column; align-items: flex-start;
   font-size: 12px; color: var(--muted); line-height: 1.5; text-align: start;
+  overflow-wrap: anywhere; word-break: break-word;
 }
 .update-status strong { color: var(--text); }
 .update-progress-wrap {
@@ -567,13 +589,14 @@ ol.whatsnew-list {
   display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
   font-size: 12.5px; line-height: 1.5; text-align: start;
 }
-ol.whatsnew-list li { text-align: start; }
+ol.whatsnew-list li { text-align: start; overflow-wrap: anywhere; word-break: break-word; }
 ol.whatsnew-list li::marker { color: var(--accent); font-weight: 850; }
 .update-notes-box {
   margin: 12px 0 18px; padding: 12px 14px; border-radius: 14px;
   background: var(--panel2); border: 1px solid var(--line);
   display: flex; flex-direction: column; align-items: flex-start;
   font-size: 13px; line-height: 1.55; text-align: start; white-space: pre-line;
+  overflow-wrap: anywhere; word-break: break-word;
 }
 .modal-actions { display: flex; flex-direction: column; align-items: stretch; gap: 9px; }
 
@@ -903,7 +926,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="whatsnew-card">
       <div class="update-top">
         <span class="info-label" id="whatsNewCardTitle">What's New</span>
-        <span class="update-badge ok" id="whatsNewVersionBadge">v4.8</span>
+        <span class="update-badge ok" id="whatsNewVersionBadge">v4.9</span>
       </div>
       <ol class="whatsnew-list" id="whatsNewList"></ol>
       <button class="btn btn-secondary" id="openWhatsNewModalBtn" type="button">View Release Notes</button>
@@ -928,7 +951,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="update-box">
       <div class="update-top">
         <span class="info-label" id="updateTitleLabel">App Update</span>
-        <span class="update-badge" id="updateBadge">v4.8</span>
+        <span class="update-badge" id="updateBadge">v4.9</span>
       </div>
       <div class="update-status" id="updateStatusText">Check for updates to download and apply the latest version automatically.</div>
       <div class="update-progress-wrap" id="updateProgressWrap">
@@ -960,13 +983,13 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="card">
       <div class="about-card-head">
         <span class="about-studio-badge" id="aboutStudioTag">KM STUDIO</span>
-        <span class="about-status-pill" id="aboutStatusPill">v4.8 • Offline Ready</span>
+        <span class="about-status-pill" id="aboutStatusPill">v4.9 • Offline Ready</span>
       </div>
       <div class="field-group">
         <div class="field-row"><span class="info-label" id="infoAppLabel">Application</span><span class="info-val">KM STUDIO — Domino</span></div>
         <div class="field-row"><span class="info-label" id="infoAuthorLabel">Author</span><span class="info-val creator-pill">Khaled Mokdad</span></div>
         <div class="field-row"><span class="info-label" id="infoStudioLabel">Studio</span><span class="info-val">KM STUDIO</span></div>
-        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val accent">v4.8</span></div>
+        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val accent">v4.9</span></div>
         <div class="field-row"><span class="info-label" id="infoStorageLabel">Data Storage</span><span class="info-val" id="infoStorageVal">Local Device (Offline)</span></div>
         <div class="field-row"><span class="info-label">Facebook</span><a class="social-link" id="fbLink" href="https://www.facebook.com/share/1RCsq4Z2qn/" target="_blank" rel="noopener noreferrer">Open Profile ↗</a></div>
         <div class="field-row"><span class="info-label">WhatsApp</span><a class="social-link" href="https://wa.me/213655919446" target="_blank" rel="noopener noreferrer">+213 655 91 94 46 ↗</a></div>
@@ -976,7 +999,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     </div>
 
     <div class="notice" id="settingsNotice">
-      Double-tap any card to open the add score popup. Uses ./sounds/Added.wav on score add/Apply, ./sounds/Points.wav while typing in inputs, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.
+      Double-tap any card to open the add score popup. Automatically checks &amp; downloads missing sounds and fonts, and uses ./sounds/Added.wav on score add/Apply, ./sounds/Points.wav while typing in inputs, ./sounds/Delete.mp3 when deleting a score row, and ./sounds/game-rached-2065.wav on win.
     </div>
   </main>
 </div>
@@ -1002,7 +1025,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
   <div class="modal-card winner-modal-card" id="updateModalCard">
     <div class="winner-trophy" id="updateModalIcon">🚀</div>
     <div class="winner-badge" id="updateModalBadge">What's New</div>
-    <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v4.8</span></h2>
+    <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v4.9</span></h2>
     <div class="update-notes-box" id="updateModalNotes"></div>
     <div class="modal-actions">
       <button class="btn btn-primary full" id="updateModalSyncBtn" type="button">Download Update</button>
@@ -1097,7 +1120,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <span id="navStats">Stats</span>
   </button>
   <button class="nav-btn" data-target="settings" type="button">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
     <span id="navSettings">Settings</span>
   </button>
 </nav>
