@@ -1,4 +1,4 @@
-const CACHE_NAME = "km-domino-v5.0";
+const CACHE_NAME = "km-domino-v5.1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
