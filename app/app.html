@@ -301,13 +301,42 @@ body.theme-gta6:not(.bg-off) .gta6-bg-layer { opacity: 1; visibility: visible; }
 .app.shake-hit { animation: shakeHit .28s ease; }
 .app.shake-win, .winner-modal-card.shake-win { animation: shakeWin .6s ease; }
 
+/* Damage Glow Border Effect (>= 70 points, active match only) */
+.damage-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .28s ease, visibility .28s ease;
+  background:
+    radial-gradient(ellipse at center,
+      transparent 45%,
+      rgba(255, 0, 20, 0.08) 65%,
+      rgba(255, 0, 20, 0.45) 100%);
+  box-shadow: inset 0 0 100px 25px
+      rgba(255, 0, 20, 0.5);
+  animation: damagePulse 1.5s ease-in-out infinite;
+}
+.damage-glow.active {
+  opacity: 1;
+  visibility: visible;
+}
+@keyframes damagePulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+body.anim-off .damage-glow { animation: none !important; }
+body.anim-off .damage-glow.active { opacity: 0.8; }
+
 body.anim-off .anim-part,
 body.anim-off .app.shake-hit,
 body.anim-off .app.shake-win,
 body.anim-off .winner-modal-card.shake-win { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .anim-part, .app.shake-hit, .app.shake-win, .winner-modal-card.shake-win,
-  .splash-domino { animation: none !important; }
+  .splash-domino, .damage-glow { animation: none !important; }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scrollbar-width: none; }
@@ -663,144 +692,225 @@ ol.whatsnew-list li::marker { color: var(--accent); font-weight: 850; }
   font-weight: 750;
 }
 
+/* Keep App Updated Modal — Reference Artwork Design */
 .promo-update-card {
   position: relative;
   overflow: hidden;
-  padding: 18px 16px 16px;
-  border-radius: 24px;
+  width: min(100%, 400px);
+  padding: 18px 18px 20px;
+  border-radius: 28px;
   background:
-    radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 62%),
-    linear-gradient(165deg, color-mix(in srgb, var(--panel2) 92%, #000), var(--panel));
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px rgba(255, 255, 255, 0.12);
+    radial-gradient(ellipse at 50% 34%, rgba(255, 24, 38, 0.34), rgba(145, 6, 18, 0.16) 44%, rgba(10, 4, 6, 0.96) 76%),
+    linear-gradient(180deg, #1b0609 0%, #090305 100%);
+  border: 1.5px solid rgba(255, 76, 88, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(255, 30, 48, 0.32),
+    0 0 36px rgba(255, 22, 42, 0.42),
+    0 26px 64px rgba(0, 0, 0, 0.88),
+    inset 0 0 28px rgba(255, 32, 48, 0.28);
 }
-body.theme-light .promo-update-card {
-  background: #ffffff;
-  border-color: var(--line);
-  box-shadow: 0 20px 44px rgba(24, 26, 32, 0.16);
+.promo-update-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='150' viewBox='0 0 90 150'%3E%3Cg transform='translate(14,18) rotate(-18)' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Crect width='44' height='84' rx='9'/%3E%3Cline x1='0' y1='42' x2='44' y2='42'/%3E%3Ccircle cx='13' cy='14' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='31' cy='28' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='56' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='31' cy='70' r='3.5' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 130px 210px;
 }
 .promo-top-bar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.promo-top-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.promo-close-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
-  background: color-mix(in srgb, var(--panel2) 88%, var(--accent) 12%);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.14);
-  transition: transform .16s cubic-bezier(.34, 1.56, .64, 1), background .16s ease, border-color .16s ease, color .16s ease;
-}
-.promo-close-btn:hover {
-  border-color: var(--accent);
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: var(--btn-fg);
-  transform: rotate(90deg) scale(1.05);
-}
-.promo-close-btn:active {
-  transform: scale(.9);
-}
-.promo-close-btn svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  display: block;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 .promo-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 8px;
+  padding: 6px 15px 6px 12px;
   border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--accent-soft);
-  background: color-mix(in srgb, var(--accent) 16%, var(--panel2));
-  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  color: #fff5f6;
+  background: linear-gradient(90deg, rgba(175, 10, 22, 0.92), rgba(235, 24, 38, 0.85) 60%, rgba(120, 6, 14, 0.72));
+  border: 1px solid rgba(255, 118, 128, 0.52);
+  box-shadow: 0 4px 16px rgba(220, 12, 28, 0.45), inset 0 1px rgba(255, 255, 255, 0.3);
 }
-html[dir="rtl"] .promo-chip { letter-spacing: 0; text-transform: none; font-size: 11.5px; }
-.promo-ver-pill {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 900;
-  color: var(--orange);
-  background: color-mix(in srgb, var(--orange) 14%, var(--panel2));
-  border: 1px solid color-mix(in srgb, var(--orange) 34%, transparent);
+html[dir="rtl"] .promo-chip { font-style: normal; }
+.promo-chip svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+.promo-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 96, 106, 0.55);
+  background: radial-gradient(circle at 35% 30%, rgba(92, 14, 22, 0.9), rgba(24, 5, 8, 0.96));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.22);
+  transition: transform .16s cubic-bezier(.34, 1.56, .64, 1), border-color .16s ease, box-shadow .16s ease;
+}
+.promo-close-btn:hover {
+  border-color: #ff6b78;
+  box-shadow: 0 0 18px rgba(255, 38, 56, 0.55);
+  transform: scale(1.06);
+}
+.promo-close-btn:active { transform: scale(.92); }
+.promo-close-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .post-splash-banner {
   position: relative;
+  z-index: 2;
   width: 100%;
-  height: 152px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
-  background:
-    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 65%),
-    linear-gradient(145deg, var(--panel2), var(--panel));
-  margin-bottom: 12px;
+  height: 156px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 2px;
 }
-.post-splash-fallback {
-  position: absolute;
-  inset: 0;
+.promo-domino-svg {
+  width: 245px;
+  height: 154px;
+  overflow: visible;
+  filter: drop-shadow(0 12px 24px rgba(255, 16, 32, 0.55));
+}
+.promo-title-block {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin: 0 0 14px;
+}
+.promo-title-main {
+  font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
+  font-size: clamp(34px, 9.5vw, 44px);
+  line-height: 0.96;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 5px 16px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 24, 38, 0.35);
+}
+.promo-title-sub {
+  font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
+  font-size: clamp(38px, 10.6vw, 49px);
+  line-height: 1.02;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #ff1925;
+  text-shadow: 0 4px 0 #7c060e, 0 10px 24px rgba(255, 16, 32, 0.65);
+}
+html[dir="rtl"] .promo-title-main,
+html[dir="rtl"] .promo-title-sub {
+  font-style: normal;
+  letter-spacing: 0;
+}
+.promo-swoosh {
+  width: 78%;
+  height: 14px;
+  margin: 4px auto 0;
+  display: block;
+}
+.promo-desc-box {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 18px;
+  padding: 4px 4px 2px;
+  background: transparent;
+  border: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 800;
-  z-index: 1;
+  gap: 13px;
+  text-align: start;
 }
-.post-splash-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, 0.45) 100%);
-  pointer-events: none;
-  z-index: 3;
+.promo-shield-wrap {
+  width: 46px;
+  height: 52px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-inline-end: 1.5px solid rgba(255, 58, 72, 0.72);
+  padding-inline-end: 12px;
 }
-.post-splash-banner img {
+.promo-shield-wrap svg {
+  width: 34px;
+  height: 38px;
+  stroke: #f4f4f6;
+  stroke-width: 2.3;
+  fill: rgba(255, 255, 255, 0.04);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.promo-desc-text {
+  font-size: 14px;
+  line-height: 1.38;
+  font-weight: 600;
+  font-style: italic;
+  color: #f3f4f6;
+}
+html[dir="rtl"] .promo-desc-text { font-style: normal; font-size: 13.5px; }
+.promo-desc-text strong {
+  color: #ff2230;
+  font-weight: 850;
+}
+.promo-cta-btn {
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  min-height: 56px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 138, 148, 0.72);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(120, 4, 12, 0.45) 52%, rgba(190, 10, 22, 0.92) 100%),
+    linear-gradient(90deg, #a60814 0%, #ff1a28 50%, #a60814 100%);
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 850;
+  font-style: italic;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow:
+    0 0 28px rgba(255, 22, 38, 0.62),
+    0 10px 24px rgba(0, 0, 0, 0.65),
+    inset 0 2px 3px rgba(255, 255, 255, 0.52);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
-.post-splash-banner img.is-hidden {
-  opacity: 0;
+html[dir="rtl"] .promo-cta-btn { font-style: normal; }
+.promo-cta-btn:active {
+  transform: scale(.97);
+  box-shadow: 0 0 18px rgba(255, 22, 38, 0.5), 0 4px 12px rgba(0, 0, 0, 0.6);
 }
-.promo-desc-box {
-  margin: 0 0 14px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--panel2) 86%, transparent);
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text);
-  text-align: center;
+.promo-chevrons {
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -3px;
+  font-size: 20px;
 }
+html[dir="rtl"] .promo-chevrons { transform: scaleX(-1); }
 
 .winner-trophy { font-size: 36px; line-height: 1; text-align: center; margin-bottom: 6px; }
 .winner-badge { text-align: center; font-size: 11px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
@@ -863,7 +973,7 @@ body.theme-light .modal-backdrop { background: rgba(24, 26, 32, 0.45); backdrop-
 .modal-backdrop.open { display: flex; animation: fade .14s ease; }
 #appUpdateModal { z-index: 32; }
 #confirmRowModal { z-index: 35; }
-#postSplashUpdateModal { z-index: 45; }
+#postSplashUpdateModal { z-index: 45; background: rgba(4, 2, 3, 0.84); }
 .modal-card { width: min(100%, 420px); max-height: 90dvh; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); animation: popIn .18s cubic-bezier(.22,1,.36,1); }
 body.theme-light .modal-card { border-radius: 18px; }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
@@ -897,6 +1007,8 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 </style>
 </head>
 <body>
+<div class="damage-glow" id="damageGlow" aria-hidden="true"></div>
+
 <div class="splash-screen" id="splashScreen" aria-hidden="true">
   <div class="splash-stage">
     <div class="splash-domino" id="splashDomino">
@@ -1199,33 +1311,96 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 </div>
 
 <div class="modal-backdrop" id="postSplashUpdateModal" role="dialog" aria-modal="true">
-  <div class="modal-card promo-update-card" id="postSplashUpdateCard">
+  <div class="promo-update-card" id="postSplashUpdateCard">
     <div class="promo-top-bar">
-      <span class="promo-chip" id="postSplashBadge">Keep Updated</span>
-      <div class="promo-top-right">
-        <span class="promo-ver-pill">v4.9</span>
-        <button class="promo-close-btn" id="postSplashCloseBtn" type="button" aria-label="Close">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
+      <span class="promo-chip" id="postSplashBadge">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+        <span id="postSplashBadgeText">Keep Updated</span>
+      </span>
+      <button class="promo-close-btn" id="postSplashCloseBtn" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
     </div>
-    <h2 class="winner-modal-title" id="postSplashTitle">Keep App <span>Updated</span></h2>
+
     <div class="post-splash-banner" id="postSplashBanner">
-      <div class="post-splash-fallback" aria-hidden="true">
-        <span>KM STUDIO • DOMINO</span>
+      <svg class="promo-domino-svg" viewBox="0 0 260 162" aria-hidden="true">
+        <defs>
+          <radialGradient id="promoGlow" cx="52%" cy="54%" r="48%">
+            <stop offset="0%" stop-color="#ff2838" stop-opacity="0.88"/>
+            <stop offset="55%" stop-color="#b80917" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#0a0305" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="dominoFace" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#f2f2f6"/>
+            <stop offset="100%" stop-color="#c9cad4"/>
+          </linearGradient>
+          <linearGradient id="dominoEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9ca0ad"/>
+            <stop offset="100%" stop-color="#454752"/>
+          </linearGradient>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff1f30" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#ff5764" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="82%" stop-color="#ff2032" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#ff1f30" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="132" cy="86" rx="112" ry="52" fill="url(#promoGlow)"/>
+        <g transform="translate(36, 56) rotate(-25)">
+          <rect x="2" y="4" width="84" height="44" rx="9" fill="url(#dominoEdge)"/>
+          <rect x="0" y="0" width="84" height="44" rx="9" fill="url(#dominoFace)"/>
+          <line x1="42" y1="5" x2="42" y2="39" stroke="#30323a" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="15" cy="14" r="4.2" fill="#18191f"/>
+          <circle cx="29" cy="30" r="4.2" fill="#18191f"/>
+          <circle cx="55" cy="14" r="4.2" fill="#18191f"/>
+          <circle cx="71" cy="30" r="4.2" fill="#18191f"/>
+        </g>
+        <ellipse cx="134" cy="96" rx="92" ry="30" transform="rotate(-14 134 96)" fill="none" stroke="url(#ringGrad)" stroke-width="4.5"/>
+        <ellipse cx="134" cy="96" rx="78" ry="23" transform="rotate(-14 134 96)" fill="none" stroke="#ff2638" stroke-opacity="0.55" stroke-width="2"/>
+        <g transform="translate(106, 12) rotate(17)">
+          <rect x="4" y="6" width="58" height="106" rx="12" fill="url(#dominoEdge)"/>
+          <rect x="0" y="0" width="58" height="106" rx="12" fill="url(#dominoFace)"/>
+          <line x1="7" y1="53" x2="51" y2="53" stroke="#1d1e24" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="42" cy="18" r="5.2" fill="#14151a"/>
+          <circle cx="42" cy="38" r="5.2" fill="#14151a"/>
+          <circle cx="16" cy="70" r="5.2" fill="#14151a"/>
+          <circle cx="42" cy="70" r="5.2" fill="#14151a"/>
+          <circle cx="16" cy="91" r="5.2" fill="#14151a"/>
+          <circle cx="42" cy="91" r="5.2" fill="#14151a"/>
+        </g>
+        <circle cx="52" cy="108" r="2.2" fill="#ff9ca4"/>
+        <circle cx="216" cy="64" r="2.5" fill="#ffd2d6"/>
+        <polygon points="82,118 84,123 89,125 84,127 82,132 80,127 75,125 80,123" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <div class="promo-title-block">
+      <div class="promo-title-main" id="postSplashTitleMain">Keep app</div>
+      <div class="promo-title-sub" id="postSplashTitleSub">updated</div>
+      <svg class="promo-swoosh" viewBox="0 0 280 18" aria-hidden="true">
+        <path d="M8 15 Q138 2 272 11 Q152 9 8 15 Z" fill="#ff1e2e"/>
+        <path d="M180 8 L272 11 L226 15 Z" fill="#ff8a1e"/>
+      </svg>
+    </div>
+
+    <div class="promo-desc-box">
+      <div class="promo-shield-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.5l7.5 3.2v5.8c0 5.1-3.2 9.4-7.5 10.9-4.3-1.5-7.5-5.8-7.5-10.9V5.7L12 2.5z"></path>
+          <polyline points="8.5 12.2 11 14.8 15.8 9.8"></polyline>
+        </svg>
       </div>
-      <img
-        id="postSplashImg"
-        src="./app/file_00000000086081f4bc684d4e34717eaf.png"
-        alt="Keep App Updated"
-        onload="this.classList.remove('is-hidden')"
-        onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/app/file_00000000086081f4bc684d4e34717eaf.png'; } else { this.classList.add('is-hidden'); }"
-      >
+      <div class="promo-desc-text" id="postSplashDesc">
+        Keep the app updated for a <strong>better</strong> experience, <strong>smoother</strong> performance, and the <strong>latest</strong> features.
+      </div>
     </div>
-    <div class="promo-desc-box" id="postSplashDesc">Keep the app updated for a better experience, smoother performance, and the latest features.</div>
-    <div class="modal-actions">
-      <button class="btn btn-primary full" id="postSplashContinueBtn" type="button">Continue to Game</button>
-    </div>
+
+    <button class="promo-cta-btn" id="postSplashContinueBtn" type="button">
+      <span id="postSplashContinueText">Continue to Game</span>
+      <span class="promo-chevrons" aria-hidden="true">»</span>
+    </button>
   </div>
 </div>
 
@@ -1345,19 +1520,19 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 </nav>
 
 <script>
-const STORAGE_KEY = "km_domino_app_v50";
+const STORAGE_KEY = "km_domino_app_v49";
 const APPLIED_UPDATE_KEY = "km_domino_applied_ver_code";
 const DISMISS_TODAY_KEY = "km_domino_dismiss_update_today";
-const CACHE_NAME = "km-domino-v5.0";
+const CACHE_NAME = "km-domino-v4.9";
 const THEMES = ["crimson", "green", "gta6", "light"];
 const LANGUAGES = ["en", "ar", "fr"];
 const LANG_FLAGS = { en: "🇺🇸", ar: "🇩🇿", fr: "🇫🇷" };
-const APP_VERSION_NAME = "v5.0";
-const APP_VERSION_CODE = 50;
+const APP_VERSION_NAME = "v4.9";
+const APP_VERSION_CODE = 49;
 
 const RELEASE_MANIFEST = {
-  versionCode: 50,
-  versionName: "v5.0",
+  versionCode: 49,
+  versionName: "v4.9",
   baseUrl: "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   files: [
     "./index.html",
@@ -1380,25 +1555,25 @@ const RELEASE_MANIFEST = {
     "./sounds/game-rached-2065.wav"
   ],
   notes: {
-    en: "Added confirmation dialog before deleting or restoring score rows and removed vertical dividers between score columns.",
-    ar: "إضافة نافذة تأكيد قبل حذف أو استعادة نقاط الجدول وإزالة الخطوط الوسطية بين أعمدة النقاط.",
-    fr: "Ajout d'une confirmation avant suppression/restauration des scores et retrait des bordures centrales."
+    en: "Added 70+ danger border glow, Keep App Updated modal design, and confirmation on row delete/restore.",
+    ar: "إضافة توهج الخطر عند 70 نقطة، وتصميم نافذة التحديث، وتأكيد حذف أو استعادة الصفوف.",
+    fr: "Ajout de l'effet danger dès 70 pts, nouvelle modale de mise à jour et confirmation des lignes."
   },
   whatsNew: {
     en: [
-      "Confirmation dialog before deleting or restoring a score row.",
-      "Removed middle vertical dividers between score points in the table.",
-      "Domino tails (pips) update right on the down bounce hit."
+      "Red border danger glow when any score reaches 70+ (cleared on game end or below 70).",
+      "New Keep App Updated modal design with 3D dominoes and shield badge.",
+      "Confirmation dialog before deleting or restoring a score row."
     ],
     ar: [
-      "نافذة تأكيد قبل حذف أو استعادة أي صف من جدول النقاط.",
-      "إزالة الخطوط الوسطية العمودية بين نقاط الجدول.",
-      "تتغير نقاط حجر الدومينو مباشرة عند الهبوط في القفزة."
+      "توهج أحمر على الحواف عند وصول أي نتيجة إلى 70+ (يزول عند نهاية المباراة أو أقل من 70).",
+      "تصميم جديد لنافذة تحديث التطبيق مع أحجار دومينو ثلاثية الأبعاد.",
+      "نافذة تأكيد قبل حذف أو استعادة أي صف من جدول النقاط."
     ],
     fr: [
-      "Confirmation avant suppression ou restauration d'une ligne de score.",
-      "Suppression des séparateurs verticaux centraux du tableau.",
-      "Les points du domino changent à chaque impact bas du rebond."
+      "Effet rouge sur les bords dès 70 pts (retiré en fin de partie ou sous 70).",
+      "Nouveau design de mise à jour avec dominos 3D et badge bouclier.",
+      "Confirmation avant suppression ou restauration d'une ligne de score."
     ]
   }
 };
@@ -1521,8 +1696,9 @@ const UI = {
     backBoard: "Back to Scoreboard",
     nav: ["Game", "History", "Stats", "Settings"],
     postSplashBadge: "Keep Updated",
-    postSplashTitle: "Keep App <span>Updated</span>",
-    postSplashDesc: "Keep the app updated for a better experience, smoother performance, and the latest features.",
+    postSplashTitleMain: "Keep app",
+    postSplashTitleSub: "updated",
+    postSplashDesc: 'Keep the app updated for a <strong>better</strong> experience, <strong>smoother</strong> performance, and the <strong>latest</strong> features.',
     postSplashContinueBtn: "Continue to Game",
     toastPaused: "Timer paused", toastResumed: "Timer resumed",
     toastLimit: n => `Limit set to ${n}`, toastChips: "Quick chips updated",
@@ -1594,8 +1770,9 @@ const UI = {
     backBoard: "العودة إلى لوحة النتائج",
     nav: ["اللعب", "السجل", "الإحصائيات", "الإعدادات"],
     postSplashBadge: "ابقَ محدّثاً",
-    postSplashTitle: "احرص على <span>تحديث التطبيق</span>",
-    postSplashDesc: "ابقِ التطبيق محدّثاً للحصول على تجربة أفضل وأداء أسرع وأحدث المزايا.",
+    postSplashTitleMain: "احرص على تحديث",
+    postSplashTitleSub: "التطبيق",
+    postSplashDesc: 'ابقِ التطبيق محدّثاً للحصول على تجربة <strong>أفضل</strong> وأداء <strong>أسرع</strong> وأحدث <strong>المزايا</strong>.',
     postSplashContinueBtn: "متابعة إلى اللعبة",
     toastPaused: "تم إيقاف المؤقت", toastResumed: "تم استئناف المؤقت",
     toastLimit: n => `تم ضبط الحد على ${n}`, toastChips: "تم تحديث الأزرار السريعة",
@@ -1667,8 +1844,9 @@ const UI = {
     backBoard: "Retour au tableau",
     nav: ["Jeu", "Historique", "Stats", "Réglages"],
     postSplashBadge: "Restez à jour",
-    postSplashTitle: "Gardez l'app <span>à jour</span>",
-    postSplashDesc: "Gardez l'application à jour pour une meilleure expérience, de meilleures performances et les dernières nouveautés.",
+    postSplashTitleMain: "Gardez l'app",
+    postSplashTitleSub: "à jour",
+    postSplashDesc: "Gardez l'application à jour pour une <strong>meilleure</strong> expérience, des performances <strong>plus fluides</strong> et les <strong>dernières</strong> nouveautés.",
     postSplashContinueBtn: "Continuer vers le jeu",
     toastPaused: "Minuteur en pause", toastResumed: "Minuteur repris",
     toastLimit: n => `Limite fixée à ${n}`, toastChips: "Boutons rapides mis à jour",
@@ -1717,7 +1895,7 @@ const baseState = {
   nameA: "Team A", nameB: "Team B", soloNames: ["Player 1", "Player 2", "Player 3", "Player 4"],
   startedAt: fmtTime(initNow), startedDate: fmtDate(initNow),
   activeElapsedMs: 0, timerPaused: false,
-  plays: [], soloPlays: [], history: [], winnerAnnouncedFor: ""
+  plays: [], soloPlays: [], history: [], winnerAnnouncedFor: "", matchEnded: false
 };
 
 function normalizeState(raw, fallback = baseState) {
@@ -1738,6 +1916,7 @@ function normalizeState(raw, fallback = baseState) {
     theme: THEMES.includes(raw.theme) ? raw.theme : fallback.theme,
     scoreTagMode: ["wilayas", "players", "off"].includes(raw.scoreTagMode) ? raw.scoreTagMode : fallback.scoreTagMode,
     soundVolume,
+    matchEnded: Boolean(raw.matchEnded),
     soloNames: Array.isArray(raw.soloNames) && raw.soloNames.length === 4 ? raw.soloNames : [...DEFAULT_SOLO_NAMES.en],
     plays: Array.isArray(raw.plays) ? raw.plays : [],
     soloPlays: Array.isArray(raw.soloPlays) ? raw.soloPlays : [],
@@ -1759,29 +1938,12 @@ let audioCtx = null, compressorNode = null;
 const mediaGains = {};
 const blobUrlCache = new Map();
 
-// Domino Pip Layout (3x3 indices 0..8)
 const PIP_POSITIONS = {
-  0: [],
-  1: [4],
-  2: [2, 6],
-  3: [2, 4, 6],
-  4: [0, 2, 6, 8],
-  5: [0, 2, 4, 6, 8],
-  6: [0, 2, 3, 5, 6, 8]
+  0: [], 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
 };
-
-const SPLASH_DOMINO_TAILS = [
-  [4, 1],
-  [5, 1],
-  [6, 6],
-  [1, 1],
-  [3, 2],
-  [6, 4],
-  [2, 0],
-  [5, 5]
-];
+const SPLASH_DOMINO_TAILS = [[4, 1], [5, 1], [6, 6], [1, 1], [3, 2], [6, 4], [2, 0], [5, 5]];
 const BOUNCE_CYCLE_MS = 1100;
-const HALF_BOUNCE_MS = BOUNCE_CYCLE_MS / 2; // Hits down at 0%, 50%, 100%
+const HALF_BOUNCE_MS = BOUNCE_CYCLE_MS / 2;
 let splashTailIdx = 0;
 let splashBounceTimer = null;
 
@@ -1791,11 +1953,7 @@ function renderHalfPips(container, count) {
   const activeSet = new Set(PIP_POSITIONS[safe]);
   let html = "";
   for (let i = 0; i < 9; i++) {
-    if (activeSet.has(i)) {
-      html += `<span class="domino-pip is-pop"></span>`;
-    } else {
-      html += `<span></span>`;
-    }
+    html += activeSet.has(i) ? `<span class="domino-pip is-pop"></span>` : `<span></span>`;
   }
   container.innerHTML = html;
   requestAnimationFrame(() => {
@@ -1820,10 +1978,7 @@ function startSplashDominoAnimation() {
 }
 
 function stopSplashDominoAnimation() {
-  if (splashBounceTimer) {
-    clearInterval(splashBounceTimer);
-    splashBounceTimer = null;
-  }
+  if (splashBounceTimer) { clearInterval(splashBounceTimer); splashBounceTimer = null; }
 }
 
 function getTodayKey() {
@@ -1832,24 +1987,12 @@ function getTodayKey() {
 }
 
 function isDismissedToday() {
-  try {
-    return localStorage.getItem(DISMISS_TODAY_KEY) === getTodayKey();
-  } catch {
-    return false;
-  }
+  try { return localStorage.getItem(DISMISS_TODAY_KEY) === getTodayKey(); } catch { return false; }
 }
 
 function openPostSplashUpdateModal(forceShow = false) {
   if (!forceShow && isDismissedToday()) return;
-  const imgEl = $("postSplashImg");
-  const srcPath = "./app/file_00000000086081f4bc684d4e34717eaf.png";
-  if (imgEl) {
-    delete imgEl.dataset.fb;
-    imgEl.classList.remove("is-hidden");
-    imgEl.src = blobUrlCache.get(srcPath) || srcPath;
-  }
-  const modal = $("postSplashUpdateModal");
-  if (modal) modal.classList.add("open");
+  $("postSplashUpdateModal")?.classList.add("open");
 }
 
 function closePostSplashModal() {
@@ -1859,13 +2002,8 @@ function closePostSplashModal() {
 function dismissSplashScreen() {
   stopSplashDominoAnimation();
   const splash = $("splashScreen");
-  if (!splash) {
-    openPostSplashUpdateModal(true);
-    return;
-  }
-  if (!splash.classList.contains("is-hiding")) {
-    splash.classList.add("is-hiding");
-  }
+  if (!splash) { openPostSplashUpdateModal(true); return; }
+  if (!splash.classList.contains("is-hiding")) splash.classList.add("is-hiding");
   setTimeout(() => {
     try { splash.remove(); } catch {}
     openPostSplashUpdateModal(true);
@@ -1911,9 +2049,7 @@ function attachMediaGain(type, el) {
     gain.connect(compressorNode);
     mediaGains[type] = gain;
     return gain;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 
 function unlockAudioOnGesture() {
@@ -1921,9 +2057,7 @@ function unlockAudioOnGesture() {
     ensureAudioGraph();
     ["audioAdd", "audioType", "audioDelete", "audioWin"].forEach(id => {
       const el = $(id);
-      if (el && el.readyState === 0) {
-        try { el.load(); } catch {}
-      }
+      if (el && el.readyState === 0) { try { el.load(); } catch {} }
     });
   } catch {}
 }
@@ -1932,22 +2066,17 @@ function playSound(type) {
   if (!state.soundEnabled) return;
   const vol = getEffectiveVolume();
   if (vol <= 0) return;
-
   const baseEl = getAudioElement(type);
   if (!baseEl) return;
-
   const gainNode = attachMediaGain(type, baseEl);
   if (gainNode) {
     gainNode.gain.value = vol;
     baseEl.volume = 1;
     try { baseEl.currentTime = 0; } catch {}
     const p = baseEl.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => playFallbackClip(type, vol));
-    }
+    if (p && typeof p.catch === "function") p.catch(() => playFallbackClip(type, vol));
     return;
   }
-
   playFallbackClip(type, vol);
 }
 
@@ -1955,11 +2084,7 @@ function playFallbackClip(type, vol) {
   const relPath = AUDIO_SOURCES[type] || "./sounds/Added.wav";
   const src = blobUrlCache.get(relPath) || relPath;
   const clamped = Math.max(0, Math.min(1, vol));
-  try {
-    const clip = new Audio(src);
-    clip.volume = clamped;
-    clip.play().catch(() => {});
-  } catch {}
+  try { const clip = new Audio(src); clip.volume = clamped; clip.play().catch(() => {}); } catch {}
 }
 
 function isTextTypingInput(el) {
@@ -1996,10 +2121,7 @@ function showToast(msg) {
 }
 
 function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
-
-function copyText(str) {
-  if (str) navigator.clipboard?.writeText(str).catch(() => {});
-}
+function copyText(str) { if (str) navigator.clipboard?.writeText(str).catch(() => {}); }
 
 function triggerHaptic(type = "tap") {
   if (!state.hapticEnabled || !navigator.vibrate) return;
@@ -2008,9 +2130,7 @@ function triggerHaptic(type = "tap") {
 
 function feedback(type = "tap") {
   triggerHaptic(type);
-  if (type === "add" || type === "win" || type === "type" || type === "delete") {
-    playSound(type);
-  }
+  if (type === "add" || type === "win" || type === "type" || type === "delete") playSound(type);
 }
 
 function shake(mode = "hit") {
@@ -2069,11 +2189,7 @@ window.toggleManualTimer = () => {
   showToast(state.timerPaused ? t().toastPaused : t().toastResumed);
 };
 
-document.addEventListener("visibilitychange", () => {
-  syncTimer();
-  isVisible = document.visibilityState === "visible";
-  save();
-});
+document.addEventListener("visibilitychange", () => { syncTimer(); isVisible = document.visibilityState === "visible"; save(); });
 window.addEventListener("blur", () => { syncTimer(); isVisible = false; save(); });
 window.addEventListener("focus", () => { syncTimer(); isVisible = document.visibilityState === "visible"; });
 
@@ -2163,14 +2279,12 @@ function applyLang() {
     infoStudioLabel: d.studio, infoVersionLabel: d.version, infoStorageLabel: d.storage,
     infoStorageVal: d.offline, fbLink: d.openProfile, addPointsSubmitBtn: d.add, saveLimitBtn: d.save,
     signPlusBtn: d.signPlus, signMinusBtn: d.signMinus, downloadShareCardBtn: d.downloadPic,
-    postSplashBadge: d.postSplashBadge, postSplashDesc: d.postSplashDesc,
-    postSplashContinueBtn: d.postSplashContinueBtn
+    postSplashBadgeText: d.postSplashBadge, postSplashTitleMain: d.postSplashTitleMain,
+    postSplashTitleSub: d.postSplashTitleSub, postSplashContinueText: d.postSplashContinueBtn
   };
   Object.entries(textMap).forEach(([id, val]) => { if ($(id)) $(id).textContent = val; });
-  if ($("postSplashTitle")) $("postSplashTitle").innerHTML = d.postSplashTitle;
-  if (!isDownloadingUpdate) {
-    $("updateStatusText").textContent = d.updateIdle;
-  }
+  if ($("postSplashDesc")) $("postSplashDesc").innerHTML = d.postSplashDesc;
+  if (!isDownloadingUpdate) $("updateStatusText").textContent = d.updateIdle;
   document.querySelectorAll('[data-close="winnerModal"]').forEach(el => { el.textContent = d.backBoard; });
 
   $("customPointsInput").placeholder = d.addPlaceholder;
@@ -2199,6 +2313,7 @@ window.switchGameMode = mode => {
   setTimeout(() => {
     state.gameMode = mode;
     state.winnerAnnouncedFor = "";
+    state.matchEnded = false;
     save(); render();
     requestAnimationFrame(() => { grid.classList.remove("is-transitioning"); modeBusy = false; });
     showToast(t().toastMode(mode === "double_blank"));
@@ -2208,6 +2323,7 @@ window.switchGameMode = mode => {
 window.setPointsLimit = val => {
   state.target = Math.max(10, parseInt(val, 10) || 100);
   state.winnerAnnouncedFor = "";
+  state.matchEnded = false;
   render(); feedback("tap");
   showToast(t().toastLimit(state.target));
 };
@@ -2256,12 +2372,7 @@ window.applyModalPoints = pts => {
   } else {
     state.plays.push({ a: activeIdx === 0 ? delta : 0, b: activeIdx === 1 ? delta : 0, deleted: false });
   }
-  if (delta > 0) {
-    triggerHaptic("add");
-    playSound("add");
-  } else {
-    triggerHaptic("tap");
-  }
+  if (delta > 0) { triggerHaptic("add"); playSound("add"); } else { triggerHaptic("tap"); }
   shake("hit");
   render();
   const card = $(`card_${activeIdx}`);
@@ -2331,18 +2442,13 @@ $("confirmRowProceedBtn").addEventListener("click", () => {
   commitRowToggle(idx);
 });
 
-$("confirmRowCancelBtn").addEventListener("click", () => {
-  feedback("tap");
-  closeConfirmRowModal();
-});
+$("confirmRowCancelBtn").addEventListener("click", () => { feedback("tap"); closeConfirmRowModal(); });
 
 function attachRowSwipe(tr, idx) {
   let startX = 0, startY = 0, tracking = false;
   tr.addEventListener("touchstart", e => {
     if (!e.touches.length) return;
-    startX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-    tracking = true;
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; tracking = true;
   }, { passive: true });
   tr.addEventListener("touchmove", e => {
     if (!tracking || !e.touches.length) return;
@@ -2451,29 +2557,15 @@ $("historyList").addEventListener("click", e => {
   if (!item) return;
   const id = item.dataset.histId;
   if (!id) return;
-  if (e.target.closest('[data-action="pic"]')) {
-    e.stopPropagation();
-    openMatchPictureById(id);
-    return;
-  }
-  if (e.target.closest('[data-action="copy"]')) {
-    e.stopPropagation();
-    copyMatchById(id);
-    return;
-  }
+  if (e.target.closest('[data-action="pic"]')) { e.stopPropagation(); openMatchPictureById(id); return; }
+  if (e.target.closest('[data-action="copy"]')) { e.stopPropagation(); copyMatchById(id); return; }
   if (e.target.closest('[data-action="del"]')) {
-    e.stopPropagation();
-    feedback("tap");
+    e.stopPropagation(); feedback("tap");
     state.history = state.history.filter(x => x.id !== id);
     if (openHistoryId === id) openHistoryId = null;
-    save();
-    renderHistory();
-    return;
+    save(); renderHistory(); return;
   }
-  if (e.target.closest('[data-action="toggle"]')) {
-    openHistoryId = openHistoryId === id ? null : id;
-    renderHistory();
-  }
+  if (e.target.closest('[data-action="toggle"]')) { openHistoryId = openHistoryId === id ? null : id; renderHistory(); }
 });
 
 function copyMatchById(id) {
@@ -2503,61 +2595,39 @@ function drawHistoryMatchCanvas(m) {
   const rowH = 38, headerH = 180, footerH = 72;
   canvas.width = 760;
   canvas.height = Math.max(360, headerH + Math.max(1, rows.length) * rowH + footerH);
-
   const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#ff2a2a";
   const orange = getComputedStyle(document.body).getPropertyValue("--orange").trim() || "#ff7b1c";
 
-  ctx.fillStyle = "#101015";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 4;
-  ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-
-  ctx.fillStyle = orange;
-  ctx.font = "800 18px sans-serif";
+  ctx.fillStyle = "#101015"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
+  ctx.fillStyle = orange; ctx.font = "800 18px sans-serif";
   ctx.fillText(`KM STUDIO • DOMINO (${APP_VERSION_NAME})`, 36, 52);
-
-  ctx.fillStyle = "#a1a1aa";
-  ctx.font = "700 15px sans-serif";
+  ctx.fillStyle = "#a1a1aa"; ctx.font = "700 15px sans-serif";
   ctx.fillText(`${m.startedDate || ""}  •  ${t().limitShort}: ${m.target || 100}  •  ${t().activeShort}: ${m.duration || "00:00"}`, 36, 80);
 
-  const max = Math.max(...totals);
-  const winners = names.filter((_, i) => totals[i] === max);
-  ctx.fillStyle = "#f7f7f8";
-  ctx.font = "800 17px sans-serif";
+  const max = Math.max(...totals), winners = names.filter((_, i) => totals[i] === max);
+  ctx.fillStyle = "#f7f7f8"; ctx.font = "800 17px sans-serif";
   ctx.fillText(winners.length === 1 ? t().won(winners[0]) : t().draw, 36, 108);
 
   const tableX = 36, tableW = canvas.width - 72, numW = 64, colW = (tableW - numW) / names.length;
-  ctx.fillStyle = "#1c1c24";
-  ctx.fillRect(tableX, 128, tableW, 44);
-  ctx.fillStyle = "#a1a1aa";
-  ctx.font = "800 15px sans-serif";
-  ctx.fillText("#", tableX + 18, 155);
+  ctx.fillStyle = "#1c1c24"; ctx.fillRect(tableX, 128, tableW, 44);
+  ctx.fillStyle = "#a1a1aa"; ctx.font = "800 15px sans-serif"; ctx.fillText("#", tableX + 18, 155);
   names.forEach((n, i) => {
-    ctx.fillStyle = i % 2 === 0 ? accent : orange;
-    ctx.textAlign = "center";
+    ctx.fillStyle = i % 2 === 0 ? accent : orange; ctx.textAlign = "center";
     ctx.fillText(n.slice(0, 14), tableX + numW + colW * (i + 0.5), 155);
   });
   ctx.textAlign = "left";
 
   let y = 172;
   if (!rows.length) {
-    ctx.fillStyle = "#16161d";
-    ctx.fillRect(tableX, y, tableW, rowH);
-    ctx.fillStyle = "#a1a1aa";
-    ctx.font = "700 15px sans-serif";
-    ctx.fillText(t().noEntries, tableX + 20, y + 24);
+    ctx.fillStyle = "#16161d"; ctx.fillRect(tableX, y, tableW, rowH);
+    ctx.fillStyle = "#a1a1aa"; ctx.font = "700 15px sans-serif"; ctx.fillText(t().noEntries, tableX + 20, y + 24);
     y += rowH;
   } else {
     rows.forEach((r, idx) => {
-      ctx.fillStyle = idx % 2 === 0 ? "#15151c" : "#1a1a22";
-      ctx.fillRect(tableX, y, tableW, rowH);
-      ctx.strokeStyle = "#282834";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(tableX, y, tableW, rowH);
-      ctx.fillStyle = r.deleted ? "#71717a" : "#d4d4d8";
-      ctx.font = "700 15px sans-serif";
-      ctx.fillText(`#${idx + 1}`, tableX + 14, y + 24);
+      ctx.fillStyle = idx % 2 === 0 ? "#15151c" : "#1a1a22"; ctx.fillRect(tableX, y, tableW, rowH);
+      ctx.strokeStyle = "#282834"; ctx.lineWidth = 1; ctx.strokeRect(tableX, y, tableW, rowH);
+      ctx.fillStyle = r.deleted ? "#71717a" : "#d4d4d8"; ctx.font = "700 15px sans-serif"; ctx.fillText(`#${idx + 1}`, tableX + 14, y + 24);
       const vals = dbl ? (r.scores || [0, 0, 0, 0]) : [r.a || 0, r.b || 0];
       vals.forEach((v, c) => {
         const num = Number(v) || 0;
@@ -2565,19 +2635,14 @@ function drawHistoryMatchCanvas(m) {
         ctx.textAlign = "center";
         ctx.fillText(r.deleted ? `0 (${t().deleted})` : (num > 0 ? `+${num}` : (num < 0 ? `${num}` : "—")), tableX + numW + colW * (c + 0.5), y + 24);
       });
-      ctx.textAlign = "left";
-      y += rowH;
+      ctx.textAlign = "left"; y += rowH;
     });
   }
 
-  ctx.fillStyle = "#23232e";
-  ctx.fillRect(tableX, y, tableW, 44);
-  ctx.fillStyle = "#f7f7f8";
-  ctx.font = "900 16px sans-serif";
-  ctx.fillText(t().total, tableX + 12, y + 27);
+  ctx.fillStyle = "#23232e"; ctx.fillRect(tableX, y, tableW, 44);
+  ctx.fillStyle = "#f7f7f8"; ctx.font = "900 16px sans-serif"; ctx.fillText(t().total, tableX + 12, y + 27);
   totals.forEach((tot, i) => {
-    ctx.fillStyle = i % 2 === 0 ? accent : orange;
-    ctx.textAlign = "center";
+    ctx.fillStyle = i % 2 === 0 ? accent : orange; ctx.textAlign = "center";
     ctx.fillText(String(tot), tableX + numW + colW * (i + 0.5), y + 27);
   });
   ctx.textAlign = "left";
@@ -2642,7 +2707,9 @@ function render() {
   active.forEach(p => rowScores(p).forEach((v, i) => { if (Math.abs(v) > Math.abs(best)) { best = v; bestWho = names[i]; } }));
   $("statBiggestPlay").textContent = best !== 0 ? d.biggestVal(best > 0 ? `+${best}` : best, bestWho) : "0";
 
-  if (top >= state.target && margin > 0) {
+  const hasWinner = top >= state.target && margin > 0;
+  if (hasWinner) {
+    state.matchEnded = true;
     const winIdx = totals.indexOf(top), winName = names[winIdx], sb = $("winnerScoreboard");
     $("winnerModalTitle").innerHTML = d.wins(winName);
     sb.classList.toggle("four-way", isDouble());
@@ -2658,16 +2725,24 @@ function render() {
       autoSaveCurrentMatch();
       $("winnerModal").classList.add("open"); feedback("win"); shake("win");
     }
-  } else $("winnerModal").classList.remove("open");
+  } else {
+    state.matchEnded = false;
+    $("winnerModal").classList.remove("open");
+  }
+
+  const anyAtOrAbove70 = totals.some(v => (Number(v) || 0) >= 70);
+  const showDamageGlow = anyAtOrAbove70 && !state.matchEnded && !hasWinner;
+  $("damageGlow")?.classList.toggle("active", showDamageGlow);
   save();
 }
 
 function resetMatchState(toastMsg) {
   $("winnerModal").classList.remove("open");
+  $("damageGlow")?.classList.remove("active");
   syncTimer(); feedback("tap");
   autoSaveCurrentMatch();
   const now = new Date(); lastTick = now.getTime();
-  Object.assign(state, { startedAt: fmtTime(now), startedDate: fmtDate(now), activeElapsedMs: 0, timerPaused: false, winnerAnnouncedFor: "" });
+  Object.assign(state, { startedAt: fmtTime(now), startedDate: fmtDate(now), activeElapsedMs: 0, timerPaused: false, winnerAnnouncedFor: "", matchEnded: false });
   if (isDouble()) state.soloPlays = []; else state.plays = [];
   render();
   showToast(toastMsg);
@@ -2691,71 +2766,36 @@ async function fetchArrayBufferResilient(url) {
     return new Promise((resolve, reject) => {
       try {
         const xhr = new XMLHttpRequest();
-        xhr.open("GET", url, true);
-        xhr.responseType = "arraybuffer";
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300 && xhr.response) {
-            resolve({
-              buf: xhr.response,
-              contentType: xhr.getResponseHeader("content-type") || ""
-            });
-          } else {
-            reject(new Error(`HTTP ${xhr.status || 0}`));
-          }
-        };
+        xhr.open("GET", url, true); xhr.responseType = "arraybuffer";
+        xhr.onload = () => xhr.status >= 200 && xhr.status < 300 && xhr.response
+          ? resolve({ buf: xhr.response, contentType: xhr.getResponseHeader("content-type") || "" })
+          : reject(new Error(`HTTP ${xhr.status || 0}`));
         xhr.onerror = () => reject(fetchErr || new Error("Network error"));
         xhr.send();
-      } catch (xhrErr) {
-        reject(xhrErr || fetchErr);
-      }
+      } catch (xhrErr) { reject(xhrErr || fetchErr); }
     });
   }
 }
 
 async function openCacheSafe() {
   if (!("caches" in window) || typeof caches.open !== "function") return null;
-  try {
-    return await caches.open(CACHE_NAME);
-  } catch {
-    return null;
-  }
+  try { return await caches.open(CACHE_NAME); } catch { return null; }
 }
 
 function applyCachedMediaToDom(relPath, blob) {
   if (!blob || !blob.size) return;
   const oldUrl = blobUrlCache.get(relPath);
-  if (oldUrl) {
-    try { URL.revokeObjectURL(oldUrl); } catch {}
-  }
+  if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch {} }
   const objectUrl = URL.createObjectURL(blob);
   blobUrlCache.set(relPath, objectUrl);
-
-  const audioMap = {
-    "./sounds/Added.wav": "audioAdd",
-    "./sounds/Points.wav": "audioType",
-    "./sounds/Delete.mp3": "audioDelete",
-    "./sounds/game-rached-2065.wav": "audioWin"
-  };
-
+  const audioMap = { "./sounds/Added.wav": "audioAdd", "./sounds/Points.wav": "audioType", "./sounds/Delete.mp3": "audioDelete", "./sounds/game-rached-2065.wav": "audioWin" };
   if (audioMap[relPath]) {
     const el = $(audioMap[relPath]);
-    if (el) {
-      el.src = objectUrl;
-      try { el.load(); } catch {}
-    }
-  } else if (relPath === "./app/file_00000000086081f4bc684d4e34717eaf.png") {
-    const imgEl = $("postSplashImg");
-    if (imgEl) {
-      imgEl.classList.remove("is-hidden");
-      imgEl.src = objectUrl;
-    }
+    if (el) { el.src = objectUrl; try { el.load(); } catch {} }
   } else if (relPath.endsWith(".ttf") || relPath.endsWith(".otf") || relPath.endsWith(".woff2")) {
-    const fontName = "Pricedown";
     if (typeof FontFace !== "undefined" && document.fonts) {
-      const face = new FontFace(fontName, `url(${objectUrl})`, { weight: "400 900", style: "normal" });
-      face.load().then(loaded => {
-        document.fonts.add(loaded);
-      }).catch(() => {});
+      const face = new FontFace("Pricedown", `url(${objectUrl})`, { weight: "400 900", style: "normal" });
+      face.load().then(loaded => document.fonts.add(loaded)).catch(() => {});
     }
   }
 }
@@ -2764,65 +2804,40 @@ async function ensureSoundsAndFontsDownloaded(baseUrl = DEFAULT_REMOTE_BASE, not
   const assetList = Array.isArray(remoteRelease?.assets) && remoteRelease.assets.length
     ? [...new Set([...MEDIA_ASSET_FILES, ...remoteRelease.assets])]
     : [...MEDIA_ASSET_FILES];
-
   const cache = await openCacheSafe();
   let downloadedCount = 0;
 
   for (const relPath of assetList) {
     let resolvedBlob = null;
-
     if (cache) {
       try {
         const cachedRes = await cache.match(relPath) || await cache.match(new Request(relPath));
-        if (cachedRes && cachedRes.ok) {
-          resolvedBlob = await cachedRes.blob();
-        }
+        if (cachedRes && cachedRes.ok) resolvedBlob = await cachedRes.blob();
       } catch {}
     }
-
     if (!resolvedBlob || !resolvedBlob.size) {
       try {
         const { buf, contentType } = await fetchArrayBufferResilient(relPath);
         if (buf && buf.byteLength > 0) {
-          const b = new Blob([buf], { type: contentType || "application/octet-stream" });
-          resolvedBlob = b;
-          if (cache) {
-            await cache.put(new Request(relPath), new Response(b, {
-              status: 200,
-              headers: { "Content-Type": b.type || "application/octet-stream" }
-            })).catch(() => {});
-          }
+          resolvedBlob = new Blob([buf], { type: contentType || "application/octet-stream" });
+          if (cache) await cache.put(new Request(relPath), new Response(resolvedBlob, { status: 200, headers: { "Content-Type": resolvedBlob.type } })).catch(() => {});
         }
       } catch {}
     }
-
     if (!resolvedBlob || !resolvedBlob.size) {
       try {
         const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
-        const bustUrl = `${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`;
-        const { buf, contentType } = await fetchArrayBufferResilient(bustUrl);
+        const { buf, contentType } = await fetchArrayBufferResilient(`${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`);
         if (buf && buf.byteLength > 0) {
-          const b = new Blob([buf], { type: contentType || "application/octet-stream" });
-          resolvedBlob = b;
+          resolvedBlob = new Blob([buf], { type: contentType || "application/octet-stream" });
           downloadedCount++;
-          if (cache) {
-            await cache.put(new Request(relPath), new Response(b, {
-              status: 200,
-              headers: { "Content-Type": b.type || "application/octet-stream" }
-            })).catch(() => {});
-          }
+          if (cache) await cache.put(new Request(relPath), new Response(resolvedBlob, { status: 200, headers: { "Content-Type": resolvedBlob.type } })).catch(() => {});
         }
       } catch {}
     }
-
-    if (resolvedBlob && resolvedBlob.size > 0) {
-      applyCachedMediaToDom(relPath, resolvedBlob);
-    }
+    if (resolvedBlob && resolvedBlob.size > 0) applyCachedMediaToDom(relPath, resolvedBlob);
   }
-
-  if (notifyIfDownloaded && downloadedCount > 0) {
-    showToast(t().toastAssetsSynced(downloadedCount));
-  }
+  if (notifyIfDownloaded && downloadedCount > 0) showToast(t().toastAssetsSynced(downloadedCount));
   return downloadedCount;
 }
 
@@ -2830,13 +2845,9 @@ async function fetchManifestData() {
   let lastStatus = "Unreachable";
   for (const baseUrl of VERSION_URLS) {
     try {
-      const url = `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
-      const { buf } = await fetchArrayBufferResilient(url);
-      const text = new TextDecoder().decode(buf);
-      return JSON.parse(text);
-    } catch (err) {
-      lastStatus = err?.message || "Network error";
-    }
+      const { buf } = await fetchArrayBufferResilient(`${baseUrl}${baseUrl.includes("?") ? "&" : "?"}t=${Date.now()}`);
+      return JSON.parse(new TextDecoder().decode(buf));
+    } catch (err) { lastStatus = err?.message || "Network error"; }
   }
   throw new Error(lastStatus);
 }
@@ -2854,30 +2865,14 @@ async function overwriteStoredIndexHtml(htmlText, baseUrl) {
   let latestHtml = htmlText;
   if (!latestHtml) {
     const indexUrl = resolveRemoteFileUrl("./index.html", baseUrl);
-    const bustUrl = `${indexUrl}${indexUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
-    const { buf } = await fetchArrayBufferResilient(bustUrl);
+    const { buf } = await fetchArrayBufferResilient(`${indexUrl}${indexUrl.includes("?") ? "&" : "?"}t=${Date.now()}`);
     latestHtml = new TextDecoder().decode(buf);
   }
-
   const lower = String(latestHtml || "").toLowerCase();
-  if (!latestHtml || (!lower.includes("<!doctype html") && !lower.includes("<html"))) {
-    throw new Error("./index.html -> Invalid HTML");
-  }
-
-  if (typeof window.writeLocalIndexFile === "function") {
-    try { await window.writeLocalIndexFile(latestHtml); } catch {}
-  }
-
+  if (!latestHtml || (!lower.includes("<!doctype html") && !lower.includes("<html"))) throw new Error("./index.html -> Invalid HTML");
+  if (typeof window.writeLocalIndexFile === "function") { try { await window.writeLocalIndexFile(latestHtml); } catch {} }
   const cache = await openCacheSafe();
-  if (cache) {
-    try {
-      await cache.put("./index.html", new Response(latestHtml, {
-        status: 200,
-        headers: { "Content-Type": "text/html; charset=utf-8" }
-      }));
-    } catch {}
-  }
-
+  if (cache) { try { await cache.put("./index.html", new Response(latestHtml, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } })); } catch {} }
   return latestHtml;
 }
 
@@ -2885,9 +2880,7 @@ async function applyRemoteContent(verLabel) {
   if (isDownloadingUpdate) return;
   const d = t();
   isDownloadingUpdate = true;
-  feedback("tap");
-  save();
-
+  feedback("tap"); save();
   $("appUpdateModal").classList.remove("open");
   $("postSplashUpdateModal").classList.remove("open");
   $("syncContentBtn").style.display = "none";
@@ -2895,16 +2888,12 @@ async function applyRemoteContent(verLabel) {
   $("updateStatusText").textContent = d.updateDownloading;
   setUpdateProgressUI(0, "0 KB/s", "--:--");
 
-  const manifestFiles = Array.isArray(remoteRelease?.files) && remoteRelease.files.length
-    ? remoteRelease.files
-    : RELEASE_MANIFEST.files;
+  const manifestFiles = Array.isArray(remoteRelease?.files) && remoteRelease.files.length ? remoteRelease.files : RELEASE_MANIFEST.files;
   const filesToFetch = [...new Set(["./index.html", ...MEDIA_ASSET_FILES, ...OPTIONAL_EXTRA_FILES, ...manifestFiles])];
-
   const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
   const cache = await openCacheSafe();
   const startTime = performance.now();
-  let totalBytesDownloaded = 0;
-  let downloadedIndexHtmlText = "";
+  let totalBytesDownloaded = 0, downloadedIndexHtmlText = "";
   const items = [];
 
   try {
@@ -2912,34 +2901,24 @@ async function applyRemoteContent(verLabel) {
       const relPath = filesToFetch[i];
       const isRequiredIndex = relPath === "./index.html" || relPath.endsWith("/index.html");
       const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
-      const bustUrl = `${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`;
-
       try {
-        const { buf, contentType } = await fetchArrayBufferResilient(bustUrl);
+        const { buf, contentType } = await fetchArrayBufferResilient(`${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`);
         if (!buf || !buf.byteLength) throw new Error(`${relPath} -> Empty file`);
-
         if (isRequiredIndex || relPath.endsWith(".html")) {
           const text = new TextDecoder().decode(buf);
           const lower = text.toLowerCase();
-          if (!lower.includes("<!doctype html") && !lower.includes("<html")) {
-            throw new Error(`${relPath} -> Invalid HTML`);
-          }
+          if (!lower.includes("<!doctype html") && !lower.includes("<html")) throw new Error(`${relPath} -> Invalid HTML`);
           if (isRequiredIndex) downloadedIndexHtmlText = text;
         }
-
         totalBytesDownloaded += buf.byteLength;
         items.push({ relPath, buf, contentType });
-      } catch (fileErr) {
-        if (isRequiredIndex) throw fileErr;
-      }
+      } catch (fileErr) { if (isRequiredIndex) throw fileErr; }
 
       const elapsedSec = Math.max(0.05, (performance.now() - startTime) / 1000);
       const speedBps = totalBytesDownloaded / elapsedSec;
-      const completedCount = i + 1;
       const avgBytesPerFile = totalBytesDownloaded / Math.max(1, items.length);
-      const remainingFiles = Math.max(0, filesToFetch.length - completedCount);
-      const etaSec = speedBps > 0 ? (remainingFiles * avgBytesPerFile) / speedBps : 0;
-      setUpdateProgressUI((completedCount / filesToFetch.length) * 100, fmtSpeed(speedBps), fmtEta(etaSec));
+      const etaSec = speedBps > 0 ? ((filesToFetch.length - (i + 1)) * avgBytesPerFile) / speedBps : 0;
+      setUpdateProgressUI(((i + 1) / filesToFetch.length) * 100, fmtSpeed(speedBps), fmtEta(etaSec));
     }
 
     $("updateStatusText").textContent = d.updateApplying;
@@ -2948,25 +2927,17 @@ async function applyRemoteContent(verLabel) {
     if (cache) {
       try {
         const existingKeys = await caches.keys();
-        for (const key of existingKeys) {
-          if (key !== CACHE_NAME) {
-            await caches.delete(key).catch(() => {});
-          }
-        }
+        for (const key of existingKeys) { if (key !== CACHE_NAME) await caches.delete(key).catch(() => {}); }
         for (const item of items) {
           const headers = new Headers();
           if (item.contentType) headers.set("Content-Type", item.contentType);
-          const resp = new Response(item.buf, { status: 200, headers });
-          await cache.put(new Request(item.relPath), resp);
-          if (MEDIA_ASSET_FILES.includes(item.relPath)) {
-            applyCachedMediaToDom(item.relPath, new Blob([item.buf], { type: item.contentType || "application/octet-stream" }));
-          }
+          await cache.put(new Request(item.relPath), new Response(item.buf, { status: 200, headers }));
+          if (MEDIA_ASSET_FILES.includes(item.relPath)) applyCachedMediaToDom(item.relPath, new Blob([item.buf], { type: item.contentType || "application/octet-stream" }));
         }
       } catch {}
     }
 
     await overwriteStoredIndexHtml(downloadedIndexHtmlText, baseUrl);
-
     const appliedCode = Number(remoteRelease?.versionCode) || APP_VERSION_CODE;
     try { localStorage.setItem(APPLIED_UPDATE_KEY, String(appliedCode)); } catch {}
     forcedUpdate = false;
@@ -2974,9 +2945,7 @@ async function applyRemoteContent(verLabel) {
     if (navigator.serviceWorker && /^https?:$/i.test(location.protocol)) {
       const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
       if (reg?.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
-      if (navigator.serviceWorker.controller) {
-        navigator.serviceWorker.controller.postMessage({ type: "SKIP_WAITING" });
-      }
+      if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "SKIP_WAITING" });
     }
 
     showToast(d.toastSynced(verLabel || remoteRelease?.versionName || APP_VERSION_NAME));
@@ -2985,9 +2954,7 @@ async function applyRemoteContent(verLabel) {
         const nextUrl = new URL(location.href);
         nextUrl.searchParams.set("v", String(appliedCode));
         location.replace(nextUrl.toString());
-      } else {
-        location.reload();
-      }
+      } else location.reload();
     }, 550);
   } catch (err) {
     const reason = err?.message || "Error";
@@ -3011,13 +2978,11 @@ async function checkUpdate(silent = false) {
     const code = Number(data.versionCode) || 0;
     const ver = data.versionName || `v${code}`;
     const appliedCode = Number(localStorage.getItem(APPLIED_UPDATE_KEY) || "0");
-    const effectiveCurrentCode = Math.max(APP_VERSION_CODE, appliedCode);
-    const gap = code - effectiveCurrentCode;
+    const gap = code - Math.max(APP_VERSION_CODE, appliedCode);
     const notes = typeof data.notes === "string" ? data.notes : (data.notes?.[state.lang] || data.notes?.en || "");
 
     if (gap > 0) {
-      $("updateBadge").textContent = ver;
-      $("updateBadge").classList.remove("ok");
+      $("updateBadge").textContent = ver; $("updateBadge").classList.remove("ok");
       $("updateStatusText").innerHTML = d.updateAvail(ver, notes);
       $("syncContentBtn").style.display = "flex";
       forcedUpdate = gap >= 5;
@@ -3025,15 +2990,10 @@ async function checkUpdate(silent = false) {
       $("updateModalTitle").innerHTML = forcedUpdate ? d.forceT(ver) : d.updateModalT(ver);
       $("updateModalNotes").textContent = forcedUpdate ? d.forceNotes(gap, notes) : (notes || d.notesList.join("\n"));
       $("updateModalLaterBtn").style.display = forcedUpdate ? "none" : "flex";
-      if (!silent) {
-        $("appUpdateModal").classList.add("open");
-        showToast(d.toastNewVer(ver));
-      }
+      if (!silent) { $("appUpdateModal").classList.add("open"); showToast(d.toastNewVer(ver)); }
     } else {
-      forcedUpdate = false;
-      $("appUpdateModal").classList.remove("open");
-      $("updateBadge").textContent = APP_VERSION_NAME;
-      $("updateBadge").classList.add("ok");
+      forcedUpdate = false; $("appUpdateModal").classList.remove("open");
+      $("updateBadge").textContent = APP_VERSION_NAME; $("updateBadge").classList.add("ok");
       $("updateStatusText").textContent = d.updateOk(APP_VERSION_NAME);
       $("syncContentBtn").style.display = "none";
       if (!silent) showToast(d.toastUpToDate);
@@ -3045,16 +3005,8 @@ async function checkUpdate(silent = false) {
 
 document.addEventListener("pointerdown", unlockAudioOnGesture, { once: true, passive: true });
 $("splashScreen")?.addEventListener("click", dismissSplashScreen);
-
-$("postSplashCloseBtn")?.addEventListener("click", () => {
-  feedback("tap");
-  closePostSplashModal();
-});
-
-$("postSplashContinueBtn")?.addEventListener("click", () => {
-  feedback("tap");
-  closePostSplashModal();
-});
+$("postSplashCloseBtn")?.addEventListener("click", () => { feedback("tap"); closePostSplashModal(); });
+$("postSplashContinueBtn")?.addEventListener("click", () => { feedback("tap"); closePostSplashModal(); });
 
 document.querySelectorAll("[data-close]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -3089,8 +3041,7 @@ $("copySummaryBtn").addEventListener("click", () => {
 
 $("importJsonBtn").addEventListener("click", () => { feedback("tap"); $("importJsonFile").click(); });
 $("importJsonFile").addEventListener("change", e => {
-  const file = e.target.files?.[0];
-  e.target.value = "";
+  const file = e.target.files?.[0]; e.target.value = "";
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
@@ -3114,30 +3065,19 @@ $("exportJsonBtn").addEventListener("click", () => {
 
 $("quickChipsInput").addEventListener("change", e => {
   const nums = e.target.value.split(/[\s,;]+/).map(x => parseInt(x, 10)).filter(n => Number.isFinite(n) && n > 0 && n <= 9999);
-  if (nums.length >= 4) {
-    state.quickChips = nums.slice(0, 4);
-    renderQuickChips(); save(); feedback("tap");
-    showToast(t().toastChips);
-  } else {
-    e.target.value = state.quickChips.join(", ");
-  }
+  if (nums.length >= 4) { state.quickChips = nums.slice(0, 4); renderQuickChips(); save(); feedback("tap"); showToast(t().toastChips); }
+  else e.target.value = state.quickChips.join(", ");
 });
 
 $("volumeSlider").addEventListener("input", e => {
-  const nextVol = Math.max(0, Math.min(300, parseInt(e.target.value, 10) || 0));
-  state.soundVolume = nextVol;
-  $("volumeValueLabel").textContent = `${nextVol}%`;
+  state.soundVolume = Math.max(0, Math.min(300, parseInt(e.target.value, 10) || 0));
+  $("volumeValueLabel").textContent = `${state.soundVolume}%`;
   save();
 });
-
 $("volumeSlider").addEventListener("change", () => {
   unlockAudioOnGesture();
-  if (!state.soundEnabled) {
-    state.soundEnabled = true;
-    applyToggles();
-  }
-  save();
-  playSound("add");
+  if (!state.soundEnabled) { state.soundEnabled = true; applyToggles(); }
+  save(); playSound("add");
 });
 
 $("langSelect").addEventListener("change", e => { state.lang = e.target.value; applyLang(); setTheme(state.theme); render(); feedback("tap"); });
@@ -3147,14 +3087,8 @@ $("themeBtn").addEventListener("click", () => {
   showToast(t()[{ crimson: "tCrimson", green: "tGreen", gta6: "tGta6", light: "tLight" }[next]]);
 });
 $("themeSelect").addEventListener("change", e => { setTheme(e.target.value); feedback("tap"); });
-$("scoreTagModeSelect").addEventListener("change", e => {
-  state.scoreTagMode = e.target.value;
-  save();
-  render();
-  feedback("tap");
-  showToast(t().toastTagMode(state.scoreTagMode));
-});
-$("targetInput").addEventListener("change", e => { state.target = Math.max(10, parseInt(e.target.value, 10) || 100); state.winnerAnnouncedFor = ""; render(); });
+$("scoreTagModeSelect").addEventListener("change", e => { state.scoreTagMode = e.target.value; save(); render(); feedback("tap"); showToast(t().toastTagMode(state.scoreTagMode)); });
+$("targetInput").addEventListener("change", e => { state.target = Math.max(10, parseInt(e.target.value, 10) || 100); state.winnerAnnouncedFor = ""; state.matchEnded = false; render(); });
 $("checkUpdateBtn").addEventListener("click", () => checkUpdate(false));
 $("syncContentBtn").addEventListener("click", () => applyRemoteContent(remoteRelease?.versionName));
 $("updateModalSyncBtn").addEventListener("click", () => applyRemoteContent(remoteRelease?.versionName));
@@ -3180,12 +3114,7 @@ async function verifyRealConnectivity() {
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 3500);
-      const probeUrl = `${probeBase}${probeBase.includes("?") ? "&" : "?"}ping=${Date.now()}`;
-      const res = await fetch(probeUrl, {
-        method: "GET",
-        cache: "no-store",
-        signal: controller.signal
-      });
+      const res = await fetch(`${probeBase}${probeBase.includes("?") ? "&" : "?"}ping=${Date.now()}`, { method: "GET", cache: "no-store", signal: controller.signal });
       clearTimeout(timeoutId);
       if (res && res.ok) return true;
     } catch {}
@@ -3200,28 +3129,17 @@ async function notifyConnectionMode(announceIfUnchanged = false) {
   showToast(isOnline ? t().modeOnline : t().modeOffline);
 }
 
-window.addEventListener("online", () => {
-  notifyConnectionMode(false);
-});
-
-window.addEventListener("offline", () => {
-  lastKnownOnlineState = false;
-  showToast(t().modeOffline);
-});
+window.addEventListener("online", () => notifyConnectionMode(false));
+window.addEventListener("offline", () => { lastKnownOnlineState = false; showToast(t().modeOffline); });
 
 if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
   let swReloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (swReloaded || isDownloadingUpdate) return;
-    swReloaded = true;
-    location.reload();
+    swReloaded = true; location.reload();
   });
-
   navigator.serviceWorker.register(`./sw.js?v=${encodeURIComponent(APP_VERSION_NAME)}`, { updateViaCache: "none" })
-    .then(reg => {
-      if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
-      reg.update().catch(() => {});
-    })
+    .then(reg => { if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); reg.update().catch(() => {}); })
     .catch(() => {});
 }
 
