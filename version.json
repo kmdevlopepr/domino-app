@@ -1,74 +1,46 @@
-const CACHE_NAME = "km-domino-v5.2";
-const CORE_ASSETS = [
-  "./",
-  "./index.html",
-  "./version.json",
-  "./themes/weet.png",
-  "./fonts/pricedown.ttf",
-  "./sounds/Added.wav",
-  "./sounds/Points.wav",
-  "./sounds/Delete.mp3",
-  "./sounds/game-rached-2065.wav"
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS))
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener("message", event => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+{
+  "versionCode": 52,
+  "versionName": "v5.2",
+  "minSupportedVersionCode": 45,
+  "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
+  "files": [
+    "./index.html",
+    "./sw.js",
+    "./themes/weet.png",
+    "./fonts/pricedown.ttf",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav"
+  ],
+  "assets": [
+    "./themes/weet.png",
+    "./fonts/pricedown.ttf",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav"
+  ],
+  "notes": {
+    "en": "Version 5.2 release: updated service worker cache (km-domino-v5.2) and release manifest.",
+    "ar": "إصدار 5.2: تحديث كاش Service Worker إلى km-domino-v5.2 وملف الإصدار.",
+    "fr": "Version 5.2 : mise à jour du cache Service Worker (km-domino-v5.2) et du manifeste."
+  },
+  "whatsNew": {
+    "en": [
+      "Bumped cache and release manifest to v5.2 (versionCode 52).",
+      "Keeps themes/weet.png (1536 × 1024, 3:2 transparent RGBA) score wreath and offline assets.",
+      "Network-first checks for index.html and version.json with offline fallback."
+    ],
+    "ar": [
+      "ترقية الكاش وملف الإصدار إلى v5.2 (versionCode 52).",
+      "الحفاظ على إكليل themes/weet.png (1536 × 1024، شفافية RGBA بنسبة 3:2) وملفات الأوفلاين.",
+      "فحص الشبكة أولاً لملفي index.html وversion.json مع الرجوع للكاش عند انقطاع الاتصال."
+    ],
+    "fr": [
+      "Passage du cache et du manifeste en v5.2 (versionCode 52).",
+      "Conservation du cadre themes/weet.png (1536 × 1024, RGBA transparent 3:2) et des fichiers hors ligne.",
+      "Vérification réseau en priorité pour index.html et version.json avec repli hors ligne."
+    ]
   }
-});
-
-self.addEventListener("fetch", event => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  if (req.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/version.json")) {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then(cached => cached || caches.match("./index.html")))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(req).then(cached => {
-      if (cached) return cached;
-      return fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
-        }
-        return res;
-      });
-    })
-  );
-});
+}
