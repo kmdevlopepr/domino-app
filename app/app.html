@@ -686,6 +686,20 @@ html[dir="rtl"] .about-studio-badge { font-family: var(--ar-font); letter-spacin
   overflow-wrap: anywhere; word-break: break-word;
 }
 .update-status strong { color: var(--text); }
+.update-file-line {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12px; font-weight: 800; color: var(--text);
+}
+.update-file-name {
+  color: var(--gold);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  unicode-bidi: plaintext;
+}
+.update-file-size {
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .update-progress-wrap { display: none; flex-direction: column; gap: 7px; }
 .update-progress-wrap.active { display: flex; }
 .update-progress-bar {
@@ -700,6 +714,7 @@ html[dir="rtl"] .about-studio-badge { font-family: var(--ar-font); letter-spacin
 .update-metrics {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-size: 11.5px; font-weight: 800; color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .update-metrics strong { color: var(--text); }
 .update-badge { font-size: 11px; font-weight: 850; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-soft); }
@@ -1102,8 +1117,12 @@ body.theme-light .nav-btn.active { color: var(--accent); }
         <span class="info-label" id="updateTitleLabel">App Update</span>
         <span class="update-badge" id="updateBadge">v5.2</span>
       </div>
-      <div class="update-status" id="updateStatusText">Check for updates to download index.html, sounds, fonts, and media automatically.</div>
+      <div class="update-status" id="updateStatusText">Check for updates to download release files automatically.</div>
       <div class="update-progress-wrap" id="updateProgressWrap">
+        <div class="update-file-line">
+          <span class="update-file-name" id="updateCurrentFileName">—</span>
+          <span class="update-file-size" id="updateCurrentFileSize">0/0 MB</span>
+        </div>
         <div class="update-progress-bar">
           <div class="update-progress-fill" id="updateProgressFill"></div>
         </div>
@@ -1446,8 +1465,8 @@ const UI = {
     bg: "Theme Background", anim: "Background Animations", sound: "Sound Effects", volume: "Sound Volume (0–300%)", haptic: "Haptic Vibration",
     on: "ON", off: "OFF", whatsNew: "What's New",
     copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
-    updateIdle: "Check for updates to download index.html, sounds, fonts, and media automatically.",
-    updateChecking: "Checking for updates...", updateDownloading: "Downloading update files, sounds & fonts...",
+    updateIdle: "Check for updates to download release files automatically.",
+    updateChecking: "Checking for updates...", updateDownloadingPrefix: "Downloading",
     updateApplying: "Applying update and caching assets...", speedLabel: s => `Speed: ${s}`, etaLabel: s => `ETA: ${s}`,
     updateOk: v => `You are on the latest version (${esc(v)}).`,
     updateAvail: (v, n) => `Update <strong>${esc(v)}</strong> is available.${n ? `\n${esc(n)}` : ""}`,
@@ -1470,7 +1489,7 @@ const UI = {
     toastRematch: "Match saved • Rematch started", toastCleared: "History cleared", toastCopied: "Summary copied",
     toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
     toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date", toastSynced: v => `Update ${v} applied`,
-    toastSyncErr: "Update download failed", toastAssetsSynced: n => `Downloaded ${n} missing media/font asset(s)`,
+    toastSyncErr: "Update download failed", toastAssetsSynced: n => `Downloaded ${n} missing asset(s)`,
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: RELEASE_MANIFEST.whatsNew.en
   },
@@ -1507,8 +1526,8 @@ const UI = {
     bg: "خلفية المظهر", anim: "الرسوم المتحركة للخلفية", sound: "المؤثرات الصوتية", volume: "مستوى الصوت (حتى 300%)", haptic: "الاهتزاز اللمسي",
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد",
     copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
-    updateIdle: "تحقق من التحديثات لتحميل index.html وملفات الصوت والخطوط والوسائط تلقائياً.",
-    updateChecking: "جاري التحقق من التحديثات...", updateDownloading: "جاري تحميل ملفات التحديث والصوت والخطوط...",
+    updateIdle: "تحقق من التحديثات لتحميل ملفات الإصدار تلقائياً.",
+    updateChecking: "جاري التحقق من التحديثات...", updateDownloadingPrefix: "جاري تحميل",
     updateApplying: "جاري تطبيق التحديث وحفظ الملفات...", speedLabel: s => `السرعة: ${s}`, etaLabel: s => `الوقت المتبقي: ${s}`,
     updateOk: v => `أنت على أحدث إصدار (${esc(v)}).`, updateAvail: (v, n) => `يتوفر تحديث <strong>${esc(v)}</strong>.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "تعذر الوصول إلى خادم التحديث.", checkUpdate: "فحص التحديث", syncContent: "تحميل التحديث",
@@ -1530,7 +1549,7 @@ const UI = {
     toastRematch: "تم الحفظ • بدأت مباراة الإعادة", toastCleared: "تم مسح السجل", toastCopied: "تم نسخ الملخص",
     toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
     toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل", toastSynced: v => `تم تطبيق التحديث ${v}`,
-    toastSyncErr: "فشل تحميل التحديث", toastAssetsSynced: n => `تم تحميل ${n} من ملفات الوسائط/الخطوط الناقصة`,
+    toastSyncErr: "فشل تحميل التحديث", toastAssetsSynced: n => `تم تحميل ${n} من الملفات الناقصة`,
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: RELEASE_MANIFEST.whatsNew.ar
   },
@@ -1567,8 +1586,8 @@ const UI = {
     bg: "Arrière-plan du thème", anim: "Animations d'arrière-plan", sound: "Effets sonores", volume: "Volume (0–300%)", haptic: "Vibration haptique",
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés",
     copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
-    updateIdle: "Vérifier pour télécharger index.html, les sons, polices et médias automatiquement.",
-    updateChecking: "Vérification des mises à jour...", updateDownloading: "Téléchargement des fichiers, sons et polices...",
+    updateIdle: "Vérifier pour télécharger les fichiers de mise à jour automatiquement.",
+    updateChecking: "Vérification des mises à jour...", updateDownloadingPrefix: "Téléchargement",
     updateApplying: "Application de la mise à jour et mise en cache...", speedLabel: s => `Vitesse : ${s}`, etaLabel: s => `Temps restant : ${s}`,
     updateOk: v => `Vous utilisez la dernière version (${esc(v)}).`, updateAvail: (v, n) => `Mise à jour <strong>${esc(v)}</strong> disponible.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "Impossible de joindre le serveur de mise à jour.", checkUpdate: "Vérifier", syncContent: "Télécharger la mise à jour",
@@ -1590,7 +1609,7 @@ const UI = {
     toastRematch: "Enregistré • Revanche lancée", toastCleared: "Historique effacé", toastCopied: "Résumé copié",
     toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
     toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour", toastSynced: v => `Mise à jour ${v} appliquée`,
-    toastSyncErr: "Échec du téléchargement de la mise à jour", toastAssetsSynced: n => `${n} média(s)/police(s) manquant(s) téléchargé(s)`,
+    toastSyncErr: "Échec du téléchargement de la mise à jour", toastAssetsSynced: n => `${n} fichier(s) manquant(s) téléchargé(s)`,
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: RELEASE_MANIFEST.whatsNew.fr
   }
@@ -1618,6 +1637,21 @@ function fmtEta(seconds) {
   const m = Math.floor(ceilSec / 60);
   const s = ceilSec % 60;
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function fmtFileMbPair(downloadedBytes, totalBytes) {
+  const dlMb = (Math.max(0, Number(downloadedBytes) || 0) / (1024 * 1024)).toFixed(1);
+  if (Number.isFinite(totalBytes) && totalBytes > 0) {
+    const totMb = (totalBytes / (1024 * 1024)).toFixed(1);
+    return `${dlMb}/${totMb} MB`;
+  }
+  return `${dlMb} MB`;
+}
+
+function getFileBaseName(path) {
+  const clean = String(path || "").split("?")[0];
+  const parts = clean.split("/");
+  return parts[parts.length - 1] || clean;
 }
 
 const initNow = new Date();
@@ -1928,6 +1962,151 @@ function applyLang() {
   renderQuickChips(); applyToggles();
 }
 
+/* Live per-file download with MB progress (downloadedMB/totalMB MB) */
+async function fetchFileWithProgress(url, fileName, onFileProgress) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const headerLen = Number(res.headers.get("content-length") || 0);
+  const totalBytes = Number.isFinite(headerLen) && headerLen > 0 ? headerLen : 0;
+
+  if (!res.body || typeof res.body.getReader !== "function") {
+    const blob = await res.blob();
+    const size = blob.size || totalBytes;
+    onFileProgress(size, totalBytes || size, size);
+    return blob;
+  }
+
+  const reader = res.body.getReader();
+  const chunks = [];
+  let loaded = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    loaded += value.byteLength;
+    onFileProgress(loaded, totalBytes, value.byteLength);
+  }
+
+  const mime = res.headers.get("content-type") || "application/octet-stream";
+  return new Blob(chunks, { type: mime });
+}
+
+async function runUpdateDownload() {
+  if (isDownloadingUpdate) return;
+  isDownloadingUpdate = true;
+  const d = t();
+  const files = (remoteRelease?.files && remoteRelease.files.length ? remoteRelease.files : [...RELEASE_MANIFEST.files, ...OPTIONAL_EXTRA_FILES]);
+  const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
+
+  $("updateProgressWrap").classList.add("active");
+  $("syncContentBtn").disabled = true;
+  $("checkUpdateBtn").disabled = true;
+  $("updateProgressFill").style.width = "0%";
+  $("updatePercentLabel").textContent = "0%";
+  $("updateSpeedLabel").textContent = d.speedLabel("0 KB/s");
+  $("updateEtaLabel").textContent = d.etaLabel("--:--");
+
+  const startMs = Date.now();
+  let totalBytesDownloaded = 0;
+  let completedFiles = 0;
+
+  try {
+    const cache = await caches.open(CACHE_NAME);
+
+    for (let i = 0; i < files.length; i++) {
+      const relPath = files[i];
+      const fileName = getFileBaseName(relPath);
+      const url = `${baseUrl}${relPath.replace(/^\.\//, "")}`;
+
+      $("updateCurrentFileName").textContent = fileName;
+      $("updateCurrentFileSize").textContent = fmtFileMbPair(0, 0);
+      $("updateStatusText").innerHTML = `${esc(d.updateDownloadingPrefix)} <strong>${esc(fileName)}</strong> (${i + 1}/${files.length})`;
+
+      const blob = await fetchFileWithProgress(url, fileName, (fileLoaded, fileTotal, chunkBytes) => {
+        totalBytesDownloaded += chunkBytes;
+        const elapsedSec = Math.max(0.15, (Date.now() - startMs) / 1000);
+        const speed = totalBytesDownloaded / elapsedSec;
+        const fileRatio = fileTotal > 0 ? Math.min(1, fileLoaded / fileTotal) : 0.5;
+        const overallPct = Math.min(99, Math.round(((i + fileRatio) / files.length) * 100));
+        const remainingFiles = Math.max(0, files.length - (i + fileRatio));
+        const avgBytesPerFile = totalBytesDownloaded / Math.max(0.25, i + fileRatio);
+        const etaSec = speed > 0 ? (remainingFiles * avgBytesPerFile) / speed : -1;
+
+        $("updateCurrentFileSize").textContent = fmtFileMbPair(fileLoaded, fileTotal);
+        $("updateProgressFill").style.width = `${overallPct}%`;
+        $("updatePercentLabel").textContent = `${overallPct}%`;
+        $("updateSpeedLabel").textContent = d.speedLabel(fmtSpeed(speed));
+        $("updateEtaLabel").textContent = d.etaLabel(fmtEta(etaSec));
+      });
+
+      const response = new Response(blob, {
+        status: 200,
+        headers: { "Content-Type": blob.type || "application/octet-stream" }
+      });
+      await cache.put(relPath, response);
+      completedFiles++;
+    }
+
+    $("updateStatusText").textContent = d.updateApplying;
+    $("updateProgressFill").style.width = "100%";
+    $("updatePercentLabel").textContent = "100%";
+    if (remoteRelease?.versionCode) {
+      try { localStorage.setItem(APPLIED_UPDATE_KEY, String(remoteRelease.versionCode)); } catch {}
+    }
+
+    const verLabel = remoteRelease?.versionName || APP_VERSION_NAME;
+    showToast(d.toastSynced(verLabel));
+    $("updateBadge").textContent = verLabel;
+    $("updateBadge").classList.add("ok");
+    $("updateStatusText").textContent = d.updateOk(verLabel);
+    feedback("add");
+  } catch {
+    showToast(d.toastSyncErr);
+    $("updateStatusText").textContent = d.updateFail;
+  } finally {
+    isDownloadingUpdate = false;
+    $("syncContentBtn").disabled = false;
+    $("checkUpdateBtn").disabled = false;
+    if (completedFiles < files.length) {
+      setTimeout(() => $("updateProgressWrap").classList.remove("active"), 1800);
+    }
+  }
+}
+
+async function checkRemoteUpdate(showFeedback = true) {
+  const d = t();
+  $("updateStatusText").textContent = d.updateChecking;
+  for (const url of VERSION_URLS) {
+    try {
+      const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (!data || typeof data !== "object") continue;
+      remoteRelease = data;
+      const remoteCode = Number(data.versionCode || 0);
+      const remoteName = data.versionName || APP_VERSION_NAME;
+      if (remoteCode > APP_VERSION_CODE) {
+        $("syncContentBtn").style.display = "inline-flex";
+        $("updateBadge").textContent = remoteName;
+        $("updateBadge").classList.remove("ok");
+        const notes = data.notes?.[state.lang] || data.notes?.en || "";
+        $("updateStatusText").innerHTML = d.updateAvail(remoteName, notes);
+        if (showFeedback) showToast(d.toastNewVer(remoteName));
+      } else {
+        $("syncContentBtn").style.display = "none";
+        $("updateBadge").textContent = APP_VERSION_NAME;
+        $("updateBadge").classList.add("ok");
+        $("updateStatusText").textContent = d.updateOk(APP_VERSION_NAME);
+        if (showFeedback) showToast(d.toastUpToDate);
+      }
+      applyLang();
+      return;
+    } catch {}
+  }
+  $("updateStatusText").textContent = d.updateFail;
+}
+
 window.switchGameMode = mode => {
   if (modeBusy || state.gameMode === mode) return;
   modeBusy = true; feedback("tap");
@@ -2143,6 +2322,10 @@ $("newMatchBtn").addEventListener("click", () => resetMatchState(t().toastSaved)
 $("resetTopBtn").addEventListener("click", () => resetMatchState(t().toastSaved));
 $("winnerRematchBtn").addEventListener("click", () => resetMatchState(t().toastRematch));
 $("clearHistoryBtn").addEventListener("click", () => { state.history = []; openHistoryId = null; save(); renderHistory(); showToast(t().toastCleared); });
+$("checkUpdateBtn").addEventListener("click", () => { feedback("tap"); checkRemoteUpdate(true); });
+$("syncContentBtn").addEventListener("click", () => { feedback("tap"); runUpdateDownload(); });
+$("updateModalSyncBtn").addEventListener("click", () => { $("appUpdateModal").classList.remove("open"); feedback("tap"); runUpdateDownload(); });
+$("updateModalLaterBtn").addEventListener("click", () => { $("appUpdateModal").classList.remove("open"); });
 $("quickChipsInput").addEventListener("change", e => {
   const nums = e.target.value.split(/[\s,;]+/).map(x => parseInt(x, 10)).filter(n => Number.isFinite(n) && n > 0 && n <= 9999);
   if (nums.length >= 4) { state.quickChips = nums.slice(0, 4); renderQuickChips(); save(); feedback("tap"); showToast(t().toastChips); }
