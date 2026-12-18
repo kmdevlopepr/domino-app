@@ -1,47 +1,74 @@
-{
-  "versionCode": 51,
-  "versionName": "v5.1",
-  "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
-  "files": [
-    "./index.html",
-    "./sw.js",
-    "./app/file_00000000086081f4bc684d4e34717eaf.png",
-    "./theme/DominoPulse_animated_theme_120fps.mp4",
-    "./fonts/pricedown.ttf",
-    "./sounds/Added.wav",
-    "./sounds/Points.wav",
-    "./sounds/Delete.mp3",
-    "./sounds/game-rached-2065.wav"
-  ],
-  "assets": [
-    "./app/file_00000000086081f4bc684d4e34717eaf.png",
-    "./theme/DominoPulse_animated_theme_120fps.mp4",
-    "./fonts/pricedown.ttf",
-    "./sounds/Added.wav",
-    "./sounds/Points.wav",
-    "./sounds/Delete.mp3",
-    "./sounds/game-rached-2065.wav"
-  ],
-  "notes": {
-    "en": "Added confirmation dialog before deleting or restoring score rows and removed vertical dividers between score columns.",
-    "ar": "إضافة نافذة تأكيد قبل حذف أو استعادة نقاط الجدول وإزالة الخطوط الوسطية بين أعمدة النقاط.",
-    "fr": "Ajout d'une confirmation avant suppression/restauration des scores et retrait des bordures centrales."
-  },
-  "whatsNew": {
-    "en": [
-      "Confirmation dialog before deleting or restoring a score row.",
-      "Removed middle vertical dividers between score points in the table.",
-      "Domino tails (pips) update right on the down bounce hit."
-    ],
-    "ar": [
-      "نافذة تأكيد قبل حذف أو استعادة أي صف من جدول النقاط.",
-      "إزالة الخطوط الوسطية العمودية بين نقاط الجدول.",
-      "تتغير نقاط حجر الدومينو مباشرة عند الهبوط في القفزة."
-    ],
-    "fr": [
-      "Confirmation avant suppression ou restauration d'une ligne de score.",
-      "Suppression des séparateurs verticaux centraux du tableau.",
-      "Les points du domino changent à chaque impact bas du rebond."
-    ]
+const CACHE_NAME = "km-domino-v5.2";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./version.json",
+  "./themes/weet.png",
+  "./fonts/pricedown.ttf",
+  "./sounds/Added.wav",
+  "./sounds/Points.wav",
+  "./sounds/Delete.mp3",
+  "./sounds/game-rached-2065.wav"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
   }
-}
+});
+
+self.addEventListener("fetch", event => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/version.json")) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then(cached => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then(cached => {
+      if (cached) return cached;
+      return fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        }
+        return res;
+      });
+    })
+  );
+});
