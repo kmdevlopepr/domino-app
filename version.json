@@ -1,6 +1,6 @@
 {
-  "versionCode": 49,
-  "versionName": "v4.9",
+  "versionCode": 50,
+  "versionName": "v5.0",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
@@ -23,25 +23,25 @@
     "./sounds/game-rached-2065.wav"
   ],
   "notes": {
-    "en": "Added the Default (Red, White & Black) theme with ./theme/DominoPulse_animated_theme_120fps.mp4 animated background and automatic media download/caching.",
-    "ar": "تمت إضافة المظهر الافتراضي (أحمر، أبيض وأسود) مع خلفية الفيديو المتحركة ./theme/DominoPulse_animated_theme_120fps.mp4 والتحميل والتخزين التلقائي للملفات.",
-    "fr": "Ajout du thème Par défaut (Rouge, Blanc et Noir) avec arrière-plan vidéo animé ./theme/DominoPulse_animated_theme_120fps.mp4 et téléchargement/mise en cache automatique."
+    "en": "Added confirmation dialog before deleting or restoring score rows and removed vertical dividers between score columns.",
+    "ar": "إضافة نافذة تأكيد قبل حذف أو استعادة نقاط الجدول وإزالة الخطوط الوسطية بين أعمدة النقاط.",
+    "fr": "Ajout d'une confirmation avant suppression/restauration des scores et retrait des bordures centrales."
   },
   "whatsNew": {
     "en": [
-      "Added Default (Red, White & Black) theme with ./theme/DominoPulse_animated_theme_120fps.mp4 animated background.",
-      "Included ./theme/DominoPulse_animated_theme_120fps.mp4 in update downloads and offline cache.",
-      "Updated version to v4.8 across index.html, version.json, and sw.js."
+      "Confirmation dialog before deleting or restoring a score row.",
+      "Removed middle vertical dividers between score points in the table.",
+      "Domino tails (pips) update right on the down bounce hit."
     ],
     "ar": [
-      "إضافة المظهر الافتراضي (أحمر، أبيض وأسود) مع خلفية الفيديو ./theme/DominoPulse_animated_theme_120fps.mp4.",
-      "إدراج ./theme/DominoPulse_animated_theme_120fps.mp4 ضمن ملفات التحديث والتخزين المؤقت دون إنترنت.",
-      "تحديث رقم الإصدار إلى v4.8 في index.html و version.json و sw.js."
+      "نافذة تأكيد قبل حذف أو استعادة أي صف من جدول النقاط.",
+      "إزالة الخطوط الوسطية العمودية بين نقاط الجدول.",
+      "تتغير نقاط حجر الدومينو مباشرة عند الهبوط في القفزة."
     ],
     "fr": [
-      "Ajout du thème Par défaut (Rouge, Blanc et Noir) avec vidéo d'arrière-plan ./theme/DominoPulse_animated_theme_120fps.mp4.",
-      "Ajout de ./theme/DominoPulse_animated_theme_120fps.mp4 dans les téléchargements de mise à jour et le cache hors ligne.",
-      "Mise à jour de la version vers v4.8 dans index.html, version.json et sw.js."
+      "Confirmation avant suppression ou restauration d'une ligne de score.",
+      "Suppression des séparateurs verticaux centraux du tableau.",
+      "Les points du domino changent à chaque impact bas du rebond."
     ]
   }
 }
