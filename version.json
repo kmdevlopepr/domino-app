@@ -1,7 +1,6 @@
 {
   "versionCode": 52,
   "versionName": "v5.2",
-  "minSupportedVersionCode": 45,
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
@@ -21,26 +20,29 @@
     "./sounds/Delete.mp3",
     "./sounds/game-rached-2065.wav"
   ],
+  "optionalExtraFiles": [
+    "./sw.js"
+  ],
   "notes": {
-    "en": "Version 5.2 release: updated service worker cache (km-domino-v5.2) and release manifest.",
-    "ar": "إصدار 5.2: تحديث كاش Service Worker إلى km-domino-v5.2 وملف الإصدار.",
-    "fr": "Version 5.2 : mise à jour du cache Service Worker (km-domino-v5.2) et du manifeste."
+    "en": "Version 5.2 release: updated service worker cache (km-domino-v5.2), themes/weet.png score wreath, and release manifest.",
+    "ar": "إصدار 5.2: تحديث كاش Service Worker إلى km-domino-v5.2 وصورة الإكليل themes/weet.png وملف الإصدار.",
+    "fr": "Version 5.2 : mise à jour du cache Service Worker (km-domino-v5.2), cadre themes/weet.png et manifeste."
   },
   "whatsNew": {
     "en": [
-      "Bumped cache and release manifest to v5.2 (versionCode 52).",
-      "Keeps themes/weet.png (1536 × 1024, 3:2 transparent RGBA) score wreath and offline assets.",
-      "Network-first checks for index.html and version.json with offline fallback."
+      "Replaced the SVG score wreath with weet.png and automatic ./Themes/weet.png fallback.",
+      "Added a Force Re-Download test button in Settings to bypass cache and fetch all resources fresh.",
+      "Automatic service worker registration with network-first checks for index.html and version.json."
     ],
     "ar": [
-      "ترقية الكاش وملف الإصدار إلى v5.2 (versionCode 52).",
-      "الحفاظ على إكليل themes/weet.png (1536 × 1024، شفافية RGBA بنسبة 3:2) وملفات الأوفلاين.",
-      "فحص الشبكة أولاً لملفي index.html وversion.json مع الرجوع للكاش عند انقطاع الاتصال."
+      "استبدال شكل الإكليل بصورة weet.png مع محاولة بديلة تلقائية إلى ./Themes/weet.png.",
+      "إضافة زر إعادة التحميل القسري في الإعدادات لتجاوز الكاش واختبار تنزيل الملفات من جديد.",
+      "تسجيل تلقائي لـ Service Worker مع فحص الشبكة أولاً لملفي index.html وversion.json."
     ],
     "fr": [
-      "Passage du cache et du manifeste en v5.2 (versionCode 52).",
-      "Conservation du cadre themes/weet.png (1536 × 1024, RGBA transparent 3:2) et des fichiers hors ligne.",
-      "Vérification réseau en priorité pour index.html et version.json avec repli hors ligne."
+      "Remplacement du cadre SVG par weet.png avec repli automatique sur ./Themes/weet.png.",
+      "Ajout d'un bouton de retéléchargement forcé dans Réglages pour ignorer le cache lors des tests.",
+      "Enregistrement automatique du Service Worker avec priorité réseau pour index.html et version.json."
     ]
   }
 }
