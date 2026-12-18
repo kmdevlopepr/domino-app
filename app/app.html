@@ -30,50 +30,56 @@
   --bg: #08080b; --panel: #121216; --panel2: #19191f; --line: #303038;
   --text: #f7f7f8; --muted: #a1a1aa; --accent: #ff2638; --accent2: #b90d20;
   --accent-soft: #ff6b78; --orange: #f97316; --green: #22c55e;
+  --gold: #f5b82e; --gold-deep: #9a6308;
+  --wreath-color: #eab308;
+  --wreath-glow: rgba(245, 184, 46, 0.34);
   --btn-fg: #fff; --card-blur: 0px;
-  --card1-bg: linear-gradient(150deg, color-mix(in srgb, var(--accent) 20%, var(--panel2)), var(--panel) 78%);
-  --card1-line: color-mix(in srgb, var(--accent) 45%, var(--line));
-  --card2-bg: linear-gradient(150deg, color-mix(in srgb, var(--orange) 16%, var(--panel2)), var(--panel) 78%);
-  --card2-line: color-mix(in srgb, var(--orange) 40%, var(--line));
-  --btn2-bg: linear-gradient(135deg, var(--orange), color-mix(in srgb, var(--orange) 68%, #000));
-  --btn2-fg: #fff;
-  --shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  --card1-bg: linear-gradient(155deg, rgba(245, 184, 46, 0.14), rgba(18, 16, 12, 0.94) 48%, #0c0c0f 100%);
+  --card1-line: rgba(245, 184, 46, 0.42);
+  --card2-bg: linear-gradient(155deg, rgba(245, 184, 46, 0.11), rgba(18, 16, 12, 0.94) 55%, #0c0c0f 100%);
+  --card2-line: rgba(245, 184, 46, 0.34);
+  --btn2-bg: linear-gradient(135deg, #f5c23b, #a86b08);
+  --btn2-fg: #140f03;
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
   --stones: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' fill='%230c0607'/%3E%3Cg transform='translate(46,42) rotate(-14)' fill='none' stroke='%23ff2a2a' stroke-opacity='0.16' stroke-width='1.5'%3E%3Crect width='28' height='52' rx='6'/%3E%3Cline x1='0' y1='26' x2='28' y2='26'/%3E%3Ccircle cx='14' cy='13' r='1.4' stroke-dasharray='2 2'/%3E%3Ccircle cx='14' cy='39' r='1.4' stroke-dasharray='2 2'/%3E%3C/g%3E%3C/svg%3E");
   --page-bg: none;
 }
 
 body.theme-crimson {
-  --bg: #0b0506; --panel: #160a0d; --panel2: #210f14; --line: #491a24;
-  --text: #fff5f6; --muted: #d39ba3; --accent: #ff2a2a; --accent2: #a8101a;
-  --accent-soft: #ff7570; --orange: #ff7b1c; --green: #22c55e; --card-blur: 6px;
-  --card1-bg: linear-gradient(150deg, rgba(255, 42, 42, 0.24), rgba(168, 16, 26, 0.14) 52%, rgba(22, 10, 13, 0.9) 100%);
-  --card1-line: rgba(255, 42, 42, 0.52);
-  --card2-bg: linear-gradient(150deg, rgba(255, 123, 28, 0.2), rgba(33, 15, 20, 0.88) 65%, rgba(22, 10, 13, 0.92) 100%);
-  --card2-line: rgba(255, 123, 28, 0.48);
-  --shadow: 0 16px 34px rgba(18, 2, 5, 0.72);
+  --bg: #080506; --panel: #140b0d; --panel2: #1e1013; --line: #3e1d22;
+  --text: #fff7f7; --muted: #cbb0b3; --accent: #ff2a2a; --accent2: #a8101a;
+  --accent-soft: #ff7b76; --orange: #f5b82e; --green: #22c55e; --card-blur: 6px;
+  --wreath-color: #eab308; --wreath-glow: rgba(245, 184, 46, 0.42);
+  --card1-bg: linear-gradient(155deg, rgba(245, 184, 46, 0.14), rgba(168, 16, 26, 0.12) 52%, rgba(12, 7, 9, 0.96) 100%);
+  --card1-line: rgba(245, 184, 46, 0.48);
+  --card2-bg: linear-gradient(155deg, rgba(245, 184, 46, 0.11), rgba(20, 11, 13, 0.95) 68%, rgba(10, 6, 7, 0.98) 100%);
+  --card2-line: rgba(245, 184, 46, 0.36);
+  --shadow: 0 16px 34px rgba(10, 2, 4, 0.78);
 }
 
 body.theme-green {
   --bg: #051109; --panel: #0c1d12; --panel2: #122919; --line: #235232;
   --text: #f2fff5; --muted: #9bd1ab; --accent: #35f564; --accent2: #149436;
   --accent-soft: #85ff9f; --orange: #facc15; --green: #35f564;
+  --wreath-color: #eab308; --wreath-glow: rgba(250, 204, 21, 0.38);
   --btn-fg: #051409; --card-blur: 6px;
-  --card1-bg: linear-gradient(150deg, rgba(53, 245, 100, 0.22), rgba(20, 148, 54, 0.14) 52%, rgba(12, 29, 18, 0.9) 100%);
-  --card1-line: rgba(53, 245, 100, 0.5);
-  --card2-bg: linear-gradient(150deg, rgba(250, 204, 21, 0.17), rgba(18, 41, 25, 0.88) 65%, rgba(12, 29, 18, 0.92) 100%);
-  --card2-line: rgba(250, 204, 21, 0.46);
-  --btn2-bg: linear-gradient(135deg, #facc15, #c48804); --btn2-fg: #141002;
+  --card1-bg: linear-gradient(155deg, rgba(250, 204, 21, 0.12), rgba(20, 148, 54, 0.16) 52%, rgba(9, 22, 14, 0.96) 100%);
+  --card1-line: rgba(250, 204, 21, 0.42);
+  --card2-bg: linear-gradient(155deg, rgba(250, 204, 21, 0.1), rgba(12, 29, 18, 0.96) 100%);
+  --card2-line: rgba(250, 204, 21, 0.32);
+  --btn2-bg: linear-gradient(135deg, #facc15, #b47d05); --btn2-fg: #141002;
   --shadow: 0 16px 34px rgba(2, 11, 5, 0.72);
 }
 
 body.theme-gta6 {
   --bg: #0d0717; --panel: #170e26; --panel2: #211436; --line: #3c265e;
   --text: #fff6fb; --muted: #c4b1dc; --accent: #ff2d95; --accent2: #8e48ba;
-  --accent-soft: #ff78c4; --orange: #ff7a2f; --green: #00c2b8; --card-blur: 6px;
-  --card1-bg: linear-gradient(150deg, rgba(255, 45, 149, 0.24), rgba(142, 72, 186, 0.15) 52%, rgba(23, 14, 38, 0.9) 100%);
-  --card1-line: rgba(255, 45, 149, 0.52);
-  --card2-bg: linear-gradient(150deg, rgba(255, 122, 47, 0.21), rgba(33, 20, 54, 0.88) 65%, rgba(23, 14, 38, 0.92) 100%);
-  --card2-line: rgba(255, 122, 47, 0.48);
+  --accent-soft: #ff78c4; --orange: #f5b82e; --green: #00c2b8; --card-blur: 6px;
+  --wreath-color: #f5b82e; --wreath-glow: rgba(245, 184, 46, 0.38);
+  --card1-bg: linear-gradient(155deg, rgba(245, 184, 46, 0.13), rgba(142, 72, 186, 0.16) 52%, rgba(16, 10, 28, 0.96) 100%);
+  --card1-line: rgba(245, 184, 46, 0.44);
+  --card2-bg: linear-gradient(155deg, rgba(245, 184, 46, 0.1), rgba(23, 14, 38, 0.96) 100%);
+  --card2-line: rgba(245, 184, 46, 0.32);
   --shadow: 0 16px 34px rgba(7, 3, 15, 0.72);
 }
 
@@ -90,6 +96,8 @@ body.theme-light {
   --accent-soft: #dc2626;
   --orange: #ea580c;
   --green: #15803d;
+  --wreath-color: #b45309;
+  --wreath-glow: rgba(180, 83, 9, 0.14);
   --btn-fg: #ffffff;
   --card-blur: 0px;
   --card1-bg: #ffffff;
@@ -124,7 +132,7 @@ body.theme-light .team-header { border-bottom-color: var(--line); }
 body.theme-light .team-name { color: var(--text); }
 body.theme-light .team-add-btn { border: none; background: var(--accent); color: #ffffff; }
 body.theme-light .team-card:nth-child(even) .team-add-btn { background: var(--orange); color: #ffffff; }
-body.theme-light .team-total { font-size: clamp(42px, 12vw, 58px); line-height: 1.08; font-weight: 900; color: var(--text); }
+body.theme-light .team-total { font-size: clamp(32px, 9.5vw, 44px); line-height: 1.05; font-weight: 900; color: var(--text); }
 body.theme-light .mode-switch-pill { background: var(--text); }
 body.theme-light .mode-switch-btn.active { color: #ffffff; }
 body.theme-light .limit-chip.active,
@@ -263,10 +271,10 @@ body.anim-off .splash-domino { animation: none !important; }
 .theme-bg-layer svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .theme-bg-layer::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.88) 100%);
+  background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.62) 58%, rgba(0,0,0,0.92) 100%);
 }
 .theme-bg-layer .anim-part { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; }
-.doom-bg-layer { background: radial-gradient(circle at 50% 34%, rgba(255,123,28,0.24), rgba(255,42,42,0.14) 42%, #0b0506 78%); }
+.doom-bg-layer { background: radial-gradient(circle at 50% 34%, rgba(245,184,46,0.16), rgba(255,42,42,0.12) 42%, #080506 78%); }
 .broly-bg-layer { background: radial-gradient(circle at 50% 28%, rgba(53,245,100,0.22), rgba(20,148,54,0.13) 40%, #051109 78%); }
 .gta6-bg-layer { background: radial-gradient(circle at 50% 24%, rgba(255,122,47,0.25), rgba(255,45,149,0.15) 36%, #0d0717 76%); }
 body.theme-crimson:not(.bg-off) .doom-bg-layer,
@@ -348,7 +356,7 @@ body {
   background-color: var(--bg); background-image: var(--page-bg);
   background-repeat: repeat; background-size: 240px 240px;
   font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
-  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) 0 64px;
+  color: var(--text); padding: calc(10px + env(safe-area-inset-top)) 0 68px;
   transition: background-color .2s ease, color .2s ease;
 }
 html[dir="rtl"] body { font-family: var(--ar-font); line-height: 1.45; }
@@ -359,21 +367,22 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
-.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 10px 16px 6px; overflow-x: hidden; }
-.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.app { position: relative; z-index: 1; width: min(100%, 560px); margin: auto; padding: 6px 12px 6px; overflow-x: hidden; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .icon-btn {
-  width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%;
-  background: var(--panel); color: var(--text); display: grid; place-items: center;
+  width: 42px; height: 42px; border: 1px solid rgba(245, 184, 46, 0.35); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--panel2), var(--panel)); color: var(--text); display: grid; place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   transition: transform .15s ease, border-color .15s ease;
 }
-.icon-btn:active { transform: scale(.94); border-color: var(--accent); }
+.icon-btn:active { transform: scale(.94); border-color: var(--gold); }
 .icon-btn svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .brand { text-align: center; flex: 1; }
-.brand-mark { font-size: 10px; letter-spacing: 4px; color: var(--muted); font-weight: 800; }
-body.theme-crimson .brand-mark, body.theme-green .brand-mark, body.theme-gta6 .brand-mark { color: var(--orange); }
+.brand-mark { font-size: 10px; letter-spacing: 3.5px; color: var(--muted); font-weight: 800; }
+body.theme-crimson .brand-mark, body.theme-green .brand-mark, body.theme-gta6 .brand-mark { color: var(--gold); }
 html[dir="rtl"] .brand-mark { letter-spacing: 0; }
 .brand h1 {
-  font-family: var(--gta-font); font-size: 36px; line-height: .95; margin: 3px 0 0;
+  font-family: var(--gta-font); font-size: 36px; line-height: .95; margin: 2px 0 0;
   letter-spacing: 2px; font-weight: 900; -webkit-text-stroke: 1.5px #000;
   paint-order: stroke fill; text-shadow: 0 3px 0 #000;
 }
@@ -382,9 +391,9 @@ html[dir="rtl"] .brand h1 { font-family: var(--ar-font); font-size: 29px; line-h
 .brand-title { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .domino-mark { width: 25px; height: 25px; flex: 0 0 auto; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-.match-meta { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11px; color: var(--muted); }
+.match-meta { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; font-size: 11px; color: var(--muted); }
 .match-pill {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  background: var(--panel); border: 1px solid rgba(245, 184, 46, 0.26); border-radius: 999px;
   padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--muted);
 }
 .match-pill.paused-pill { border-color: color-mix(in srgb, var(--orange) 55%, transparent); background: color-mix(in srgb, var(--orange) 10%, var(--panel)); }
@@ -394,13 +403,13 @@ html[dir="rtl"] .brand h1 { font-family: var(--ar-font); font-size: 29px; line-h
 
 .limit-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px; margin-bottom: 10px;
+  background: var(--panel); border: 1px solid rgba(245, 184, 46, 0.28); border-radius: 16px; padding: 7px 12px; margin-bottom: 9px;
 }
 .limit-label { font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
 html[dir="rtl"] .limit-label { letter-spacing: 0; text-transform: none; font-size: 12px; }
 .limit-presets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.limit-chip { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 5px 10px; font-size: 12px; font-weight: 850; }
-.limit-chip.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-fg); border-color: transparent; }
+.limit-chip { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 850; }
+.limit-chip.active { background: linear-gradient(135deg, #f6c744, #a76806); color: #161004; border-color: rgba(255, 224, 130, 0.65); box-shadow: 0 0 14px rgba(245, 184, 46, 0.32); }
 
 /* Fixed Mode Switcher (LTR & RTL Safe) */
 .mode-switch-bar {
@@ -409,10 +418,10 @@ html[dir="rtl"] .limit-label { letter-spacing: 0; text-transform: none; font-siz
   grid-template-columns: 1fr 1fr;
   gap: 6px;
   padding: 5px;
-  border-radius: 16px;
+  border-radius: 999px;
   background: var(--panel);
-  border: 1px solid var(--line);
-  margin-bottom: 12px;
+  border: 1px solid rgba(245, 184, 46, 0.3);
+  margin-bottom: 10px;
   overflow: hidden;
   direction: ltr;
 }
@@ -422,12 +431,13 @@ html[dir="rtl"] .limit-label { letter-spacing: 0; text-transform: none; font-siz
   bottom: 5px;
   left: 5px;
   width: calc(50% - 8px);
-  border-radius: 11px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6c744, #a76806);
+  box-shadow: 0 0 16px rgba(245, 184, 46, 0.3);
   transition: transform .34s cubic-bezier(.22,1,.36,1);
   pointer-events: none;
 }
-body.theme-gta6 .mode-switch-pill { background: linear-gradient(135deg, #ff2d95, #ff7a2f); }
+body.theme-gta6 .mode-switch-pill { background: linear-gradient(135deg, #f6c744, #ff2d95); }
 .mode-switch-bar.is-double-blank .mode-switch-pill {
   transform: translateX(calc(100% + 6px));
 }
@@ -439,15 +449,14 @@ body.theme-gta6 .mode-switch-pill { background: linear-gradient(135deg, #ff2d95,
   color: var(--muted);
   font-weight: 850;
   font-size: 12px;
-  padding: 8px 6px;
-  border-radius: 11px;
+  padding: 8px 8px;
+  border-radius: 999px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.mode-switch-btn.active { color: var(--btn-fg); }
-body.theme-gta6 .mode-switch-btn.active { color: #fff; }
+.mode-switch-btn.active { color: #161004; }
 
 .double-blank-flash {
   position: fixed; inset: 0; pointer-events: none; z-index: 30;
@@ -458,72 +467,107 @@ body.theme-gta6 .mode-switch-btn.active { color: #fff; }
 
 .page { display: none; animation: fade .16s ease; }
 .page.active { display: block; }
-.section-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 2px 8px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 13px 2px 7px; }
 .section-head:first-child { margin-top: 4px; }
-.section-head h2 { font-family: var(--gta-font); font-size: 20px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0; font-weight: 900; }
+.section-head h2 { font-family: var(--gta-font); font-size: 19px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0; font-weight: 900; color: var(--gold); }
+body.theme-light .section-head h2 { color: var(--text); }
 html[dir="rtl"] .section-head h2 { font-family: var(--ar-font); letter-spacing: 0; text-transform: none; font-size: 16px; }
 .eyebrow { color: var(--muted); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
 html[dir="rtl"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 12px; }
 
 .last-play-banner {
-  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
-  padding: 8px 12px; margin-bottom: 10px; font-size: 12px; font-weight: 700;
-  color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--panel); border: 1px solid rgba(245, 184, 46, 0.25); border-radius: 16px;
+  padding: 9px 13px; margin-bottom: 10px; font-size: 12px; font-weight: 700;
+  color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .last-play-banner strong { color: var(--text); font-weight: 850; }
-.last-play-banner .lp-delta { color: var(--accent-soft); font-weight: 900; }
+.last-play-banner .lp-delta { color: var(--gold); font-weight: 900; }
 
-.teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 14px; transition: opacity .22s ease, transform .28s cubic-bezier(.22,1,.36,1); }
+.teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 10px; transition: opacity .22s ease, transform .28s cubic-bezier(.22,1,.36,1); }
 .teams.is-transitioning { opacity: 0; transform: scale(.95) translateY(8px); }
 .teams.mode-double-blank .team-card { animation: soloCardPop .42s cubic-bezier(.22,1,.36,1) both; }
 
 .team-card {
-  position: relative; min-width: 0; overflow: hidden; border-radius: 22px; padding: 15px 12px;
-  text-align: center; background: var(--card1-bg); border: 1px solid var(--card1-line);
-  box-shadow: inset 0 1px rgba(255,255,255,0.12), var(--shadow);
+  position: relative; min-width: 0; overflow: hidden; border-radius: 20px; padding: 13px 10px 12px;
+  text-align: center; background: var(--card1-bg); border: 1.5px solid var(--card1-line);
+  box-shadow: inset 0 1px rgba(255, 224, 130, 0.16), var(--shadow);
   backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
   transition: transform .14s ease, border-color .14s ease;
 }
 .team-card:nth-child(even) { background: var(--card2-bg); border-color: var(--card2-line); }
-.team-card.leading { box-shadow: inset 0 0 0 1px var(--accent-soft), var(--shadow); }
+.team-card.leading {
+  border-color: rgba(250, 204, 21, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.28), 0 0 22px rgba(245, 184, 46, 0.2), var(--shadow);
+}
+.team-card.leading .wreath-img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 10px var(--wreath-glow));
+}
 .team-card.quick-pulsed { transform: scale(.97); border-color: var(--green); }
-.team-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-bottom: 7px; border-bottom: 1px dashed rgba(255,255,255,0.28); }
+.team-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-bottom: 8px; border-bottom: 1px solid rgba(245, 184, 46, 0.18); }
 body.theme-light .team-header { border-bottom-color: var(--line); }
-.team-name { flex: 1; min-width: 0; border: 0; background: transparent; color: #fff; padding: 2px 3px; font-size: 14px; font-weight: 800; text-overflow: ellipsis; text-align: left; outline: none; }
+.team-name { flex: 1; min-width: 0; border: 0; background: transparent; color: #fff; padding: 2px 3px; font-size: 14.5px; font-weight: 850; text-overflow: ellipsis; text-align: left; outline: none; }
 body.theme-light .team-name { color: var(--text); }
-.solo-badge { font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 22%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent-soft); }
+.solo-badge { font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: rgba(245, 184, 46, 0.16); border: 1px solid rgba(245, 184, 46, 0.42); color: var(--gold); }
 .team-add-btn {
-  width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
-  background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-fg);
-  display: grid; place-items: center;
+  width: 30px; height: 30px; flex: 0 0 auto; border-radius: 50%; border: 1px solid rgba(255, 226, 138, 0.55);
+  background: radial-gradient(circle at 35% 30%, #ffe082, #d49416 62%, #8a5604); color: #161004;
+  display: grid; place-items: center; box-shadow: 0 2px 10px rgba(245, 184, 46, 0.32);
 }
-.team-add-btn svg, .row-del-btn svg, .mini-btn svg, .modal-close svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.3; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
-.team-card:nth-child(even) .team-add-btn { background: var(--btn2-bg); color: var(--btn2-fg); }
+.team-add-btn svg, .row-del-btn svg, .mini-btn svg, .modal-close svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* Wreath Score Centerpiece — themes/weet.png (1536x1024, 3:2 transparent RGBA) */
+.wreath-score-wrap {
+  position: relative;
+  width: min(100%, 156px);
+  aspect-ratio: 3 / 2;
+  margin: 8px auto 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wreath-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--wreath-glow));
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), filter .24s ease;
+}
+body.theme-light .wreath-img {
+  filter: drop-shadow(0 2px 6px rgba(180, 83, 9, 0.16));
+}
 .team-total {
-  font-family: var(--gta-font); font-size: clamp(48px, 14vw, 72px); font-weight: 900; line-height: 1.05;
-  margin-top: 8px; -webkit-text-stroke: 1.8px #000; paint-order: stroke fill; text-shadow: 0 3px 0 #000;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-family: var(--gta-font); font-size: clamp(34px, 10vw, 46px); font-weight: 900; line-height: 1;
+  margin: 0; padding: 0 10px;
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #000; paint-order: stroke fill; text-shadow: 0 3px 8px rgba(0, 0, 0, 0.85);
 }
-.team-foot { font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); margin-top: 4px; }
+.team-foot { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-top: 2px; }
 html[dir="rtl"] .team-foot { letter-spacing: 0; text-transform: none; font-size: 11px; }
-.team-wilaya { margin-top: 6px; font-size: 11.5px; font-weight: 850; color: var(--accent-soft); unicode-bidi: plaintext; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-wilaya { margin-top: 5px; font-size: 11px; font-weight: 850; color: var(--gold); unicode-bidi: plaintext; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .team-wilaya:empty { display: none; }
-.team-card:nth-child(even) .team-wilaya { color: var(--orange); }
 
 .card {
-  background: linear-gradient(150deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
-  border-radius: 20px; box-shadow: var(--shadow); overflow: hidden;
+  background: linear-gradient(155deg, var(--panel2), var(--panel)); border: 1px solid rgba(245, 184, 46, 0.25);
+  border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
   backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
 }
-body.theme-light .card { background: var(--panel); }
+body.theme-light .card { background: var(--panel); border-color: var(--line); }
 .score-table { width: 100%; border-collapse: collapse; text-align: center; }
 .score-table th, .score-table td { padding: 10px 6px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
 .score-table th { background: var(--panel2); color: var(--muted); font-size: 10.5px; font-weight: 850; text-transform: uppercase; }
-.score-table th.col-a { color: var(--accent-soft); }
+.score-table th.col-a { color: var(--gold); }
 .score-table th.col-b { color: var(--orange); }
 .score-table tbody tr { transition: transform .16s ease, opacity .16s ease; }
 .score-table tbody tr:last-child td { border-bottom: 0; }
 .score-table td.play-num { width: 42px; color: var(--muted); font-weight: 850; font-size: 11.5px; }
-.score-table td.cell-a { font-weight: 850; color: var(--accent-soft); }
+.score-table td.cell-a { font-weight: 850; color: var(--gold); }
 .score-table td.cell-b { font-weight: 850; color: var(--orange); }
 .score-table td.neg-val { color: #fb7185; }
 .score-table td.action-col { width: 42px; }
@@ -534,9 +578,9 @@ body.theme-light .card { background: var(--panel); }
 .deleted-tag { display: inline-block; margin: 0 3px; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-soft); text-decoration: none; }
 .row-del-btn { width: 28px; height: 28px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent-soft); display: inline-grid; place-items: center; }
 .score-table tfoot td { background: var(--panel2); border-top: 1px solid var(--line); border-bottom: 0; font-weight: 950; font-size: 14px; }
-.score-table tfoot td.cell-a { color: var(--accent); }
+.score-table tfoot td.cell-a { color: var(--gold); }
 .score-table tfoot td.cell-b { color: var(--orange); }
-.empty-note { text-align: center; color: var(--muted); font-size: 12px; padding: 18px; line-height: 1.5; }
+.empty-note { text-align: center; color: var(--muted); font-size: 12px; padding: 16px 14px; line-height: 1.5; }
 
 .btn {
   min-height: 44px;
@@ -557,20 +601,19 @@ body.theme-light .card { background: var(--panel); }
 .btn:disabled { opacity: .38; cursor: not-allowed; }
 .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--btn-fg); }
 body.theme-gta6 .btn-primary { background: linear-gradient(135deg, #ff2d95, #ff7a2f); color: #fff; }
-.btn-secondary { background: var(--panel2); border-color: var(--line); color: var(--text); }
-body.theme-light .btn-secondary { background: #ffffff; }
-.btn-quiet { background: transparent; border-color: var(--line); color: var(--muted); }
-.btn.full { width: 100%; }
+.btn-secondary { background: var(--panel2); border-color: rgba(245, 184, 46, 0.35); color: var(--text); }
+body.theme-light .btn-secondary { background: #ffffff; border-color: var(--line); }
+.btn-quiet { background: var(--panel); border-color: rgba(245, 184, 46, 0.32); color: var(--text); }
 
 .toolbar {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 11px;
 }
 .toolbar .btn { min-height: 44px; font-size: 13px; }
-.toolbar .btn-undo { padding: 10px 16px; color: var(--accent-soft); background: var(--panel); border-color: var(--line); }
-.toolbar .btn-quiet { background: var(--panel); color: var(--text); }
+.toolbar .btn-undo { padding: 10px 18px; color: var(--gold); background: var(--panel); border-color: rgba(245, 184, 46, 0.38); }
+.toolbar .btn-quiet { background: var(--panel); color: var(--text); border-color: rgba(245, 184, 46, 0.32); }
 
 .mini-btn { height: 34px; min-width: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 800; }
 .mini-btn.danger { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -692,7 +735,7 @@ ol.whatsnew-list li::marker { color: var(--accent); font-weight: 850; }
   font-weight: 750;
 }
 
-/* Keep App Updated Modal — Reference Artwork Design */
+/* Keep App Updated Modal */
 .promo-update-card {
   position: relative;
   overflow: hidden;
@@ -703,214 +746,25 @@ ol.whatsnew-list li::marker { color: var(--accent); font-weight: 850; }
     radial-gradient(ellipse at 50% 34%, rgba(255, 24, 38, 0.34), rgba(145, 6, 18, 0.16) 44%, rgba(10, 4, 6, 0.96) 76%),
     linear-gradient(180deg, #1b0609 0%, #090305 100%);
   border: 1.5px solid rgba(255, 76, 88, 0.72);
-  box-shadow:
-    0 0 0 1px rgba(255, 30, 48, 0.32),
-    0 0 36px rgba(255, 22, 42, 0.42),
-    0 26px 64px rgba(0, 0, 0, 0.88),
-    inset 0 0 28px rgba(255, 32, 48, 0.28);
+  box-shadow: 0 0 36px rgba(255, 22, 42, 0.42), 0 26px 64px rgba(0, 0, 0, 0.88);
 }
-.promo-update-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.14;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='150' viewBox='0 0 90 150'%3E%3Cg transform='translate(14,18) rotate(-18)' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Crect width='44' height='84' rx='9'/%3E%3Cline x1='0' y1='42' x2='44' y2='42'/%3E%3Ccircle cx='13' cy='14' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='31' cy='28' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='56' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='31' cy='70' r='3.5' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 130px 210px;
-}
-.promo-top-bar {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-.promo-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 15px 6px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
-  font-style: italic;
-  color: #fff5f6;
-  background: linear-gradient(90deg, rgba(175, 10, 22, 0.92), rgba(235, 24, 38, 0.85) 60%, rgba(120, 6, 14, 0.72));
-  border: 1px solid rgba(255, 118, 128, 0.52);
-  box-shadow: 0 4px 16px rgba(220, 12, 28, 0.45), inset 0 1px rgba(255, 255, 255, 0.3);
-}
-html[dir="rtl"] .promo-chip { font-style: normal; }
-.promo-chip svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex: 0 0 auto;
-}
-.promo-close-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 96, 106, 0.55);
-  background: radial-gradient(circle at 35% 30%, rgba(92, 14, 22, 0.9), rgba(24, 5, 8, 0.96));
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.22);
-  transition: transform .16s cubic-bezier(.34, 1.56, .64, 1), border-color .16s ease, box-shadow .16s ease;
-}
-.promo-close-btn:hover {
-  border-color: #ff6b78;
-  box-shadow: 0 0 18px rgba(255, 38, 56, 0.55);
-  transform: scale(1.06);
-}
-.promo-close-btn:active { transform: scale(.92); }
-.promo-close-btn svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.post-splash-banner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 156px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 2px;
-}
-.promo-domino-svg {
-  width: 245px;
-  height: 154px;
-  overflow: visible;
-  filter: drop-shadow(0 12px 24px rgba(255, 16, 32, 0.55));
-}
-.promo-title-block {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  margin: 0 0 14px;
-}
-.promo-title-main {
-  font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
-  font-size: clamp(34px, 9.5vw, 44px);
-  line-height: 0.96;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  text-shadow: 0 5px 16px rgba(0, 0, 0, 0.85), 0 0 22px rgba(255, 24, 38, 0.35);
-}
-.promo-title-sub {
-  font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
-  font-size: clamp(38px, 10.6vw, 49px);
-  line-height: 1.02;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.02em;
-  color: #ff1925;
-  text-shadow: 0 4px 0 #7c060e, 0 10px 24px rgba(255, 16, 32, 0.65);
-}
-html[dir="rtl"] .promo-title-main,
-html[dir="rtl"] .promo-title-sub {
-  font-style: normal;
-  letter-spacing: 0;
-}
-.promo-swoosh {
-  width: 78%;
-  height: 14px;
-  margin: 4px auto 0;
-  display: block;
-}
-.promo-desc-box {
-  position: relative;
-  z-index: 2;
-  margin: 0 0 18px;
-  padding: 4px 4px 2px;
-  background: transparent;
-  border: 0;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  text-align: start;
-}
-.promo-shield-wrap {
-  width: 46px;
-  height: 52px;
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  border-inline-end: 1.5px solid rgba(255, 58, 72, 0.72);
-  padding-inline-end: 12px;
-}
-.promo-shield-wrap svg {
-  width: 34px;
-  height: 38px;
-  stroke: #f4f4f6;
-  stroke-width: 2.3;
-  fill: rgba(255, 255, 255, 0.04);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.promo-desc-text {
-  font-size: 14px;
-  line-height: 1.38;
-  font-weight: 600;
-  font-style: italic;
-  color: #f3f4f6;
-}
-html[dir="rtl"] .promo-desc-text { font-style: normal; font-size: 13.5px; }
-.promo-desc-text strong {
-  color: #ff2230;
-  font-weight: 850;
-}
-.promo-cta-btn {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-height: 56px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 138, 148, 0.72);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(120, 4, 12, 0.45) 52%, rgba(190, 10, 22, 0.92) 100%),
-    linear-gradient(90deg, #a60814 0%, #ff1a28 50%, #a60814 100%);
-  color: #ffffff;
-  font-size: 19px;
-  font-weight: 850;
-  font-style: italic;
-  letter-spacing: 0.2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow:
-    0 0 28px rgba(255, 22, 38, 0.62),
-    0 10px 24px rgba(0, 0, 0, 0.65),
-    inset 0 2px 3px rgba(255, 255, 255, 0.52);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-html[dir="rtl"] .promo-cta-btn { font-style: normal; }
-.promo-cta-btn:active {
-  transform: scale(.97);
-  box-shadow: 0 0 18px rgba(255, 22, 38, 0.5), 0 4px 12px rgba(0, 0, 0, 0.6);
-}
-.promo-chevrons {
-  font-style: normal;
-  font-weight: 900;
-  letter-spacing: -3px;
-  font-size: 20px;
-}
-html[dir="rtl"] .promo-chevrons { transform: scaleX(-1); }
+.promo-top-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.promo-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff5f6; background: linear-gradient(90deg, rgba(175, 10, 22, 0.92), rgba(235, 24, 38, 0.85)); }
+.promo-chip svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.4; fill: none; }
+.promo-close-btn { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255, 96, 106, 0.55); background: rgba(24, 5, 8, 0.96); color: #fff; display: grid; place-items: center; }
+.promo-close-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.6; fill: none; }
+.post-splash-banner { position: relative; z-index: 2; width: 100%; height: 156px; display: grid; place-items: center; margin: 0 auto 2px; }
+.promo-domino-svg { width: 245px; height: 154px; overflow: visible; }
+.promo-title-block { position: relative; z-index: 2; text-align: center; margin: 0 0 14px; }
+.promo-title-main { font-size: clamp(34px, 9.5vw, 44px); line-height: 0.96; font-weight: 900; color: #fff; }
+.promo-title-sub { font-size: clamp(38px, 10.6vw, 49px); line-height: 1.02; font-weight: 900; color: #ff1925; }
+.promo-swoosh { width: 78%; height: 14px; margin: 4px auto 0; display: block; }
+.promo-desc-box { position: relative; z-index: 2; margin: 0 0 18px; padding: 4px; display: flex; align-items: center; gap: 13px; text-align: start; }
+.promo-shield-wrap { width: 46px; height: 52px; flex: 0 0 auto; display: grid; place-items: center; border-inline-end: 1.5px solid rgba(255, 58, 72, 0.72); padding-inline-end: 12px; }
+.promo-shield-wrap svg { width: 34px; height: 38px; stroke: #f4f4f6; stroke-width: 2.3; fill: none; }
+.promo-desc-text { font-size: 14px; line-height: 1.38; font-weight: 600; color: #f3f4f6; }
+.promo-desc-text strong { color: #ff2230; font-weight: 850; }
+.promo-cta-btn { position: relative; z-index: 2; width: 100%; min-height: 56px; border-radius: 999px; border: 1.5px solid rgba(255, 138, 148, 0.72); background: linear-gradient(90deg, #a60814 0%, #ff1a28 50%, #a60814 100%); color: #fff; font-size: 19px; font-weight: 850; display: flex; align-items: center; justify-content: center; gap: 10px; }
 
 .winner-trophy { font-size: 36px; line-height: 1; text-align: center; margin-bottom: 6px; }
 .winner-badge { text-align: center; font-size: 11px; font-weight: 900; letter-spacing: 1.4px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
@@ -937,7 +791,7 @@ html[dir="rtl"] .winner-modal-title { font-family: var(--ar-font); font-size: 20
   max-width: min(92vw, 520px);
   background: var(--panel);
   color: var(--text);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--gold);
   padding: 9px 16px;
   border-radius: 999px;
   font-size: 12px;
@@ -997,12 +851,19 @@ body.theme-light .chip-btn { font-family: Inter, var(--ar-font), system-ui, sans
 .share-canvas-wrap { margin: 12px 0 14px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel2); }
 .share-canvas-wrap canvas { width: 100%; height: auto; display: block; }
 
-.bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 560px); padding: 6px 8px 8px; background: var(--panel); border-top: 1px solid var(--line); display: flex; justify-content: space-around; }
+.bottom-nav {
+  position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: min(100%, 560px); padding: 6px 8px 8px;
+  background: linear-gradient(180deg, rgba(20, 14, 12, 0.96), #090708);
+  border-top: 1px solid rgba(245, 184, 46, 0.34);
+  display: flex; justify-content: space-around;
+}
 .nav-btn { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; padding: 3px 2px; transition: color .15s ease, transform .14s ease; }
 html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 .nav-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s ease; }
-.nav-btn.active { color: var(--accent); }
+.nav-btn.active { color: var(--gold); }
+body.theme-light .nav-btn.active { color: var(--accent); }
 .nav-btn.active svg { transform: translateY(-1px); }
 </style>
 </head>
@@ -1023,11 +884,9 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 
 <div class="theme-bg-layer doom-bg-layer" aria-hidden="true">
   <svg viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice">
-    <circle class="anim-part pulse-aura" cx="215" cy="390" r="190" fill="#ff2a2a" opacity="0.18"/>
-    <polygon class="anim-part spin-cw" points="215,180 365,390 215,600 65,390" fill="none" stroke="#ff2a2a" stroke-opacity="0.24" stroke-width="2"/>
-    <path class="anim-part surge-wave" d="M80 580 L65 440 L145 220 L215 155 L285 220 L365 440 L350 580 Z" fill="#ff7b1c" opacity="0.25"/>
-    <circle class="anim-part float-spark" cx="100" cy="240" r="5" fill="#ff9e2c"/>
-    <circle class="anim-part float-spark" cx="330" cy="260" r="4" fill="#ff2a2a"/>
+    <circle class="anim-part pulse-aura" cx="215" cy="390" r="190" fill="#f5b82e" opacity="0.12"/>
+    <polygon class="anim-part spin-cw" points="215,180 365,390 215,600 65,390" fill="none" stroke="#f5b82e" stroke-opacity="0.16" stroke-width="2"/>
+    <path class="anim-part surge-wave" d="M80 580 L65 440 L145 220 L215 155 L285 220 L365 440 L350 580 Z" fill="#ff2a2a" opacity="0.14"/>
   </svg>
 </div>
 
@@ -1036,8 +895,6 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <circle class="anim-part pulse-aura" cx="215" cy="400" r="190" fill="#35f564" opacity="0.18"/>
     <circle class="anim-part spin-cw" cx="215" cy="400" r="150" fill="none" stroke="#35f564" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="14 10"/>
     <path class="anim-part surge-wave" d="M85 570 L70 430 L150 200 L215 140 L280 200 L360 430 L345 570 Z" fill="#35f564" opacity="0.25"/>
-    <circle class="anim-part float-spark" cx="110" cy="250" r="5" fill="#d9ff8c"/>
-    <circle class="anim-part float-spark" cx="320" cy="230" r="4" fill="#facc15"/>
   </svg>
 </div>
 
@@ -1046,8 +903,6 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <circle class="anim-part pulse-aura" cx="215" cy="250" r="145" fill="#ff7a2f" opacity="0.28"/>
     <rect class="anim-part spin-ccw" x="115" y="150" width="200" height="200" rx="36" fill="none" stroke="#ff2d95" stroke-opacity="0.24" stroke-width="2"/>
     <rect x="0" y="545" width="430" height="3" fill="#00c2b8" opacity="0.55"/>
-    <circle class="anim-part float-spark" cx="95" cy="220" r="5" fill="#ff2d95"/>
-    <circle class="anim-part float-spark" cx="335" cy="240" r="4" fill="#ff7a2f"/>
   </svg>
 </div>
 
@@ -1221,7 +1076,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="whatsnew-card">
       <div class="update-top">
         <span class="info-label" id="whatsNewCardTitle">What's New</span>
-        <span class="update-badge ok" id="whatsNewVersionBadge">v5.1</span>
+        <span class="update-badge ok" id="whatsNewVersionBadge">v5.2</span>
       </div>
       <ol class="whatsnew-list" id="whatsNewList"></ol>
     </div>
@@ -1245,7 +1100,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="update-box">
       <div class="update-top">
         <span class="info-label" id="updateTitleLabel">App Update</span>
-        <span class="update-badge" id="updateBadge">v5.1</span>
+        <span class="update-badge" id="updateBadge">v5.2</span>
       </div>
       <div class="update-status" id="updateStatusText">Check for updates to download index.html, sounds, fonts, and media automatically.</div>
       <div class="update-progress-wrap" id="updateProgressWrap">
@@ -1277,13 +1132,13 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
     <div class="card">
       <div class="about-card-head">
         <span class="about-studio-badge" id="aboutStudioTag">KM STUDIO</span>
-        <span class="about-status-pill" id="aboutStatusPill">v5.1 • Offline Ready</span>
+        <span class="about-status-pill" id="aboutStatusPill">v5.2 • Offline Ready</span>
       </div>
       <div class="field-group">
         <div class="field-row"><span class="info-label" id="infoAppLabel">Application</span><span class="info-val">KM STUDIO — DominoPulse</span></div>
         <div class="field-row"><span class="info-label" id="infoAuthorLabel">Author</span><span class="info-val creator-pill">Khaled Mokdad</span></div>
         <div class="field-row"><span class="info-label" id="infoStudioLabel">Studio</span><span class="info-val">KM STUDIO</span></div>
-        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val accent">v5.1</span></div>
+        <div class="field-row"><span class="info-label" id="infoVersionLabel">Version</span><span class="info-val accent">v5.2</span></div>
         <div class="field-row"><span class="info-label" id="infoStorageLabel">Data Storage</span><span class="info-val" id="infoStorageVal">Local Device (Offline)</span></div>
         <div class="field-row"><span class="info-label">Facebook</span><a class="social-link" id="fbLink" href="https://www.facebook.com/share/1RCsq4Z2qn/" target="_blank" rel="noopener noreferrer">Open Profile ↗</a></div>
         <div class="field-row"><span class="info-label">WhatsApp</span><a class="social-link" href="https://wa.me/213655919446" target="_blank" rel="noopener noreferrer">+213 655 91 94 46 ↗</a></div>
@@ -1321,82 +1176,25 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
         <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
-
     <div class="post-splash-banner" id="postSplashBanner">
       <svg class="promo-domino-svg" viewBox="0 0 260 162" aria-hidden="true">
-        <defs>
-          <radialGradient id="promoGlow" cx="52%" cy="54%" r="48%">
-            <stop offset="0%" stop-color="#ff2838" stop-opacity="0.88"/>
-            <stop offset="55%" stop-color="#b80917" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#0a0305" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="dominoFace" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="55%" stop-color="#f2f2f6"/>
-            <stop offset="100%" stop-color="#c9cad4"/>
-          </linearGradient>
-          <linearGradient id="dominoEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#9ca0ad"/>
-            <stop offset="100%" stop-color="#454752"/>
-          </linearGradient>
-          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#ff1f30" stop-opacity="0"/>
-            <stop offset="30%" stop-color="#ff5764" stop-opacity="0.95"/>
-            <stop offset="55%" stop-color="#ffffff" stop-opacity="1"/>
-            <stop offset="82%" stop-color="#ff2032" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#ff1f30" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <ellipse cx="132" cy="86" rx="112" ry="52" fill="url(#promoGlow)"/>
-        <g transform="translate(36, 56) rotate(-25)">
-          <rect x="2" y="4" width="84" height="44" rx="9" fill="url(#dominoEdge)"/>
-          <rect x="0" y="0" width="84" height="44" rx="9" fill="url(#dominoFace)"/>
-          <line x1="42" y1="5" x2="42" y2="39" stroke="#30323a" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="15" cy="14" r="4.2" fill="#18191f"/>
-          <circle cx="29" cy="30" r="4.2" fill="#18191f"/>
-          <circle cx="55" cy="14" r="4.2" fill="#18191f"/>
-          <circle cx="71" cy="30" r="4.2" fill="#18191f"/>
-        </g>
-        <ellipse cx="134" cy="96" rx="92" ry="30" transform="rotate(-14 134 96)" fill="none" stroke="url(#ringGrad)" stroke-width="4.5"/>
-        <ellipse cx="134" cy="96" rx="78" ry="23" transform="rotate(-14 134 96)" fill="none" stroke="#ff2638" stroke-opacity="0.55" stroke-width="2"/>
-        <g transform="translate(106, 12) rotate(17)">
-          <rect x="4" y="6" width="58" height="106" rx="12" fill="url(#dominoEdge)"/>
-          <rect x="0" y="0" width="58" height="106" rx="12" fill="url(#dominoFace)"/>
-          <line x1="7" y1="53" x2="51" y2="53" stroke="#1d1e24" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="42" cy="18" r="5.2" fill="#14151a"/>
-          <circle cx="42" cy="38" r="5.2" fill="#14151a"/>
-          <circle cx="16" cy="70" r="5.2" fill="#14151a"/>
-          <circle cx="42" cy="70" r="5.2" fill="#14151a"/>
-          <circle cx="16" cy="91" r="5.2" fill="#14151a"/>
-          <circle cx="42" cy="91" r="5.2" fill="#14151a"/>
-        </g>
-        <circle cx="52" cy="108" r="2.2" fill="#ff9ca4"/>
-        <circle cx="216" cy="64" r="2.5" fill="#ffd2d6"/>
-        <polygon points="82,118 84,123 89,125 84,127 82,132 80,127 75,125 80,123" fill="#ffffff"/>
+        <rect x="44" y="54" width="84" height="44" rx="9" fill="#f2f2f6" transform="rotate(-22 86 76)"/>
+        <rect x="112" y="16" width="58" height="106" rx="12" fill="#ffffff" transform="rotate(16 141 69)"/>
       </svg>
     </div>
-
     <div class="promo-title-block">
       <div class="promo-title-main" id="postSplashTitleMain">Keep app</div>
       <div class="promo-title-sub" id="postSplashTitleSub">updated</div>
       <svg class="promo-swoosh" viewBox="0 0 280 18" aria-hidden="true">
         <path d="M8 15 Q138 2 272 11 Q152 9 8 15 Z" fill="#ff1e2e"/>
-        <path d="M180 8 L272 11 L226 15 Z" fill="#ff8a1e"/>
       </svg>
     </div>
-
     <div class="promo-desc-box">
       <div class="promo-shield-wrap" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 2.5l7.5 3.2v5.8c0 5.1-3.2 9.4-7.5 10.9-4.3-1.5-7.5-5.8-7.5-10.9V5.7L12 2.5z"></path>
-          <polyline points="8.5 12.2 11 14.8 15.8 9.8"></polyline>
-        </svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 3.2v5.8c0 5.1-3.2 9.4-7.5 10.9-4.3-1.5-7.5-5.8-7.5-10.9V5.7L12 2.5z"></path><polyline points="8.5 12.2 11 14.8 15.8 9.8"></polyline></svg>
       </div>
-      <div class="promo-desc-text" id="postSplashDesc">
-        Keep the app updated for a <strong>better</strong> experience, <strong>smoother</strong> performance, and the <strong>latest</strong> features.
-      </div>
+      <div class="promo-desc-text" id="postSplashDesc">Keep the app updated for a <strong>better</strong> experience, <strong>smoother</strong> performance, and the <strong>latest</strong> features.</div>
     </div>
-
     <button class="promo-cta-btn" id="postSplashContinueBtn" type="button">
       <span id="postSplashContinueText">Continue to Game</span>
       <span class="promo-chevrons" aria-hidden="true">»</span>
@@ -1425,7 +1223,7 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
   <div class="modal-card winner-modal-card" id="updateModalCard">
     <div class="winner-trophy" id="updateModalIcon">🚀</div>
     <div class="winner-badge" id="updateModalBadge">What's New</div>
-    <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v5.1</span></h2>
+    <h2 class="winner-modal-title" id="updateModalTitle">What's New in <span>v5.2</span></h2>
     <div class="update-notes-box" id="updateModalNotes"></div>
     <div class="modal-actions">
       <button class="btn btn-primary full" id="updateModalSyncBtn" type="button">Download Update</button>
@@ -1520,60 +1318,43 @@ html[dir="rtl"] .nav-btn { font-size: 11.5px; }
 </nav>
 
 <script>
-const STORAGE_KEY = "km_domino_app_v51";
+const STORAGE_KEY = "km_domino_app_v52";
 const APPLIED_UPDATE_KEY = "km_domino_applied_ver_code";
 const DISMISS_TODAY_KEY = "km_domino_dismiss_update_today";
-const CACHE_NAME = "km-domino-v5.1";
+const CACHE_NAME = "km-domino-v5.2";
 const THEMES = ["crimson", "green", "gta6", "light"];
 const LANGUAGES = ["en", "ar", "fr"];
 const LANG_FLAGS = { en: "🇺🇸", ar: "🇩🇿", fr: "🇫🇷" };
-const APP_VERSION_NAME = "v5.1";
-const APP_VERSION_CODE = 51;
+const APP_VERSION_NAME = "v5.2";
+const APP_VERSION_CODE = 52;
+const WREATH_ASSET_PATH = "./themes/weet.png";
 
 const RELEASE_MANIFEST = {
-  versionCode: 51,
-  versionName: "v5.1",
+  versionCode: 52,
+  versionName: "v5.2",
   baseUrl: "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
-  files: [
-    "./index.html",
-    "./sw.js",
-    "./app/file_00000000086081f4bc684d4e34717eaf.png",
-    "./theme/DominoPulse_animated_theme_120fps.mp4",
-    "./fonts/pricedown.ttf",
-    "./sounds/Added.wav",
-    "./sounds/Points.wav",
-    "./sounds/Delete.mp3",
-    "./sounds/game-rached-2065.wav"
-  ],
-  assets: [
-    "./app/file_00000000086081f4bc684d4e34717eaf.png",
-    "./theme/DominoPulse_animated_theme_120fps.mp4",
-    "./fonts/pricedown.ttf",
-    "./sounds/Added.wav",
-    "./sounds/Points.wav",
-    "./sounds/Delete.mp3",
-    "./sounds/game-rached-2065.wav"
-  ],
+  files: ["./index.html", "./sw.js", WREATH_ASSET_PATH, "./fonts/pricedown.ttf", "./sounds/Added.wav", "./sounds/Points.wav", "./sounds/Delete.mp3", "./sounds/game-rached-2065.wav"],
+  assets: [WREATH_ASSET_PATH, "./fonts/pricedown.ttf", "./sounds/Added.wav", "./sounds/Points.wav", "./sounds/Delete.mp3", "./sounds/game-rached-2065.wav"],
   notes: {
-    en: "Version 5.1 release: 70+ danger border glow, Keep App Updated modal design, and confirmation on row delete/restore.",
-    ar: "إصدار 5.1: توهج الخطر عند 70 نقطة، وتصميم نافذة التحديث، وتأكيد حذف أو استعادة الصفوف.",
-    fr: "Version 5.1 : effet danger dès 70 pts, nouvelle modale de mise à jour et confirmation des lignes."
+    en: "Version 5.2 release: updated service worker cache (km-domino-v5.2), themes/weet.png score wreath, and release manifest.",
+    ar: "إصدار 5.2: تحديث كاش Service Worker إلى km-domino-v5.2 وصورة الإكليل themes/weet.png وملف الإصدار.",
+    fr: "Version 5.2 : mise à jour du cache Service Worker (km-domino-v5.2), cadre themes/weet.png et manifeste."
   },
   whatsNew: {
     en: [
-      "Red border danger glow when any score reaches 70+ (cleared on game end or below 70).",
-      "New Keep App Updated modal design with 3D dominoes and shield badge.",
-      "Confirmation dialog before deleting or restoring a score row."
+      "Bumped app, cache, and release manifest to v5.2 (versionCode 52).",
+      "Score cards use themes/weet.png (1536 × 1024, 3:2 transparent RGBA) as the wreath picture.",
+      "Automatic service worker registration with network-first checks for index.html and version.json."
     ],
     ar: [
-      "توهج أحمر على الحواف عند وصول أي نتيجة إلى 70+ (يزول عند نهاية المباراة أو أقل من 70).",
-      "تصميم جديد لنافذة تحديث التطبيق مع أحجار دومينو ثلاثية الأبعاد.",
-      "نافذة تأكيد قبل حذف أو استعادة أي صف من جدول النقاط."
+      "ترقية التطبيق والكاش وملف الإصدار إلى v5.2 (versionCode 52).",
+      "استخدام صورة themes/weet.png (1536 × 1024، شفافية RGBA بنسبة 3:2) كإكليل للنقاط.",
+      "تسجيل تلقائي لـ Service Worker مع فحص الشبكة أولاً لملفي index.html وversion.json."
     ],
     fr: [
-      "Effet rouge sur les bords dès 70 pts (retiré en fin de partie ou sous 70).",
-      "Nouveau design de mise à jour avec dominos 3D et badge bouclier.",
-      "Confirmation avant suppression ou restauration d'une ligne de score."
+      "Passage de l'application, du cache et du manifeste en v5.2 (versionCode 52).",
+      "Images de score avec themes/weet.png (1536 × 1024, RGBA transparent 3:2).",
+      "Enregistrement automatique du Service Worker avec priorité réseau pour index.html et version.json."
     ]
   }
 };
@@ -1604,26 +1385,19 @@ const SVG_ICONS = {
   trash: '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>'
 };
 
+function buildWreathHtml() {
+  const src = blobUrlCache.get(WREATH_ASSET_PATH) || WREATH_ASSET_PATH;
+  return `<img class="wreath-img" src="${esc(src)}" alt="" aria-hidden="true">`;
+}
+
 const REGIONS_DZ = ["01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر","17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة","25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان","49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - إن صالح","54 - إن قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"];
 
 const FAMOUS_PLAYERS = {
   1: "01 - Gianluigi Buffon", 2: "02 - Cafu", 3: "03 - Paolo Maldini", 4: "04 - Sergio Ramos",
   5: "05 - Zinedine Zidane", 6: "06 - Xavi Hernández", 7: "07 - Cristiano Ronaldo", 8: "08 - Andrés Iniesta",
   9: "09 - Ronaldo Nazário", 10: "10 - Lionel Messi", 11: "11 - Neymar Jr", 12: "12 - Marcelo",
-  13: "13 - Michael Ballack", 14: "14 - Thierry Henry", 15: "15 - Nemanja Vidić", 16: "16 - Roy Keane",
-  17: "17 - Kevin De Bruyne", 18: "18 - Paul Scholes", 19: "19 - Karim Benzema", 20: "20 - Vinícius Júnior",
-  21: "21 - Andrea Pirlo", 22: "22 - Kaká", 23: "23 - David Beckham", 24: "24 - Kobe Bryant",
-  25: "25 - Thomas Müller", 26: "26 - Riyad Mahrez", 27: "27 - David Alaba", 28: "28 - César Azpilicueta",
-  29: "29 - Kai Havertz", 30: "30 - Stephen Curry", 31: "31 - Bastian Schweinsteiger", 32: "32 - Carlos Tevez",
-  33: "33 - Petr Čech", 34: "34 - Granit Xhaka", 35: "35 - Oleksandr Zinchenko", 36: "36 - Matteo Darmian",
-  37: "37 - Martin Škrtel", 38: "38 - Ryan Gravenberch", 39: "39 - Nicolas Anelka", 40: "40 - Morgan Rogers",
-  41: "41 - Declan Rice", 42: "42 - Yaya Touré", 43: "43 - Trent Alexander-Arnold", 44: "44 - Ivan Perišić",
-  45: "45 - Mario Balotelli", 46: "46 - Valentino Rossi", 47: "47 - Phil Foden", 48: "48 - Harry Winks",
-  49: "49 - Ravel Morrison", 50: "50 - Giorgi Mamardashvili", 52: "52 - Nicklas Bendtner", 55: "55 - Yuto Nagatomo",
-  66: "66 - Trent Alexander-Arnold", 68: "68 - Jaromír Jágr", 69: "69 - Bixente Lizarazu", 70: "70 - Robinho",
-  71: "71 - Marek Hamšík", 72: "72 - Josip Iličić", 73: "73 - Rayan Cherki", 77: "77 - Gianluigi Buffon",
-  80: "80 - Ronaldinho", 84: "84 - Jérémy Mathieu", 88: "88 - Gianluigi Buffon", 90: "90 - Luuk de Jong",
-  91: "91 - Tanguy Ndombele", 99: "99 - Gianluigi Donnarumma"
+  17: "17 - Kevin De Bruyne", 19: "19 - Karim Benzema", 20: "20 - Vinícius Júnior", 26: "26 - Riyad Mahrez",
+  30: "30 - Stephen Curry", 80: "80 - Ronaldinho", 99: "99 - Gianluigi Donnarumma"
 };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1641,8 +1415,8 @@ const DEFAULT_SOLO_NAMES = { en: ["Player 1","Player 2","Player 3","Player 4"], 
 const UI = {
   en: {
     dir: "ltr", started: "Started", activeTime: "Active Time", pointsLimit: "Points Limit", custom: "Custom",
-    modeClassic: "2 Teams", modeDoubleBlank: "Double Blank (4 Solo)", solo: "SOLO",
-    limit: n => `Limit: ${n}`, winner: "Winner!", addTitle: s => `Points — <span>${esc(s)}</span>`,
+    modeClassic: "2 Teams", modeDoubleBlank: "Double Blank", solo: "SOLO",
+    limit: n => `LIMIT: ${n}`, winner: "WINNER!", addTitle: s => `Points — <span>${esc(s)}</span>`,
     signPlus: "+ Add Points", signMinus: "- Penalty / Subtract",
     addPlaceholder: "Enter points", add: "Apply", limitTitle: "Set <span>Points Limit</span>",
     limitPlaceholder: "e.g. 100, 200, 300", save: "Save", scoreTable: "Score Table",
@@ -1652,12 +1426,10 @@ const UI = {
     lastPlayVal: (dVal, s) => `Last: ${dVal > 0 ? `+${dVal}` : dVal} → ${s}`,
     leadVal: n => `Lead: ${n > 0 ? `+${n}` : n}`,
     total: "Total", del: "Del", deleted: "Deleted", undo: "Undo", newMatch: "New Match",
-    confirmDelTitle: "Delete <span>Score?</span>",
-    confirmRestoreTitle: "Restore <span>Score?</span>",
+    confirmDelTitle: "Delete <span>Score?</span>", confirmRestoreTitle: "Restore <span>Score?</span>",
     confirmDelMsg: (idx, summary) => `Entry #${idx} (${summary}) will be removed from the total. Proceed?`,
     confirmRestoreMsg: (idx, summary) => `Entry #${idx} (${summary}) will be restored to the total. Proceed?`,
-    confirmProceed: "Proceed", confirmCancel: "Cancel",
-    rematch: "Rematch (Same Players)", history: "Saved Matches",
+    confirmProceed: "Proceed", confirmCancel: "Cancel", rematch: "Rematch (Same Players)", history: "Saved Matches",
     matches: n => `${n} ${n === 1 ? "Match" : "Matches"}`, emptyHistory: "No saved matches yet.",
     noEntries: "No entries recorded.", clearHistory: "Clear All History",
     won: s => `${s} Won`, draw: "Draw", activeShort: "Active", limitShort: "Limit",
@@ -1675,47 +1447,36 @@ const UI = {
     on: "ON", off: "OFF", whatsNew: "What's New",
     copySummary: "Copy Summary", importJson: "Import JSON", exportJson: "Export JSON", updateTitle: "App Update",
     updateIdle: "Check for updates to download index.html, sounds, fonts, and media automatically.",
-    updateChecking: "Checking for updates...",
-    updateDownloading: "Downloading update files, sounds & fonts...",
-    updateApplying: "Applying update and caching assets...",
-    speedLabel: s => `Speed: ${s}`,
-    etaLabel: s => `ETA: ${s}`,
+    updateChecking: "Checking for updates...", updateDownloading: "Downloading update files, sounds & fonts...",
+    updateApplying: "Applying update and caching assets...", speedLabel: s => `Speed: ${s}`, etaLabel: s => `ETA: ${s}`,
     updateOk: v => `You are on the latest version (${esc(v)}).`,
     updateAvail: (v, n) => `Update <strong>${esc(v)}</strong> is available.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "Could not reach update server.", checkUpdate: "Check Update", syncContent: "Download Update",
-    updateModalSyncBtn: "Download Update",
-    updateModalT: v => `What's New in <span>${esc(v)}</span>`, forceBadge: "Update Required",
+    updateModalSyncBtn: "Download Update", updateModalT: v => `What's New in <span>${esc(v)}</span>`, forceBadge: "Update Required",
     forceT: v => `Update to <span>${esc(v)}</span> Required`,
     forceNotes: (g, n) => `Your app is ${g} versions behind. Please download the update to continue.${n ? `\n\n${n}` : ""}`,
     later: "Maybe Later", appInfo: "App Information", about: "About & Contact",
-    aboutPill: `${APP_VERSION_NAME} • Offline Ready`,
-    app: "Application", author: "Author", studio: "Studio", version: "Version",
+    aboutPill: `${APP_VERSION_NAME} • Offline Ready`, app: "Application", author: "Author", studio: "Studio", version: "Version",
     storage: "Data Storage", offline: "Local Device (Offline)", openProfile: "Open Profile ↗",
     victory: "Match Victory", wins: s => `<span>${esc(s)}</span> Wins!`,
     wLimit: n => `Limit: <strong>${n}</strong>`, wMargin: n => `Margin: <strong>+${n}</strong>`, wTime: s => `Time: <strong>${s}</strong>`,
-    backBoard: "Back to Scoreboard",
-    nav: ["Game", "History", "Stats", "Settings"],
-    postSplashBadge: "Keep Updated",
-    postSplashTitleMain: "Keep app",
-    postSplashTitleSub: "updated",
+    backBoard: "Back to Scoreboard", nav: ["Game", "History", "Stats", "Settings"],
+    postSplashBadge: "Keep Updated", postSplashTitleMain: "Keep app", postSplashTitleSub: "updated",
     postSplashDesc: 'Keep the app updated for a <strong>better</strong> experience, <strong>smoother</strong> performance, and the <strong>latest</strong> features.',
     postSplashContinueBtn: "Continue to Game",
-    toastPaused: "Timer paused", toastResumed: "Timer resumed",
-    toastLimit: n => `Limit set to ${n}`, toastChips: "Quick chips updated",
-    toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} to ${s}`,
-    toastUndone: (i, p, s) => `Undid #${i} (${p} ${s})`,
-    toastDel: i => `Entry #${i} deleted`, toastRest: i => `Entry #${i} restored`,
-    toastSaved: "Match auto-saved to History", toastRematch: "Match saved • Rematch started", toastCleared: "History cleared",
-    toastCopied: "Summary copied", toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
-    toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date",
-    toastSynced: v => `Update ${v} applied`, toastSyncErr: "Update download failed",
-    toastAssetsSynced: n => `Downloaded ${n} missing media/font asset(s)`,
+    toastPaused: "Timer paused", toastResumed: "Timer resumed", toastLimit: n => `Limit set to ${n}`, toastChips: "Quick chips updated",
+    toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} to ${s}`, toastUndone: (i, p, s) => `Undid #${i} (${p} ${s})`,
+    toastDel: i => `Entry #${i} deleted`, toastRest: i => `Entry #${i} restored`, toastSaved: "Match auto-saved to History",
+    toastRematch: "Match saved • Rematch started", toastCleared: "History cleared", toastCopied: "Summary copied",
+    toastExported: "Backup exported", toastImported: "Backup restored", toastImportErr: "Invalid JSON backup",
+    toastNewVer: v => `Update ${v} available`, toastUpToDate: "App is up to date", toastSynced: v => `Update ${v} applied`,
+    toastSyncErr: "Update download failed", toastAssetsSynced: n => `Downloaded ${n} missing media/font asset(s)`,
     toastMode: d => d ? "Double Blank Mode: 4 Solo Players" : "Classic Mode: 2 Teams",
     notesList: RELEASE_MANIFEST.whatsNew.en
   },
   ar: {
     dir: "rtl", started: "البدء", activeTime: "الوقت الفعلي", pointsLimit: "حد النقاط", custom: "مخصص",
-    modeClassic: "فريقان", modeDoubleBlank: "دوبل بلان (4 لاعبين)", solo: "فردي",
+    modeClassic: "فريقان", modeDoubleBlank: "دوبل بلان", solo: "فردي",
     limit: n => `الحد: ${n}`, winner: "فائز!", addTitle: s => `نقاط — <span>${esc(s)}</span>`,
     signPlus: "+ إضافة نقاط", signMinus: "- خصم / عقوبة",
     addPlaceholder: "أدخل النقاط", add: "تطبيق", limitTitle: "تحديد <span>حد النقاط</span>",
@@ -1726,12 +1487,10 @@ const UI = {
     lastPlayVal: (dVal, s) => `الأخير: ${dVal > 0 ? `+${dVal}` : dVal} ← ${s}`,
     leadVal: n => `الفارق: ${n > 0 ? `+${n}` : n}`,
     total: "المجموع", del: "حذف", deleted: "محذوف", undo: "تراجع", newMatch: "مباراة جديدة",
-    confirmDelTitle: "حذف <span>النقاط؟</span>",
-    confirmRestoreTitle: "استعادة <span>النقاط؟</span>",
+    confirmDelTitle: "حذف <span>النقاط؟</span>", confirmRestoreTitle: "استعادة <span>النقاط؟</span>",
     confirmDelMsg: (idx, summary) => `سيتم حذف الإدخال #${idx} (${summary}) من المجموع. هل تريد المتابعة؟`,
     confirmRestoreMsg: (idx, summary) => `سيتم استعادة الإدخال #${idx} (${summary}) إلى المجموع. هل تريد المتابعة؟`,
-    confirmProceed: "متابعة", confirmCancel: "إلغاء",
-    rematch: "إعادة مباراة (نفس اللاعبين)", history: "المباريات المحفوظة",
+    confirmProceed: "متابعة", confirmCancel: "إلغاء", rematch: "إعادة مباراة (نفس اللاعبين)", history: "المباريات المحفوظة",
     matches: n => `${n} ${n === 1 ? "مباراة" : "مباريات"}`, emptyHistory: "لا توجد مباريات محفوظة بعد.",
     noEntries: "لا توجد نقاط مسجلة.", clearHistory: "مسح كل السجل",
     won: s => `فاز ${s}`, draw: "تعادل", activeShort: "المدة", limitShort: "الحد",
@@ -1749,48 +1508,36 @@ const UI = {
     on: "مفعل", off: "معطل", whatsNew: "ما الجديد",
     copySummary: "نسخ الملخص", importJson: "استيراد JSON", exportJson: "تصدير JSON", updateTitle: "تحديث التطبيق",
     updateIdle: "تحقق من التحديثات لتحميل index.html وملفات الصوت والخطوط والوسائط تلقائياً.",
-    updateChecking: "جاري التحقق من التحديثات...",
-    updateDownloading: "جاري تحميل ملفات التحديث والصوت والخطوط...",
-    updateApplying: "جاري تطبيق التحديث وحفظ الملفات...",
-    speedLabel: s => `السرعة: ${s}`,
-    etaLabel: s => `الوقت المتبقي: ${s}`,
-    updateOk: v => `أنت على أحدث إصدار (${esc(v)}).`,
-    updateAvail: (v, n) => `يتوفر تحديث <strong>${esc(v)}</strong>.${n ? `\n${esc(n)}` : ""}`,
+    updateChecking: "جاري التحقق من التحديثات...", updateDownloading: "جاري تحميل ملفات التحديث والصوت والخطوط...",
+    updateApplying: "جاري تطبيق التحديث وحفظ الملفات...", speedLabel: s => `السرعة: ${s}`, etaLabel: s => `الوقت المتبقي: ${s}`,
+    updateOk: v => `أنت على أحدث إصدار (${esc(v)}).`, updateAvail: (v, n) => `يتوفر تحديث <strong>${esc(v)}</strong>.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "تعذر الوصول إلى خادم التحديث.", checkUpdate: "فحص التحديث", syncContent: "تحميل التحديث",
-    updateModalSyncBtn: "تحميل التحديث",
-    updateModalT: v => `ما الجديد في <span>${esc(v)}</span>`, forceBadge: "تحديث إجباري",
+    updateModalSyncBtn: "تحميل التحديث", updateModalT: v => `ما الجديد في <span>${esc(v)}</span>`, forceBadge: "تحديث إجباري",
     forceT: v => `مطلوب التحديث إلى <span>${esc(v)}</span>`,
     forceNotes: (g, n) => `نسختك متأخرة بـ ${g} إصدارات. يرجى تحميل التحديث للمتابعة.${n ? `\n\n${n}` : ""}`,
     later: "لاحقاً", appInfo: "معلومات التطبيق", about: "حول والتواصل",
-    aboutPill: `${APP_VERSION_NAME} • جاهز دون إنترنت`,
-    app: "التطبيق", author: "المطور", studio: "الاستوديو", version: "الإصدار",
+    aboutPill: `${APP_VERSION_NAME} • جاهز دون إنترنت`, app: "التطبيق", author: "المطور", studio: "الاستوديو", version: "الإصدار",
     storage: "تخزين البيانات", offline: "محلي على الجهاز (بدون إنترنت)", openProfile: "فتح الحساب ↗",
     victory: "نهاية المباراة", wins: s => `فاز <span>${esc(s)}</span>!`,
     wLimit: n => `الحد: <strong>${n}</strong>`, wMargin: n => `الفارق: <strong>+${n}</strong>`, wTime: s => `الوقت: <strong>${s}</strong>`,
-    backBoard: "العودة إلى لوحة النتائج",
-    nav: ["اللعب", "السجل", "الإحصائيات", "الإعدادات"],
-    postSplashBadge: "ابقَ محدّثاً",
-    postSplashTitleMain: "احرص على تحديث",
-    postSplashTitleSub: "التطبيق",
+    backBoard: "العودة إلى لوحة النتائج", nav: ["اللعب", "السجل", "الإحصائيات", "الإعدادات"],
+    postSplashBadge: "ابقَ محدّثاً", postSplashTitleMain: "احرص على تحديث", postSplashTitleSub: "التطبيق",
     postSplashDesc: 'ابقِ التطبيق محدّثاً للحصول على تجربة <strong>أفضل</strong> وأداء <strong>أسرع</strong> وأحدث <strong>المزايا</strong>.',
     postSplashContinueBtn: "متابعة إلى اللعبة",
-    toastPaused: "تم إيقاف المؤقت", toastResumed: "تم استئناف المؤقت",
-    toastLimit: n => `تم ضبط الحد على ${n}`, toastChips: "تم تحديث الأزرار السريعة",
-    toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} إلى ${s}`,
-    toastUndone: (i, p, s) => `تراجع عن #${i} (${p} ${s})`,
-    toastDel: i => `تم حذف الإدخال #${i}`, toastRest: i => `تمت استعادة الإدخال #${i}`,
-    toastSaved: "تم حفظ المباراة تلقائياً في السجل", toastRematch: "تم الحفظ • بدأت مباراة الإعادة", toastCleared: "تم مسح السجل",
-    toastCopied: "تم نسخ الملخص", toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
-    toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل",
-    toastSynced: v => `تم تطبيق التحديث ${v}`, toastSyncErr: "فشل تحميل التحديث",
-    toastAssetsSynced: n => `تم تحميل ${n} من ملفات الوسائط/الخطوط الناقصة`,
+    toastPaused: "تم إيقاف المؤقت", toastResumed: "تم استئناف المؤقت", toastLimit: n => `تم ضبط الحد على ${n}`, toastChips: "تم تحديث الأزرار السريعة",
+    toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} إلى ${s}`, toastUndone: (i, p, s) => `تراجع عن #${i} (${p} ${s})`,
+    toastDel: i => `تم حذف الإدخال #${i}`, toastRest: i => `تمت استعادة الإدخال #${i}`, toastSaved: "تم حفظ المباراة تلقائياً في السجل",
+    toastRematch: "تم الحفظ • بدأت مباراة الإعادة", toastCleared: "تم مسح السجل", toastCopied: "تم نسخ الملخص",
+    toastExported: "تم تصدير النسخة الاحتياطية", toastImported: "تم استعادة النسخة الاحتياطية", toastImportErr: "ملف JSON غير صالح",
+    toastNewVer: v => `يتوفر تحديث ${v}`, toastUpToDate: "التطبيق محدث بالفعل", toastSynced: v => `تم تطبيق التحديث ${v}`,
+    toastSyncErr: "فشل تحميل التحديث", toastAssetsSynced: n => `تم تحميل ${n} من ملفات الوسائط/الخطوط الناقصة`,
     toastMode: d => d ? "وضع دوبل بلان: 4 لاعبين" : "الوضع العادي: فريقان",
     notesList: RELEASE_MANIFEST.whatsNew.ar
   },
   fr: {
     dir: "ltr", started: "Début", activeTime: "Temps actif", pointsLimit: "Limite de points", custom: "Perso",
-    modeClassic: "2 Équipes", modeDoubleBlank: "Double Blanc (4 Solo)", solo: "SOLO",
-    limit: n => `Limite : ${n}`, winner: "Gagnant !", addTitle: s => `Points — <span>${esc(s)}</span>`,
+    modeClassic: "2 Équipes", modeDoubleBlank: "Double Blanc", solo: "SOLO",
+    limit: n => `LIMITE : ${n}`, winner: "GAGNANT !", addTitle: s => `Points — <span>${esc(s)}</span>`,
     signPlus: "+ Ajouter points", signMinus: "- Pénalité / Retirer",
     addPlaceholder: "Entrer des points", add: "Appliquer", limitTitle: "Définir la <span>limite de points</span>",
     limitPlaceholder: "ex. 100, 200, 300", save: "Enregistrer", scoreTable: "Tableau des scores",
@@ -1800,12 +1547,10 @@ const UI = {
     lastPlayVal: (dVal, s) => `Dernier : ${dVal > 0 ? `+${dVal}` : dVal} → ${s}`,
     leadVal: n => `Écart : ${n > 0 ? `+${n}` : n}`,
     total: "Total", del: "Suppr.", deleted: "Supprimé", undo: "Annuler", newMatch: "Nouveau match",
-    confirmDelTitle: "Supprimer le <span>score ?</span>",
-    confirmRestoreTitle: "Restaurer le <span>score ?</span>",
+    confirmDelTitle: "Supprimer le <span>score ?</span>", confirmRestoreTitle: "Restaurer le <span>score ?</span>",
     confirmDelMsg: (idx, summary) => `L'entrée #${idx} (${summary}) sera retirée du total. Continuer ?`,
     confirmRestoreMsg: (idx, summary) => `L'entrée #${idx} (${summary}) sera restaurée dans le total. Continuer ?`,
-    confirmProceed: "Continuer", confirmCancel: "Annuler",
-    rematch: "Revanche (Mêmes joueurs)", history: "Matchs enregistrés",
+    confirmProceed: "Continuer", confirmCancel: "Annuler", rematch: "Revanche (Mêmes joueurs)", history: "Matchs enregistrés",
     matches: n => `${n} ${n === 1 ? "Match" : "Matchs"}`, emptyHistory: "Aucun match enregistré.",
     noEntries: "Aucune entrée enregistrée.", clearHistory: "Effacer l'historique",
     won: s => `${s} a gagné`, draw: "Match nul", activeShort: "Actif", limitShort: "Limite",
@@ -1823,41 +1568,29 @@ const UI = {
     on: "ACTIVÉ", off: "DÉSACTIVÉ", whatsNew: "Nouveautés",
     copySummary: "Copier résumé", importJson: "Importer JSON", exportJson: "Exporter JSON", updateTitle: "Mise à jour de l'app",
     updateIdle: "Vérifier pour télécharger index.html, les sons, polices et médias automatiquement.",
-    updateChecking: "Vérification des mises à jour...",
-    updateDownloading: "Téléchargement des fichiers, sons et polices...",
-    updateApplying: "Application de la mise à jour et mise en cache...",
-    speedLabel: s => `Vitesse : ${s}`,
-    etaLabel: s => `Temps restant : ${s}`,
-    updateOk: v => `Vous utilisez la dernière version (${esc(v)}).`,
-    updateAvail: (v, n) => `Mise à jour <strong>${esc(v)}</strong> disponible.${n ? `\n${esc(n)}` : ""}`,
+    updateChecking: "Vérification des mises à jour...", updateDownloading: "Téléchargement des fichiers, sons et polices...",
+    updateApplying: "Application de la mise à jour et mise en cache...", speedLabel: s => `Vitesse : ${s}`, etaLabel: s => `Temps restant : ${s}`,
+    updateOk: v => `Vous utilisez la dernière version (${esc(v)}).`, updateAvail: (v, n) => `Mise à jour <strong>${esc(v)}</strong> disponible.${n ? `\n${esc(n)}` : ""}`,
     updateFail: "Impossible de joindre le serveur de mise à jour.", checkUpdate: "Vérifier", syncContent: "Télécharger la mise à jour",
-    updateModalSyncBtn: "Télécharger la mise à jour",
-    updateModalT: v => `Nouveautés de <span>${esc(v)}</span>`, forceBadge: "Mise à jour requise",
+    updateModalSyncBtn: "Télécharger la mise à jour", updateModalT: v => `Nouveautés de <span>${esc(v)}</span>`, forceBadge: "Mise à jour requise",
     forceT: v => `Mise à jour vers <span>${esc(v)}</span> requise`,
     forceNotes: (g, n) => `Votre version a ${g} versions de retard. Téléchargez la mise à jour pour continuer.${n ? `\n\n${n}` : ""}`,
     later: "Plus tard", appInfo: "Informations", about: "À propos et contact",
-    aboutPill: `${APP_VERSION_NAME} • Prêt hors ligne`,
-    app: "Application", author: "Auteur", studio: "Studio", version: "Version",
+    aboutPill: `${APP_VERSION_NAME} • Prêt hors ligne`, app: "Application", author: "Auteur", studio: "Studio", version: "Version",
     storage: "Stockage des données", offline: "Appareil local (Hors ligne)", openProfile: "Ouvrir le profil ↗",
     victory: "Victoire", wins: s => `<span>${esc(s)}</span> gagne !`,
     wLimit: n => `Limite : <strong>${n}</strong>`, wMargin: n => `Écart : <strong>+${n}</strong>`, wTime: s => `Temps : <strong>${s}</strong>`,
-    backBoard: "Retour au tableau",
-    nav: ["Jeu", "Historique", "Stats", "Réglages"],
-    postSplashBadge: "Restez à jour",
-    postSplashTitleMain: "Gardez l'app",
-    postSplashTitleSub: "à jour",
+    backBoard: "Retour au tableau", nav: ["Jeu", "Historique", "Stats", "Réglages"],
+    postSplashBadge: "Restez à jour", postSplashTitleMain: "Gardez l'app", postSplashTitleSub: "à jour",
     postSplashDesc: "Gardez l'application à jour pour une <strong>meilleure</strong> expérience, des performances <strong>plus fluides</strong> et les <strong>dernières</strong> nouveautés.",
     postSplashContinueBtn: "Continuer vers le jeu",
-    toastPaused: "Minuteur en pause", toastResumed: "Minuteur repris",
-    toastLimit: n => `Limite fixée à ${n}`, toastChips: "Boutons rapides mis à jour",
-    toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} pour ${s}`,
-    toastUndone: (i, p, s) => `Annulé #${i} (${p} ${s})`,
-    toastDel: i => `Entrée #${i} supprimée`, toastRest: i => `Entrée #${i} restaurée`,
-    toastSaved: "Match enregistré automatiquement", toastRematch: "Enregistré • Revanche lancée", toastCleared: "Historique effacé",
-    toastCopied: "Résumé copié", toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
-    toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour",
-    toastSynced: v => `Mise à jour ${v} appliquée`, toastSyncErr: "Échec du téléchargement de la mise à jour",
-    toastAssetsSynced: n => `${n} média(s)/police(s) manquant(s) téléchargé(s)`,
+    toastPaused: "Minuteur en pause", toastResumed: "Minuteur repris", toastLimit: n => `Limite fixée à ${n}`, toastChips: "Boutons rapides mis à jour",
+    toastDelta: (dVal, s) => `${dVal > 0 ? `+${dVal}` : dVal} pour ${s}`, toastUndone: (i, p, s) => `Annulé #${i} (${p} ${s})`,
+    toastDel: i => `Entrée #${i} supprimée`, toastRest: i => `Entrée #${i} restaurée`, toastSaved: "Match enregistré automatiquement",
+    toastRematch: "Enregistré • Revanche lancée", toastCleared: "Historique effacé", toastCopied: "Résumé copié",
+    toastExported: "Sauvegarde exportée", toastImported: "Sauvegarde restaurée", toastImportErr: "Fichier JSON invalide",
+    toastNewVer: v => `Mise à jour ${v} disponible`, toastUpToDate: "Application à jour", toastSynced: v => `Mise à jour ${v} appliquée`,
+    toastSyncErr: "Échec du téléchargement de la mise à jour", toastAssetsSynced: n => `${n} média(s)/police(s) manquant(s) téléchargé(s)`,
     toastMode: d => d ? "Mode Double Blanc : 4 joueurs" : "Mode Classique : 2 équipes",
     notesList: RELEASE_MANIFEST.whatsNew.fr
   }
@@ -1938,12 +1671,9 @@ let audioCtx = null, compressorNode = null;
 const mediaGains = {};
 const blobUrlCache = new Map();
 
-const PIP_POSITIONS = {
-  0: [], 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
-};
+const PIP_POSITIONS = { 0: [], 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 const SPLASH_DOMINO_TAILS = [[4, 1], [5, 1], [6, 6], [1, 1], [3, 2], [6, 4], [2, 0], [5, 5]];
-const BOUNCE_CYCLE_MS = 1100;
-const HALF_BOUNCE_MS = BOUNCE_CYCLE_MS / 2;
+const HALF_BOUNCE_MS = 550;
 let splashTailIdx = 0;
 let splashBounceTimer = null;
 
@@ -1952,15 +1682,8 @@ function renderHalfPips(container, count) {
   const safe = Math.max(0, Math.min(6, Number(count) || 0));
   const activeSet = new Set(PIP_POSITIONS[safe]);
   let html = "";
-  for (let i = 0; i < 9; i++) {
-    html += activeSet.has(i) ? `<span class="domino-pip is-pop"></span>` : `<span></span>`;
-  }
+  for (let i = 0; i < 9; i++) html += activeSet.has(i) ? `<span class="domino-pip is-pop"></span>` : `<span></span>`;
   container.innerHTML = html;
-  requestAnimationFrame(() => {
-    container.querySelectorAll(".domino-pip.is-pop").forEach(pip => {
-      setTimeout(() => pip.classList.remove("is-pop"), 280);
-    });
-  });
 }
 
 function applyNextSplashTails() {
@@ -1995,32 +1718,20 @@ function openPostSplashUpdateModal(forceShow = false) {
   $("postSplashUpdateModal")?.classList.add("open");
 }
 
-function closePostSplashModal() {
-  $("postSplashUpdateModal")?.classList.remove("open");
-}
+function closePostSplashModal() { $("postSplashUpdateModal")?.classList.remove("open"); }
 
 function dismissSplashScreen() {
   stopSplashDominoAnimation();
   const splash = $("splashScreen");
   if (!splash) { openPostSplashUpdateModal(true); return; }
   if (!splash.classList.contains("is-hiding")) splash.classList.add("is-hiding");
-  setTimeout(() => {
-    try { splash.remove(); } catch {}
-    openPostSplashUpdateModal(true);
-  }, 460);
+  setTimeout(() => { try { splash.remove(); } catch {} openPostSplashUpdateModal(true); }, 460);
 }
 
 function getAudioElement(type) {
-  if (type === "win") return $("audioWin");
-  if (type === "type") return $("audioType");
-  if (type === "delete") return $("audioDelete");
-  return $("audioAdd");
+  return type === "win" ? $("audioWin") : type === "type" ? $("audioType") : type === "delete" ? $("audioDelete") : $("audioAdd");
 }
-
-function getEffectiveVolume() {
-  return Math.max(0, Math.min(3, (Number(state.soundVolume) || 0) / 100));
-}
-
+function getEffectiveVolume() { return Math.max(0, Math.min(3, (Number(state.soundVolume) || 0) / 100)); }
 function ensureAudioGraph() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
@@ -2028,16 +1739,10 @@ function ensureAudioGraph() {
   if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
   if (!compressorNode) {
     compressorNode = audioCtx.createDynamicsCompressor();
-    compressorNode.threshold.value = -12;
-    compressorNode.knee.value = 18;
-    compressorNode.ratio.value = 6;
-    compressorNode.attack.value = 0.003;
-    compressorNode.release.value = 0.2;
     compressorNode.connect(audioCtx.destination);
   }
   return audioCtx;
 }
-
 function attachMediaGain(type, el) {
   if (mediaGains[type]) return mediaGains[type];
   const ctx = ensureAudioGraph();
@@ -2045,13 +1750,11 @@ function attachMediaGain(type, el) {
   try {
     const src = ctx.createMediaElementSource(el);
     const gain = ctx.createGain();
-    src.connect(gain);
-    gain.connect(compressorNode);
+    src.connect(gain); gain.connect(compressorNode);
     mediaGains[type] = gain;
     return gain;
   } catch { return null; }
 }
-
 function unlockAudioOnGesture() {
   try {
     ensureAudioGraph();
@@ -2061,7 +1764,6 @@ function unlockAudioOnGesture() {
     });
   } catch {}
 }
-
 function playSound(type) {
   if (!state.soundEnabled) return;
   const vol = getEffectiveVolume();
@@ -2070,8 +1772,7 @@ function playSound(type) {
   if (!baseEl) return;
   const gainNode = attachMediaGain(type, baseEl);
   if (gainNode) {
-    gainNode.gain.value = vol;
-    baseEl.volume = 1;
+    gainNode.gain.value = vol; baseEl.volume = 1;
     try { baseEl.currentTime = 0; } catch {}
     const p = baseEl.play();
     if (p && typeof p.catch === "function") p.catch(() => playFallbackClip(type, vol));
@@ -2079,60 +1780,28 @@ function playSound(type) {
   }
   playFallbackClip(type, vol);
 }
-
 function playFallbackClip(type, vol) {
   const relPath = AUDIO_SOURCES[type] || "./sounds/Added.wav";
   const src = blobUrlCache.get(relPath) || relPath;
-  const clamped = Math.max(0, Math.min(1, vol));
-  try { const clip = new Audio(src); clip.volume = clamped; clip.play().catch(() => {}); } catch {}
+  try { const clip = new Audio(src); clip.volume = Math.max(0, Math.min(1, vol)); clip.play().catch(() => {}); } catch {}
 }
-
-function isTextTypingInput(el) {
-  if (!el || !(el instanceof Element)) return false;
-  if (el.tagName === "TEXTAREA") return true;
-  if (el.tagName === "INPUT") {
-    const type = (el.getAttribute("type") || "text").toLowerCase();
-    return ["text", "number", "search", "tel", "url", "email", "password"].includes(type);
-  }
-  return false;
-}
-
-document.addEventListener("input", e => {
-  if (!isTextTypingInput(e.target)) return;
-  unlockAudioOnGesture();
-  playSound("type");
-});
-
-document.addEventListener("keydown", e => {
-  if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (!isTextTypingInput(e.target)) return;
-  if (e.key.length === 1 || e.key === "Backspace" || e.key === "Delete") {
-    unlockAudioOnGesture();
-    playSound("type");
-  }
-});
 
 function showToast(msg) {
   const el = $("toast");
-  el.textContent = msg;
-  el.classList.add("show");
+  el.textContent = msg; el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
 }
-
 function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
 function copyText(str) { if (str) navigator.clipboard?.writeText(str).catch(() => {}); }
-
 function triggerHaptic(type = "tap") {
   if (!state.hapticEnabled || !navigator.vibrate) return;
   try { navigator.vibrate(type === "win" ? [70, 50, 90] : type === "add" ? [25, 20, 30] : 15); } catch {}
 }
-
 function feedback(type = "tap") {
   triggerHaptic(type);
   if (type === "add" || type === "win" || type === "type" || type === "delete") playSound(type);
 }
-
 function shake(mode = "hit") {
   if (!state.animEnabled) return;
   const cls = mode === "win" ? "shake-win" : "shake-hit";
@@ -2153,13 +1822,8 @@ function getNames() {
   const defs = DEFAULT_TEAM_NAMES[state.lang] || DEFAULT_TEAM_NAMES.en;
   return [(state.nameA || "").trim() || defs.a, (state.nameB || "").trim() || defs.b];
 }
-
 function getPlays() { return isDouble() ? state.soloPlays : state.plays; }
-
-function rowScores(p) {
-  return isDouble() ? (Array.isArray(p.scores) ? p.scores.map(n => Number(n) || 0) : [0, 0, 0, 0]) : [Number(p.a) || 0, Number(p.b) || 0];
-}
-
+function rowScores(p) { return isDouble() ? (Array.isArray(p.scores) ? p.scores.map(n => Number(n) || 0) : [0, 0, 0, 0]) : [Number(p.a) || 0, Number(p.b) || 0]; }
 function computeTotals(playsArr, count = isDouble() ? 4 : 2) {
   const totals = Array(count).fill(0);
   playsArr.filter(p => !p.deleted).forEach(p => {
@@ -2181,42 +1845,28 @@ function syncTimer() {
   $("startedPill").classList.toggle("paused-pill", state.timerPaused);
   $("activeTimePill").classList.toggle("paused-pill", state.timerPaused);
 }
-
 window.toggleManualTimer = () => {
-  syncTimer();
-  state.timerPaused = !state.timerPaused;
-  syncTimer(); save(); feedback("tap");
+  syncTimer(); state.timerPaused = !state.timerPaused; syncTimer(); save(); feedback("tap");
   showToast(state.timerPaused ? t().toastPaused : t().toastResumed);
 };
-
 document.addEventListener("visibilitychange", () => { syncTimer(); isVisible = document.visibilityState === "visible"; save(); });
-window.addEventListener("blur", () => { syncTimer(); isVisible = false; save(); });
-window.addEventListener("focus", () => { syncTimer(); isVisible = document.visibilityState === "visible"; });
 
 function syncVolumeUI() {
   const vol = Math.max(0, Math.min(300, Number(state.soundVolume) || 0));
-  $("volumeSlider").value = vol;
-  $("volumeSlider").disabled = !state.soundEnabled;
-  $("volumeValueLabel").textContent = `${vol}%`;
+  $("volumeSlider").value = vol; $("volumeSlider").disabled = !state.soundEnabled; $("volumeValueLabel").textContent = `${vol}%`;
 }
-
 function applyToggles() {
   const d = t();
   document.body.classList.toggle("bg-off", !state.bgEnabled);
   document.body.classList.toggle("anim-off", !state.animEnabled);
   [["bgToggleBtn", state.bgEnabled], ["animToggleBtn", state.animEnabled], ["soundToggleBtn", state.soundEnabled], ["hapticToggleBtn", state.hapticEnabled]].forEach(([id, on]) => {
-    const b = $(id);
-    b.textContent = on ? d.on : d.off;
-    b.classList.toggle("is-on", on);
+    const b = $(id); b.textContent = on ? d.on : d.off; b.classList.toggle("is-on", on);
   });
   syncVolumeUI();
 }
-
 function bindToggle(id, prop, msgOn, msgOff, sound = "tap") {
   $(id).addEventListener("click", () => {
-    state[prop] = !state[prop];
-    applyToggles(); save(); feedback(sound);
-    showToast(state[prop] ? msgOn : msgOff);
+    state[prop] = !state[prop]; applyToggles(); save(); feedback(sound); showToast(state[prop] ? msgOn : msgOff);
   });
 }
 
@@ -2226,8 +1876,8 @@ function setTheme(name) {
   document.body.className = document.body.className.replace(/\btheme-\S+/g, "").trim();
   document.body.classList.add(`theme-${state.theme}`);
   $("themeSelect").value = state.theme;
-  $("themeBtn").style.color = { crimson: "#ff2a2a", green: "#35f564", gta6: "#ff2d95", light: "#181a20" }[state.theme];
-  const markText = { crimson: "DOOM ETERNAL • HELLFIRE", green: "DBS BROLY • FULL POWER", gta6: "LEONIDA • VICE CITY", light: "KM STUDIO" }[state.theme];
+  $("themeBtn").style.color = { crimson: "#f5b82e", green: "#35f564", gta6: "#ff2d95", light: "#181a20" }[state.theme];
+  const markText = { crimson: "KM STUDIO", green: "DBS BROLY • FULL POWER", gta6: "LEONIDA • VICE CITY", light: "KM STUDIO" }[state.theme];
   $("brandMark").textContent = markText;
   if ($("splashBrand")) $("splashBrand").textContent = markText;
   if (wasHidingSplash && $("splashScreen")) $("splashScreen").classList.add("is-hiding");
@@ -2239,238 +1889,118 @@ function renderQuickChips() {
   $("quickChipsGrid").innerHTML = state.quickChips.map(n => `<button class="chip-btn" type="button" onclick="applyModalPoints(${n})">${pointSign < 0 ? `-${n}` : `+${n}`}</button>`).join("");
   $("quickChipsInput").value = state.quickChips.join(", ");
 }
-
 window.setPointSign = s => {
   pointSign = s < 0 ? -1 : 1;
   $("signPlusBtn").classList.toggle("active-plus", pointSign > 0);
   $("signMinusBtn").classList.toggle("active-minus", pointSign < 0);
-  renderQuickChips();
-  feedback("tap");
+  renderQuickChips(); feedback("tap");
 };
 
 function applyLang() {
   const d = t();
-  document.documentElement.lang = state.lang;
-  document.documentElement.dir = d.dir;
-  $("langSelect").value = state.lang;
-  $("langFlagBadge").textContent = LANG_FLAGS[state.lang];
-  $("scoreTagModeSelect").value = state.scoreTagMode;
-
+  document.documentElement.lang = state.lang; document.documentElement.dir = d.dir;
+  $("langSelect").value = state.lang; $("langFlagBadge").textContent = LANG_FLAGS[state.lang]; $("scoreTagModeSelect").value = state.scoreTagMode;
   const textMap = {
     startedLabel: d.started, activeTimeLabel: d.activeTime, pointsLimitLabel: d.pointsLimit,
     btnModeClassic: d.modeClassic, btnModeDoubleBlank: d.modeDoubleBlank, scoreTableTitle: d.scoreTable,
-    undoBtnText: d.undo, newMatchBtnText: d.newMatch,
-    confirmRowProceedBtn: d.confirmProceed, confirmRowCancelBtn: d.confirmCancel,
-    winnerRematchBtn: d.rematch, historyTitle: d.history,
-    clearHistoryBtnText: d.clearHistory, statsTitle: d.stats, currentGameEyebrow: d.curGame,
-    statPlaysLoggedLabel: d.playsLogged, statLeadMarginLabel: d.margin, statStartedAtLabel: d.startedAt,
-    statDurationLabel: d.duration, statBiggestPlayLabel: d.biggest, settingsTitle: d.settings,
-    settingsEyebrow: d.rules, langSettingLabel: d.lang,
-    settingsLimitLabel: d.limitInp, quickChipsSettingLabel: d.quickChipsInp, settingsThemeLabel: d.themeMode,
-    optThemeCrimson: d.tCrimson, optThemeGreen: d.tGreen, optThemeGta6: d.tGta6, optThemeLight: d.tLight,
+    undoBtnText: d.undo, newMatchBtnText: d.newMatch, confirmRowProceedBtn: d.confirmProceed, confirmRowCancelBtn: d.confirmCancel,
+    winnerRematchBtn: d.rematch, historyTitle: d.history, clearHistoryBtnText: d.clearHistory, statsTitle: d.stats, currentGameEyebrow: d.curGame,
+    statPlaysLoggedLabel: d.playsLogged, statLeadMarginLabel: d.margin, statStartedAtLabel: d.startedAt, statDurationLabel: d.duration, statBiggestPlayLabel: d.biggest,
+    settingsTitle: d.settings, settingsEyebrow: d.rules, langSettingLabel: d.lang, settingsLimitLabel: d.limitInp, quickChipsSettingLabel: d.quickChipsInp,
+    settingsThemeLabel: d.themeMode, optThemeCrimson: d.tCrimson, optThemeGreen: d.tGreen, optThemeGta6: d.tGta6, optThemeLight: d.tLight,
     scoreTagModeLabel: d.scoreTagMode, optTagWilayas: d.tagWilayas, optTagPlayers: d.tagPlayers, optTagOff: d.tagOff,
-    bgToggleLabel: d.bg, animToggleLabel: d.anim, soundToggleLabel: d.sound, volumeToggleLabel: d.volume,
-    hapticToggleLabel: d.haptic, whatsNewCardTitle: d.whatsNew,
-    copySummaryBtnText: d.copySummary, importJsonBtnText: d.importJson, exportJsonBtnText: d.exportJson,
-    updateTitleLabel: d.updateTitle, checkUpdateBtnText: d.checkUpdate,
-    syncContentBtnText: d.syncContent, updateModalSyncBtn: d.updateModalSyncBtn, updateModalLaterBtn: d.later,
-    aboutTitle: d.appInfo, aboutEyebrow: d.about, aboutStatusPill: d.aboutPill,
-    infoAppLabel: d.app, infoAuthorLabel: d.author,
-    infoStudioLabel: d.studio, infoVersionLabel: d.version, infoStorageLabel: d.storage,
-    infoStorageVal: d.offline, fbLink: d.openProfile, addPointsSubmitBtn: d.add, saveLimitBtn: d.save,
-    signPlusBtn: d.signPlus, signMinusBtn: d.signMinus, downloadShareCardBtn: d.downloadPic,
-    postSplashBadgeText: d.postSplashBadge, postSplashTitleMain: d.postSplashTitleMain,
-    postSplashTitleSub: d.postSplashTitleSub, postSplashContinueText: d.postSplashContinueBtn
+    bgToggleLabel: d.bg, animToggleLabel: d.anim, soundToggleLabel: d.sound, volumeToggleLabel: d.volume, hapticToggleLabel: d.haptic,
+    whatsNewCardTitle: d.whatsNew, copySummaryBtnText: d.copySummary, importJsonBtnText: d.importJson, exportJsonBtnText: d.exportJson,
+    updateTitleLabel: d.updateTitle, checkUpdateBtnText: d.checkUpdate, syncContentBtnText: d.syncContent, updateModalSyncBtn: d.updateModalSyncBtn, updateModalLaterBtn: d.later,
+    aboutTitle: d.appInfo, aboutEyebrow: d.about, aboutStatusPill: d.aboutPill, infoAppLabel: d.app, infoAuthorLabel: d.author, infoStudioLabel: d.studio,
+    infoVersionLabel: d.version, infoStorageLabel: d.storage, infoStorageVal: d.offline, fbLink: d.openProfile,
+    addPointsSubmitBtn: d.add, saveLimitBtn: d.save, signPlusBtn: d.signPlus, signMinusBtn: d.signMinus, downloadShareCardBtn: d.downloadPic,
+    postSplashBadgeText: d.postSplashBadge, postSplashTitleMain: d.postSplashTitleMain, postSplashTitleSub: d.postSplashTitleSub, postSplashContinueText: d.postSplashContinueBtn
   };
   Object.entries(textMap).forEach(([id, val]) => { if ($(id)) $(id).textContent = val; });
   if ($("postSplashDesc")) $("postSplashDesc").innerHTML = d.postSplashDesc;
   if (!isDownloadingUpdate) $("updateStatusText").textContent = d.updateIdle;
   document.querySelectorAll('[data-close="winnerModal"]').forEach(el => { el.textContent = d.backBoard; });
-
-  $("customPointsInput").placeholder = d.addPlaceholder;
-  $("limitModalTitle").innerHTML = d.limitTitle;
-  $("modalLimitInput").placeholder = d.limitPlaceholder;
-  $("shareModalTitle").innerHTML = d.shareModalT;
+  $("customPointsInput").placeholder = d.addPlaceholder; $("limitModalTitle").innerHTML = d.limitTitle; $("modalLimitInput").placeholder = d.limitPlaceholder; $("shareModalTitle").innerHTML = d.shareModalT;
   ["navGame", "navHistory", "navStats", "navSettings"].forEach((id, i) => { $(id).textContent = d.nav[i]; });
-
   const list = remoteRelease?.whatsNew?.[state.lang] || remoteRelease?.whatsNew?.en || d.notesList;
   $("whatsNewList").innerHTML = list.map(item => `<li>${esc(item)}</li>`).join("");
-  renderQuickChips();
-  applyToggles();
+  renderQuickChips(); applyToggles();
 }
 
 window.switchGameMode = mode => {
   if (modeBusy || state.gameMode === mode) return;
-  modeBusy = true;
-  feedback("tap");
-  const grid = $("teamsGrid");
-  grid.classList.add("is-transitioning");
+  modeBusy = true; feedback("tap");
+  const grid = $("teamsGrid"); grid.classList.add("is-transitioning");
   $("modeSwitchBar").classList.toggle("is-double-blank", mode === "double_blank");
-  if (mode === "double_blank") {
-    $("doubleBlankFlash").classList.add("active");
-    setTimeout(() => $("doubleBlankFlash").classList.remove("active"), 380);
-  }
   setTimeout(() => {
-    state.gameMode = mode;
-    state.winnerAnnouncedFor = "";
-    state.matchEnded = false;
+    state.gameMode = mode; state.winnerAnnouncedFor = ""; state.matchEnded = false;
     save(); render();
     requestAnimationFrame(() => { grid.classList.remove("is-transitioning"); modeBusy = false; });
     showToast(t().toastMode(mode === "double_blank"));
   }, 220);
 };
 
-window.setPointsLimit = val => {
-  state.target = Math.max(10, parseInt(val, 10) || 100);
-  state.winnerAnnouncedFor = "";
-  state.matchEnded = false;
-  render(); feedback("tap");
-  showToast(t().toastLimit(state.target));
-};
-
-window.openCustomLimitPrompt = () => {
-  feedback("tap");
-  $("modalLimitInput").value = state.target;
-  $("limitModal").classList.add("open");
-  setTimeout(() => $("modalLimitInput").focus(), 50);
-};
-
-$("customLimitForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const n = parseInt($("modalLimitInput").value, 10);
-  if (n >= 10) { $("limitModal").classList.remove("open"); setPointsLimit(n); }
-});
+window.setPointsLimit = val => { state.target = Math.max(10, parseInt(val, 10) || 100); state.winnerAnnouncedFor = ""; state.matchEnded = false; render(); feedback("tap"); showToast(t().toastLimit(state.target)); };
+window.openCustomLimitPrompt = () => { feedback("tap"); $("modalLimitInput").value = state.target; $("limitModal").classList.add("open"); setTimeout(() => $("modalLimitInput").focus(), 50); };
+$("customLimitForm").addEventListener("submit", e => { e.preventDefault(); const n = parseInt($("modalLimitInput").value, 10); if (n >= 10) { $("limitModal").classList.remove("open"); setPointsLimit(n); } });
 
 window.openAddModal = (idx, e) => {
-  e?.stopPropagation();
-  unlockAudioOnGesture();
-  feedback("tap");
-  activeIdx = Number(idx) || 0;
-  setPointSign(1);
+  e?.stopPropagation(); unlockAudioOnGesture(); feedback("tap");
+  activeIdx = Number(idx) || 0; setPointSign(1);
   $("modalTeamTitle").innerHTML = t().addTitle(getNames()[activeIdx]);
-  $("customPointsInput").value = "";
-  $("addPointsModal").classList.add("open");
+  $("customPointsInput").value = ""; $("addPointsModal").classList.add("open");
   setTimeout(() => $("customPointsInput").focus(), 50);
 };
-
-$("customPointsForm").addEventListener("submit", e => {
-  e.preventDefault();
-  unlockAudioOnGesture();
-  applyModalPoints($("customPointsInput").value);
-});
-
+$("customPointsForm").addEventListener("submit", e => { e.preventDefault(); unlockAudioOnGesture(); applyModalPoints($("customPointsInput").value); });
 window.applyModalPoints = pts => {
   const mag = Math.abs(parseInt(pts, 10) || 0);
   if (!mag) return;
   unlockAudioOnGesture();
   const delta = pointSign * mag;
   $("addPointsModal").classList.remove("open");
-  if (isDouble()) {
-    const scores = [0, 0, 0, 0];
-    scores[activeIdx] = delta;
-    state.soloPlays.push({ scores, deleted: false });
-  } else {
-    state.plays.push({ a: activeIdx === 0 ? delta : 0, b: activeIdx === 1 ? delta : 0, deleted: false });
-  }
+  if (isDouble()) { const scores = [0, 0, 0, 0]; scores[activeIdx] = delta; state.soloPlays.push({ scores, deleted: false }); }
+  else state.plays.push({ a: activeIdx === 0 ? delta : 0, b: activeIdx === 1 ? delta : 0, deleted: false });
   if (delta > 0) { triggerHaptic("add"); playSound("add"); } else { triggerHaptic("tap"); }
-  shake("hit");
-  render();
-  const card = $(`card_${activeIdx}`);
-  if (card) {
-    card.classList.remove("quick-pulsed");
-    void card.offsetWidth;
-    card.classList.add("quick-pulsed");
-    setTimeout(() => card.classList.remove("quick-pulsed"), 180);
-  }
+  shake("hit"); render();
   showToast(t().toastDelta(delta, getNames()[activeIdx]));
 };
-
-window.handleCardDoubleTap = (idx, e) => {
-  if (e.target.closest(".team-add-btn") || e.target.closest(".team-name")) return;
-  openAddModal(Number(idx) || 0, e);
-};
-
+window.handleCardDoubleTap = (idx, e) => { if (e.target.closest(".team-add-btn") || e.target.closest(".team-name")) return; openAddModal(Number(idx) || 0, e); };
 window.undoLastPlay = () => {
   const plays = getPlays(), names = getNames();
   for (let i = plays.length - 1; i >= 0; i--) {
     if (!plays[i].deleted) {
       plays[i].deleted = true;
-      const vals = rowScores(plays[i]);
-      const col = vals.findIndex(v => v !== 0);
-      const val = col >= 0 ? vals[col] : 0;
+      const vals = rowScores(plays[i]), col = vals.findIndex(v => v !== 0), val = col >= 0 ? vals[col] : 0;
       feedback("delete"); render();
       showToast(t().toastUndone(i + 1, val > 0 ? `+${val}` : `${val}`, names[col] || names[0]));
       return;
     }
   }
 };
-
-function commitRowToggle(idx) {
-  const p = getPlays()[idx];
-  if (!p) return;
-  const willDelete = !p.deleted;
-  p.deleted = willDelete;
-  feedback(willDelete ? "delete" : "add"); render();
-  showToast(willDelete ? t().toastDel(idx + 1) : t().toastRest(idx + 1));
-}
-
-function closeConfirmRowModal() {
-  pendingRowAction = null;
-  $("confirmRowModal")?.classList.remove("open");
-}
-
+function commitRowToggle(idx) { const p = getPlays()[idx]; if (!p) return; p.deleted = !p.deleted; feedback(p.deleted ? "delete" : "add"); render(); showToast(p.deleted ? t().toastDel(idx + 1) : t().toastRest(idx + 1)); }
+function closeConfirmRowModal() { pendingRowAction = null; $("confirmRowModal")?.classList.remove("open"); }
 window.toggleDeletePlay = idx => {
-  const p = getPlays()[idx];
-  if (!p) return;
-  const d = t();
-  const names = getNames();
-  const vals = rowScores(p);
+  const p = getPlays()[idx]; if (!p) return;
+  const d = t(), names = getNames(), vals = rowScores(p);
   const summary = names.map((n, c) => `${n}: ${vals[c] > 0 ? `+${vals[c]}` : vals[c]}`).join(" • ");
   const willDelete = !p.deleted;
-
   pendingRowAction = { idx };
   $("confirmRowTitle").innerHTML = willDelete ? d.confirmDelTitle : d.confirmRestoreTitle;
   $("confirmRowPreview").textContent = willDelete ? d.confirmDelMsg(idx + 1, summary) : d.confirmRestoreMsg(idx + 1, summary);
-  feedback("tap");
-  $("confirmRowModal").classList.add("open");
+  feedback("tap"); $("confirmRowModal").classList.add("open");
 };
-
-$("confirmRowProceedBtn").addEventListener("click", () => {
-  if (!pendingRowAction) return;
-  const { idx } = pendingRowAction;
-  closeConfirmRowModal();
-  commitRowToggle(idx);
-});
-
+$("confirmRowProceedBtn").addEventListener("click", () => { if (!pendingRowAction) return; const { idx } = pendingRowAction; closeConfirmRowModal(); commitRowToggle(idx); });
 $("confirmRowCancelBtn").addEventListener("click", () => { feedback("tap"); closeConfirmRowModal(); });
 
 function attachRowSwipe(tr, idx) {
   let startX = 0, startY = 0, tracking = false;
-  tr.addEventListener("touchstart", e => {
-    if (!e.touches.length) return;
-    startX = e.touches[0].clientX; startY = e.touches[0].clientY; tracking = true;
-  }, { passive: true });
-  tr.addEventListener("touchmove", e => {
-    if (!tracking || !e.touches.length) return;
-    const dx = e.touches[0].clientX - startX;
-    if (Math.abs(dx) > Math.abs(e.touches[0].clientY - startY) && Math.abs(dx) > 12) {
-      tr.style.transform = `translateX(${Math.max(-64, Math.min(64, dx))}px)`;
-    }
-  }, { passive: true });
-  tr.addEventListener("touchend", e => {
-    if (!tracking) return;
-    tracking = false;
-    const dx = (e.changedTouches[0]?.clientX ?? startX) - startX;
-    tr.style.transform = "";
-    if (Math.abs(dx) > 55) toggleDeletePlay(idx);
-  });
+  tr.addEventListener("touchstart", e => { if (!e.touches.length) return; startX = e.touches[0].clientX; startY = e.touches[0].clientY; tracking = true; }, { passive: true });
+  tr.addEventListener("touchmove", e => { if (!tracking || !e.touches.length) return; const dx = e.touches[0].clientX - startX; if (Math.abs(dx) > Math.abs(e.touches[0].clientY - startY) && Math.abs(dx) > 12) tr.style.transform = `translateX(${Math.max(-64, Math.min(64, dx))}px)`; }, { passive: true });
+  tr.addEventListener("touchend", e => { if (!tracking) return; tracking = false; const dx = (e.changedTouches[0]?.clientX ?? startX) - startX; tr.style.transform = ""; if (Math.abs(dx) > 55) toggleDeletePlay(idx); });
 }
 
-window.handleRename = (idx, val) => {
-  if (isDouble()) state.soloNames[idx] = val;
-  else if (idx === 0) state.nameA = val; else state.nameB = val;
-  render();
-};
+window.handleRename = (idx, val) => { if (isDouble()) state.soloNames[idx] = val; else if (idx === 0) state.nameA = val; else state.nameB = val; render(); };
 
 function renderCards(names, totals) {
   const d = t(), grid = $("teamsGrid"), max = Math.max(...totals, 0);
@@ -2483,7 +2013,10 @@ function renderCards(names, totals) {
           ${isDouble() ? `<span class="solo-badge">${d.solo}</span>` : ""}
           <button class="team-add-btn" type="button" onclick="openAddModal(${i}, event)">${SVG_ICONS.plus}</button>
         </div>
-        <div class="team-total" id="tot_${i}">0</div>
+        <div class="wreath-score-wrap">
+          ${buildWreathHtml()}
+          <div class="team-total" id="tot_${i}">0</div>
+        </div>
         <div class="team-foot" id="st_${i}"></div>
         <div class="team-wilaya" id="reg_${i}"></div>
       </div>`).join("");
@@ -2501,14 +2034,8 @@ function renderCards(names, totals) {
 
 function renderLastPlayBanner(names, activePlays, margin) {
   const d = t();
-  if (!activePlays.length) {
-    $("lastPlayText").textContent = d.lastPlayIdle;
-  } else {
-    const last = activePlays[activePlays.length - 1];
-    const vals = rowScores(last);
-    const col = vals.findIndex(v => v !== 0);
-    $("lastPlayText").textContent = d.lastPlayVal(col >= 0 ? vals[col] : 0, names[col] || names[0]);
-  }
+  if (!activePlays.length) $("lastPlayText").textContent = d.lastPlayIdle;
+  else { const last = activePlays[activePlays.length - 1], vals = rowScores(last), col = vals.findIndex(v => v !== 0); $("lastPlayText").textContent = d.lastPlayVal(col >= 0 ? vals[col] : 0, names[col] || names[0]); }
   $("lastPlayLead").textContent = d.leadVal(margin);
 }
 
@@ -2519,10 +2046,7 @@ function renderTable(names, plays, totals) {
     plays.map((p, i) => {
       const vals = rowScores(p);
       return `<tr data-ridx="${i}" class="${p.deleted ? "deleted-row" : ""}"><td class="play-num">#${i + 1}</td>${
-        vals.map((v, c) => {
-          const disp = p.deleted ? (v !== 0 ? `${v > 0 ? `+${v}` : v} → 0` : "0") : (v > 0 ? `+${v}` : (v < 0 ? `${v}` : "—"));
-          return `<td class="${c % 2 ? "cell-b" : "cell-a"} ${v < 0 && !p.deleted ? "neg-val" : ""}">${disp}${p.deleted && v !== 0 ? `<span class="deleted-tag">${d.deleted}</span>` : ""}</td>`;
-        }).join("")
+        vals.map((v, c) => `<td class="${c % 2 ? "cell-b" : "cell-a"} ${v < 0 && !p.deleted ? "neg-val" : ""}">${p.deleted ? (v !== 0 ? `${v > 0 ? `+${v}` : v} → 0` : "0") : (v > 0 ? `+${v}` : (v < 0 ? `${v}` : "—"))}${p.deleted && v !== 0 ? `<span class="deleted-tag">${d.deleted}</span>` : ""}</td>`).join("")
       }<td class="action-col"><button class="row-del-btn" type="button" onclick="toggleDeletePlay(${i})">${p.deleted ? SVG_ICONS.restore : SVG_ICONS.close}</button></td></tr>`;
     }).join("")
   }</tbody><tfoot><tr><td>${d.total}</td>${totals.map((v, i) => `<td class="${i % 2 ? "cell-b" : "cell-a"}">${v}</td>`).join("")}<td></td></tr></tfoot></table>`;
@@ -2535,141 +2059,23 @@ function renderHistory() {
   $("historyToolbar").style.display = state.history.length ? "grid" : "none";
   if (!state.history.length) { list.innerHTML = `<div class="card"><div class="empty-note">${d.emptyHistory}</div></div>`; return; }
   list.innerHTML = state.history.map(m => {
-    const open = openHistoryId === m.id, dbl = m.mode === "double_blank";
-    const names = dbl ? (m.names || []) : [m.nameA, m.nameB], totals = dbl ? (m.totals || []) : [m.totalA, m.totalB];
-    const max = Math.max(...totals), winners = names.filter((_, i) => totals[i] === max);
-    const winTxt = winners.length === 1 ? d.won(winners[0]) : d.draw;
-    const head = dbl ? names.map((n, i) => `${esc(n)} <span>${totals[i]}</span>`).join(" • ") : `${esc(m.nameA)} <span>${m.totalA}</span> — <span>${m.totalB}</span> ${esc(m.nameB)}`;
-    const safeId = esc(m.id);
-    return `<div class="hist-item ${open ? "open" : ""}" data-hist-id="${safeId}"><div class="hist-head" data-action="toggle"><div><div class="hist-teams">${head}</div><div class="hist-sub">${esc(m.startedDate)}${m.duration ? ` • ${d.activeShort}: ${esc(m.duration)}` : ""} • ${esc(winTxt)}</div></div>${SVG_ICONS.chevron}</div><div class="hist-body">${
-      (m.rounds || []).length ? `<table class="hist-table"><thead><tr><th>#</th>${names.map(n => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${
-        m.rounds.map((r, i) => {
-          const vals = dbl ? (r.scores || [0, 0, 0, 0]) : [r.a || 0, r.b || 0];
-          return `<tr class="${r.deleted ? "deleted-row" : ""}"><td>#${i + 1}</td>${vals.map(v => `<td>${r.deleted ? `0 (${d.deleted})` : (v > 0 ? `+${v}` : (v < 0 ? `${v}` : "—"))}</td>`).join("")}</tr>`;
-        }).join("")
-      }</tbody></table>` : `<div class="empty-note">${d.noEntries}</div>`
-    }<div class="hist-actions"><button class="mini-btn" type="button" data-action="pic">${SVG_ICONS.picture}<span>${d.tablePic}</span></button><button class="mini-btn" type="button" data-action="copy">${SVG_ICONS.copy}</button><button class="mini-btn danger" type="button" data-action="del">${SVG_ICONS.trash}</button></div></div></div>`;
+    const open = openHistoryId === m.id, dbl = m.mode === "double_blank", names = dbl ? (m.names || []) : [m.nameA, m.nameB], totals = dbl ? (m.totals || []) : [m.totalA, m.totalB];
+    const max = Math.max(...totals), winners = names.filter((_, i) => totals[i] === max), winTxt = winners.length === 1 ? d.won(winners[0]) : d.draw;
+    return `<div class="hist-item ${open ? "open" : ""}" data-hist-id="${esc(m.id)}"><div class="hist-head" data-action="toggle"><div><div class="hist-teams">${dbl ? names.map((n, i) => `${esc(n)} <span>${totals[i]}</span>`).join(" • ") : `${esc(m.nameA)} <span>${m.totalA}</span> — <span>${m.totalB}</span> ${esc(m.nameB)}`}</div><div class="hist-sub">${esc(m.startedDate)} • ${esc(winTxt)}</div></div>${SVG_ICONS.chevron}</div><div class="hist-body"><div class="hist-actions"><button class="mini-btn" type="button" data-action="pic">${SVG_ICONS.picture}<span>${d.tablePic}</span></button><button class="mini-btn" type="button" data-action="copy">${SVG_ICONS.copy}</button><button class="mini-btn danger" type="button" data-action="del">${SVG_ICONS.trash}</button></div></div></div>`;
   }).join("");
 }
 
 $("historyList").addEventListener("click", e => {
-  const item = e.target.closest(".hist-item");
-  if (!item) return;
-  const id = item.dataset.histId;
-  if (!id) return;
-  if (e.target.closest('[data-action="pic"]')) { e.stopPropagation(); openMatchPictureById(id); return; }
-  if (e.target.closest('[data-action="copy"]')) { e.stopPropagation(); copyMatchById(id); return; }
-  if (e.target.closest('[data-action="del"]')) {
-    e.stopPropagation(); feedback("tap");
-    state.history = state.history.filter(x => x.id !== id);
-    if (openHistoryId === id) openHistoryId = null;
-    save(); renderHistory(); return;
-  }
+  const item = e.target.closest(".hist-item"); if (!item) return; const id = item.dataset.histId;
+  if (e.target.closest('[data-action="del"]')) { state.history = state.history.filter(x => x.id !== id); save(); renderHistory(); return; }
   if (e.target.closest('[data-action="toggle"]')) { openHistoryId = openHistoryId === id ? null : id; renderHistory(); }
-});
-
-function copyMatchById(id) {
-  const m = state.history.find(x => x.id === id);
-  if (!m) return;
-  feedback("tap");
-  const dbl = m.mode === "double_blank", names = dbl ? m.names : [m.nameA, m.nameB], totals = dbl ? m.totals : [m.totalA, m.totalB];
-  copyText([`${names.map((n, i) => `${n} ${totals[i]}`).join(" | ")} (${m.startedDate})`, ...(m.rounds || []).map((r, i) => `#${i + 1}: ${r.deleted ? "0" : (dbl ? r.scores : [r.a, r.b]).map((v, k) => `${names[k]} ${Number(v) >= 0 ? `+${Number(v) || 0}` : Number(v)}`).join(" | ")}`)].join("\n"));
-  showToast(t().toastCopied);
-}
-
-function openMatchPictureById(id) {
-  const m = state.history.find(x => x.id === id);
-  if (!m) return;
-  feedback("tap");
-  drawHistoryMatchCanvas(m);
-  $("shareCardModal").classList.add("open");
-}
-
-function drawHistoryMatchCanvas(m) {
-  const canvas = $("shareCardCanvas");
-  const ctx = canvas.getContext("2d");
-  const dbl = m.mode === "double_blank";
-  const names = dbl ? m.names : [m.nameA, m.nameB];
-  const totals = dbl ? m.totals : [m.totalA, m.totalB];
-  const rows = m.rounds || [];
-  const rowH = 38, headerH = 180, footerH = 72;
-  canvas.width = 760;
-  canvas.height = Math.max(360, headerH + Math.max(1, rows.length) * rowH + footerH);
-  const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#ff2a2a";
-  const orange = getComputedStyle(document.body).getPropertyValue("--orange").trim() || "#ff7b1c";
-
-  ctx.fillStyle = "#101015"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = accent; ctx.lineWidth = 4; ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-  ctx.fillStyle = orange; ctx.font = "800 18px sans-serif";
-  ctx.fillText(`KM STUDIO • DOMINO (${APP_VERSION_NAME})`, 36, 52);
-  ctx.fillStyle = "#a1a1aa"; ctx.font = "700 15px sans-serif";
-  ctx.fillText(`${m.startedDate || ""}  •  ${t().limitShort}: ${m.target || 100}  •  ${t().activeShort}: ${m.duration || "00:00"}`, 36, 80);
-
-  const max = Math.max(...totals), winners = names.filter((_, i) => totals[i] === max);
-  ctx.fillStyle = "#f7f7f8"; ctx.font = "800 17px sans-serif";
-  ctx.fillText(winners.length === 1 ? t().won(winners[0]) : t().draw, 36, 108);
-
-  const tableX = 36, tableW = canvas.width - 72, numW = 64, colW = (tableW - numW) / names.length;
-  ctx.fillStyle = "#1c1c24"; ctx.fillRect(tableX, 128, tableW, 44);
-  ctx.fillStyle = "#a1a1aa"; ctx.font = "800 15px sans-serif"; ctx.fillText("#", tableX + 18, 155);
-  names.forEach((n, i) => {
-    ctx.fillStyle = i % 2 === 0 ? accent : orange; ctx.textAlign = "center";
-    ctx.fillText(n.slice(0, 14), tableX + numW + colW * (i + 0.5), 155);
-  });
-  ctx.textAlign = "left";
-
-  let y = 172;
-  if (!rows.length) {
-    ctx.fillStyle = "#16161d"; ctx.fillRect(tableX, y, tableW, rowH);
-    ctx.fillStyle = "#a1a1aa"; ctx.font = "700 15px sans-serif"; ctx.fillText(t().noEntries, tableX + 20, y + 24);
-    y += rowH;
-  } else {
-    rows.forEach((r, idx) => {
-      ctx.fillStyle = idx % 2 === 0 ? "#15151c" : "#1a1a22"; ctx.fillRect(tableX, y, tableW, rowH);
-      ctx.strokeStyle = "#282834"; ctx.lineWidth = 1; ctx.strokeRect(tableX, y, tableW, rowH);
-      ctx.fillStyle = r.deleted ? "#71717a" : "#d4d4d8"; ctx.font = "700 15px sans-serif"; ctx.fillText(`#${idx + 1}`, tableX + 14, y + 24);
-      const vals = dbl ? (r.scores || [0, 0, 0, 0]) : [r.a || 0, r.b || 0];
-      vals.forEach((v, c) => {
-        const num = Number(v) || 0;
-        ctx.fillStyle = r.deleted ? "#71717a" : (num < 0 ? "#fb7185" : (c % 2 === 0 ? "#f7f7f8" : "#fed7aa"));
-        ctx.textAlign = "center";
-        ctx.fillText(r.deleted ? `0 (${t().deleted})` : (num > 0 ? `+${num}` : (num < 0 ? `${num}` : "—")), tableX + numW + colW * (c + 0.5), y + 24);
-      });
-      ctx.textAlign = "left"; y += rowH;
-    });
-  }
-
-  ctx.fillStyle = "#23232e"; ctx.fillRect(tableX, y, tableW, 44);
-  ctx.fillStyle = "#f7f7f8"; ctx.font = "900 16px sans-serif"; ctx.fillText(t().total, tableX + 12, y + 27);
-  totals.forEach((tot, i) => {
-    ctx.fillStyle = i % 2 === 0 ? accent : orange; ctx.textAlign = "center";
-    ctx.fillText(String(tot), tableX + numW + colW * (i + 0.5), y + 27);
-  });
-  ctx.textAlign = "left";
-}
-
-$("downloadShareCardBtn").addEventListener("click", () => {
-  feedback("tap");
-  const a = document.createElement("a");
-  a.href = $("shareCardCanvas").toDataURL("image/png");
-  a.download = `km-domino-table-${new Date().toISOString().slice(0, 10)}.png`;
-  a.click();
 });
 
 function autoSaveCurrentMatch() {
   const dbl = isDouble(), names = getNames(), plays = getPlays(), totals = computeTotals(plays, dbl ? 4 : 2);
   if (!plays.length && !totals.some(v => v !== 0)) return false;
-  const rec = {
-    id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    mode: state.gameMode, target: state.target,
-    startedAt: state.startedAt, startedDate: state.startedDate || state.startedAt,
-    duration: fmtDur(state.activeElapsedMs),
-    rounds: plays.map(p => dbl ? { scores: [...(p.scores || [0, 0, 0, 0])], deleted: !!p.deleted } : { a: Number(p.a) || 0, b: Number(p.b) || 0, deleted: !!p.deleted }),
-    ...(dbl ? { names: [...names], totals: [...totals] } : { nameA: names[0], nameB: names[1], totalA: totals[0], totalB: totals[1] })
-  };
-  state.history.unshift(rec);
-  openHistoryId = rec.id;
-  return true;
+  const rec = { id: `${Date.now()}`, mode: state.gameMode, target: state.target, startedAt: state.startedAt, startedDate: state.startedDate || state.startedAt, duration: fmtDur(state.activeElapsedMs), rounds: plays, ...(dbl ? { names: [...names], totals: [...totals] } : { nameA: names[0], nameB: names[1], totalA: totals[0], totalB: totals[1] }) };
+  state.history.unshift(rec); openHistoryId = rec.id; return true;
 }
 
 function render() {
@@ -2681,32 +2087,22 @@ function render() {
   $("customLimitBtn").classList.toggle("active", !isPreset);
   $("customLimitBtn").textContent = isPreset ? d.custom : `${state.target}`;
   $("modeSwitchBar").classList.toggle("is-double-blank", isDouble());
-
   $("undoBtn").disabled = !active.length;
-  $("startTimeBadge").textContent = state.startedAt;
-  $("statStartTime").textContent = state.startedAt;
+  $("startTimeBadge").textContent = state.startedAt; $("statStartTime").textContent = state.startedAt;
   syncTimer();
   renderCards(names, totals);
-
   const sorted = [...totals].sort((a, b) => b - a), top = sorted[0] || 0, margin = top - (sorted[1] || 0);
-
   renderLastPlayBanner(names, active, margin);
   $("playsCountLabel").textContent = d.entries(plays.length);
   renderTable(names, plays, totals);
   renderHistory();
-
-  $("statActiveRounds").textContent = active.length;
-  $("statMargin").textContent = margin;
-  $("statLabelA").textContent = d.avg(names[0]);
-  $("statLabelB").textContent = d.avg(names[1]);
+  $("statActiveRounds").textContent = active.length; $("statMargin").textContent = margin;
+  $("statLabelA").textContent = d.avg(names[0]); $("statLabelB").textContent = d.avg(names[1]);
   const c0 = active.filter(p => rowScores(p)[0] !== 0).length, c1 = active.filter(p => rowScores(p)[1] !== 0).length;
-  $("statAvgA").textContent = c0 ? (totals[0] / c0).toFixed(1) : "0.0";
-  $("statAvgB").textContent = c1 ? (totals[1] / c1).toFixed(1) : "0.0";
-
+  $("statAvgA").textContent = c0 ? (totals[0] / c0).toFixed(1) : "0.0"; $("statAvgB").textContent = c1 ? (totals[1] / c1).toFixed(1) : "0.0";
   let best = 0, bestWho = "";
   active.forEach(p => rowScores(p).forEach((v, i) => { if (Math.abs(v) > Math.abs(best)) { best = v; bestWho = names[i]; } }));
   $("statBiggestPlay").textContent = best !== 0 ? d.biggestVal(best > 0 ? `+${best}` : best, bestWho) : "0";
-
   const hasWinner = top >= state.target && margin > 0;
   if (hasWinner) {
     state.matchEnded = true;
@@ -2716,431 +2112,61 @@ function render() {
     sb.innerHTML = isDouble()
       ? names.map((n, i) => `<div class="winner-side ${i === winIdx ? "is-champ" : ""}"><span class="winner-side-name">${esc(n)}</span><span class="winner-side-pts">${totals[i]}</span></div>`).join("")
       : `<div class="winner-side ${winIdx === 0 ? "is-champ" : ""}"><span class="winner-side-name">${esc(names[0])}</span><span class="winner-side-pts">${totals[0]}</span></div><div class="winner-vs-sep">VS</div><div class="winner-side ${winIdx === 1 ? "is-champ" : ""}"><span class="winner-side-name">${esc(names[1])}</span><span class="winner-side-pts">${totals[1]}</span></div>`;
-    $("winnerLimitPill").innerHTML = d.wLimit(state.target);
-    $("winnerMarginPill").innerHTML = d.wMargin(margin);
-    $("winnerTimePill").innerHTML = d.wTime(fmtDur(state.activeElapsedMs));
     const key = `${state.gameMode}-${state.startedAt}-${winIdx}-${totals.join("-")}`;
-    if (state.winnerAnnouncedFor !== key) {
-      state.winnerAnnouncedFor = key;
-      autoSaveCurrentMatch();
-      $("winnerModal").classList.add("open"); feedback("win"); shake("win");
-    }
-  } else {
-    state.matchEnded = false;
-    $("winnerModal").classList.remove("open");
-  }
-
+    if (state.winnerAnnouncedFor !== key) { state.winnerAnnouncedFor = key; autoSaveCurrentMatch(); $("winnerModal").classList.add("open"); feedback("win"); shake("win"); }
+  } else { state.matchEnded = false; $("winnerModal").classList.remove("open"); }
   const anyAtOrAbove70 = totals.some(v => (Number(v) || 0) >= 70);
-  const showDamageGlow = anyAtOrAbove70 && !state.matchEnded && !hasWinner;
-  $("damageGlow")?.classList.toggle("active", showDamageGlow);
+  $("damageGlow")?.classList.toggle("active", anyAtOrAbove70 && !state.matchEnded && !hasWinner);
   save();
 }
 
 function resetMatchState(toastMsg) {
-  $("winnerModal").classList.remove("open");
-  $("damageGlow")?.classList.remove("active");
-  syncTimer(); feedback("tap");
-  autoSaveCurrentMatch();
+  $("winnerModal").classList.remove("open"); $("damageGlow")?.classList.remove("active");
+  syncTimer(); feedback("tap"); autoSaveCurrentMatch();
   const now = new Date(); lastTick = now.getTime();
   Object.assign(state, { startedAt: fmtTime(now), startedDate: fmtDate(now), activeElapsedMs: 0, timerPaused: false, winnerAnnouncedFor: "", matchEnded: false });
   if (isDouble()) state.soloPlays = []; else state.plays = [];
-  render();
-  showToast(toastMsg);
-}
-
-function resolveRemoteFileUrl(relPath, baseUrl) {
-  const cleanPath = String(relPath || "").replace(/^\.\//, "").replace(/^\/+/, "");
-  const cleanBase = /^https?:\/\//i.test(baseUrl || "")
-    ? (baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`)
-    : DEFAULT_REMOTE_BASE;
-  return new URL(cleanPath, cleanBase).href;
-}
-
-async function fetchArrayBufferResilient(url) {
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const buf = await res.arrayBuffer();
-    return { buf, contentType: res.headers.get("content-type") || "" };
-  } catch (fetchErr) {
-    return new Promise((resolve, reject) => {
-      try {
-        const xhr = new XMLHttpRequest();
-        xhr.open("GET", url, true); xhr.responseType = "arraybuffer";
-        xhr.onload = () => xhr.status >= 200 && xhr.status < 300 && xhr.response
-          ? resolve({ buf: xhr.response, contentType: xhr.getResponseHeader("content-type") || "" })
-          : reject(new Error(`HTTP ${xhr.status || 0}`));
-        xhr.onerror = () => reject(fetchErr || new Error("Network error"));
-        xhr.send();
-      } catch (xhrErr) { reject(xhrErr || fetchErr); }
-    });
-  }
-}
-
-async function openCacheSafe() {
-  if (!("caches" in window) || typeof caches.open !== "function") return null;
-  try { return await caches.open(CACHE_NAME); } catch { return null; }
-}
-
-function applyCachedMediaToDom(relPath, blob) {
-  if (!blob || !blob.size) return;
-  const oldUrl = blobUrlCache.get(relPath);
-  if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch {} }
-  const objectUrl = URL.createObjectURL(blob);
-  blobUrlCache.set(relPath, objectUrl);
-  const audioMap = { "./sounds/Added.wav": "audioAdd", "./sounds/Points.wav": "audioType", "./sounds/Delete.mp3": "audioDelete", "./sounds/game-rached-2065.wav": "audioWin" };
-  if (audioMap[relPath]) {
-    const el = $(audioMap[relPath]);
-    if (el) { el.src = objectUrl; try { el.load(); } catch {} }
-  } else if (relPath.endsWith(".ttf") || relPath.endsWith(".otf") || relPath.endsWith(".woff2")) {
-    if (typeof FontFace !== "undefined" && document.fonts) {
-      const face = new FontFace("Pricedown", `url(${objectUrl})`, { weight: "400 900", style: "normal" });
-      face.load().then(loaded => document.fonts.add(loaded)).catch(() => {});
-    }
-  }
-}
-
-async function ensureSoundsAndFontsDownloaded(baseUrl = DEFAULT_REMOTE_BASE, notifyIfDownloaded = false) {
-  const assetList = Array.isArray(remoteRelease?.assets) && remoteRelease.assets.length
-    ? [...new Set([...MEDIA_ASSET_FILES, ...remoteRelease.assets])]
-    : [...MEDIA_ASSET_FILES];
-  const cache = await openCacheSafe();
-  let downloadedCount = 0;
-
-  for (const relPath of assetList) {
-    let resolvedBlob = null;
-    if (cache) {
-      try {
-        const cachedRes = await cache.match(relPath) || await cache.match(new Request(relPath));
-        if (cachedRes && cachedRes.ok) resolvedBlob = await cachedRes.blob();
-      } catch {}
-    }
-    if (!resolvedBlob || !resolvedBlob.size) {
-      try {
-        const { buf, contentType } = await fetchArrayBufferResilient(relPath);
-        if (buf && buf.byteLength > 0) {
-          resolvedBlob = new Blob([buf], { type: contentType || "application/octet-stream" });
-          if (cache) await cache.put(new Request(relPath), new Response(resolvedBlob, { status: 200, headers: { "Content-Type": resolvedBlob.type } })).catch(() => {});
-        }
-      } catch {}
-    }
-    if (!resolvedBlob || !resolvedBlob.size) {
-      try {
-        const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
-        const { buf, contentType } = await fetchArrayBufferResilient(`${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`);
-        if (buf && buf.byteLength > 0) {
-          resolvedBlob = new Blob([buf], { type: contentType || "application/octet-stream" });
-          downloadedCount++;
-          if (cache) await cache.put(new Request(relPath), new Response(resolvedBlob, { status: 200, headers: { "Content-Type": resolvedBlob.type } })).catch(() => {});
-        }
-      } catch {}
-    }
-    if (resolvedBlob && resolvedBlob.size > 0) applyCachedMediaToDom(relPath, resolvedBlob);
-  }
-  if (notifyIfDownloaded && downloadedCount > 0) showToast(t().toastAssetsSynced(downloadedCount));
-  return downloadedCount;
-}
-
-async function fetchManifestData() {
-  let lastStatus = "Unreachable";
-  for (const baseUrl of VERSION_URLS) {
-    try {
-      const { buf } = await fetchArrayBufferResilient(`${baseUrl}${baseUrl.includes("?") ? "&" : "?"}t=${Date.now()}`);
-      return JSON.parse(new TextDecoder().decode(buf));
-    } catch (err) { lastStatus = err?.message || "Network error"; }
-  }
-  throw new Error(lastStatus);
-}
-
-function setUpdateProgressUI(pct, speedText, etaText) {
-  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-  $("updateProgressWrap").classList.add("active");
-  $("updateProgressFill").style.width = `${clamped}%`;
-  $("updatePercentLabel").textContent = `${clamped}%`;
-  $("updateSpeedLabel").textContent = t().speedLabel(speedText);
-  $("updateEtaLabel").textContent = t().etaLabel(etaText);
-}
-
-async function overwriteStoredIndexHtml(htmlText, baseUrl) {
-  let latestHtml = htmlText;
-  if (!latestHtml) {
-    const indexUrl = resolveRemoteFileUrl("./index.html", baseUrl);
-    const { buf } = await fetchArrayBufferResilient(`${indexUrl}${indexUrl.includes("?") ? "&" : "?"}t=${Date.now()}`);
-    latestHtml = new TextDecoder().decode(buf);
-  }
-  const lower = String(latestHtml || "").toLowerCase();
-  if (!latestHtml || (!lower.includes("<!doctype html") && !lower.includes("<html"))) throw new Error("./index.html -> Invalid HTML");
-  if (typeof window.writeLocalIndexFile === "function") { try { await window.writeLocalIndexFile(latestHtml); } catch {} }
-  const cache = await openCacheSafe();
-  if (cache) { try { await cache.put("./index.html", new Response(latestHtml, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } })); } catch {} }
-  return latestHtml;
-}
-
-async function applyRemoteContent(verLabel) {
-  if (isDownloadingUpdate) return;
-  const d = t();
-  isDownloadingUpdate = true;
-  feedback("tap"); save();
-  $("appUpdateModal").classList.remove("open");
-  $("postSplashUpdateModal").classList.remove("open");
-  $("syncContentBtn").style.display = "none";
-  $("checkUpdateBtn").disabled = true;
-  $("updateStatusText").textContent = d.updateDownloading;
-  setUpdateProgressUI(0, "0 KB/s", "--:--");
-
-  const manifestFiles = Array.isArray(remoteRelease?.files) && remoteRelease.files.length ? remoteRelease.files : RELEASE_MANIFEST.files;
-  const filesToFetch = [...new Set(["./index.html", ...MEDIA_ASSET_FILES, ...OPTIONAL_EXTRA_FILES, ...manifestFiles])];
-  const baseUrl = remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE;
-  const cache = await openCacheSafe();
-  const startTime = performance.now();
-  let totalBytesDownloaded = 0, downloadedIndexHtmlText = "";
-  const items = [];
-
-  try {
-    for (let i = 0; i < filesToFetch.length; i++) {
-      const relPath = filesToFetch[i];
-      const isRequiredIndex = relPath === "./index.html" || relPath.endsWith("/index.html");
-      const remoteUrl = resolveRemoteFileUrl(relPath, baseUrl);
-      try {
-        const { buf, contentType } = await fetchArrayBufferResilient(`${remoteUrl}${remoteUrl.includes("?") ? "&" : "?"}_=${Date.now()}`);
-        if (!buf || !buf.byteLength) throw new Error(`${relPath} -> Empty file`);
-        if (isRequiredIndex || relPath.endsWith(".html")) {
-          const text = new TextDecoder().decode(buf);
-          const lower = text.toLowerCase();
-          if (!lower.includes("<!doctype html") && !lower.includes("<html")) throw new Error(`${relPath} -> Invalid HTML`);
-          if (isRequiredIndex) downloadedIndexHtmlText = text;
-        }
-        totalBytesDownloaded += buf.byteLength;
-        items.push({ relPath, buf, contentType });
-      } catch (fileErr) { if (isRequiredIndex) throw fileErr; }
-
-      const elapsedSec = Math.max(0.05, (performance.now() - startTime) / 1000);
-      const speedBps = totalBytesDownloaded / elapsedSec;
-      const avgBytesPerFile = totalBytesDownloaded / Math.max(1, items.length);
-      const etaSec = speedBps > 0 ? ((filesToFetch.length - (i + 1)) * avgBytesPerFile) / speedBps : 0;
-      setUpdateProgressUI(((i + 1) / filesToFetch.length) * 100, fmtSpeed(speedBps), fmtEta(etaSec));
-    }
-
-    $("updateStatusText").textContent = d.updateApplying;
-    setUpdateProgressUI(100, fmtSpeed(totalBytesDownloaded / Math.max(0.05, (performance.now() - startTime) / 1000)), "00:00");
-
-    if (cache) {
-      try {
-        const existingKeys = await caches.keys();
-        for (const key of existingKeys) { if (key !== CACHE_NAME) await caches.delete(key).catch(() => {}); }
-        for (const item of items) {
-          const headers = new Headers();
-          if (item.contentType) headers.set("Content-Type", item.contentType);
-          await cache.put(new Request(item.relPath), new Response(item.buf, { status: 200, headers }));
-          if (MEDIA_ASSET_FILES.includes(item.relPath)) applyCachedMediaToDom(item.relPath, new Blob([item.buf], { type: item.contentType || "application/octet-stream" }));
-        }
-      } catch {}
-    }
-
-    await overwriteStoredIndexHtml(downloadedIndexHtmlText, baseUrl);
-    const appliedCode = Number(remoteRelease?.versionCode) || APP_VERSION_CODE;
-    try { localStorage.setItem(APPLIED_UPDATE_KEY, String(appliedCode)); } catch {}
-    forcedUpdate = false;
-
-    if (navigator.serviceWorker && /^https?:$/i.test(location.protocol)) {
-      const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
-      if (reg?.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
-      if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: "SKIP_WAITING" });
-    }
-
-    showToast(d.toastSynced(verLabel || remoteRelease?.versionName || APP_VERSION_NAME));
-    setTimeout(() => {
-      if (location.protocol === "https:") {
-        const nextUrl = new URL(location.href);
-        nextUrl.searchParams.set("v", String(appliedCode));
-        location.replace(nextUrl.toString());
-      } else location.reload();
-    }, 550);
-  } catch (err) {
-    const reason = err?.message || "Error";
-    isDownloadingUpdate = false;
-    $("checkUpdateBtn").disabled = false;
-    $("updateProgressWrap").classList.remove("active");
-    $("updateStatusText").textContent = `${d.toastSyncErr}: ${reason}`;
-    if (remoteRelease) $("syncContentBtn").style.display = "flex";
-    showToast(`${d.toastSyncErr}: ${reason}`);
-  }
-}
-
-async function checkUpdate(silent = false) {
-  if (isDownloadingUpdate) return;
-  const d = t();
-  if (!silent) { feedback("tap"); $("updateStatusText").textContent = d.updateChecking; }
-  try {
-    const data = await fetchManifestData();
-    remoteRelease = data;
-    await ensureSoundsAndFontsDownloaded(data.baseUrl || DEFAULT_REMOTE_BASE, !silent);
-    const code = Number(data.versionCode) || 0;
-    const ver = data.versionName || `v${code}`;
-    const appliedCode = Number(localStorage.getItem(APPLIED_UPDATE_KEY) || "0");
-    const gap = code - Math.max(APP_VERSION_CODE, appliedCode);
-    const notes = typeof data.notes === "string" ? data.notes : (data.notes?.[state.lang] || data.notes?.en || "");
-
-    if (gap > 0) {
-      $("updateBadge").textContent = ver; $("updateBadge").classList.remove("ok");
-      $("updateStatusText").innerHTML = d.updateAvail(ver, notes);
-      $("syncContentBtn").style.display = "flex";
-      forcedUpdate = gap >= 5;
-      $("updateModalBadge").textContent = forcedUpdate ? d.forceBadge : d.whatsNew;
-      $("updateModalTitle").innerHTML = forcedUpdate ? d.forceT(ver) : d.updateModalT(ver);
-      $("updateModalNotes").textContent = forcedUpdate ? d.forceNotes(gap, notes) : (notes || d.notesList.join("\n"));
-      $("updateModalLaterBtn").style.display = forcedUpdate ? "none" : "flex";
-      if (!silent) { $("appUpdateModal").classList.add("open"); showToast(d.toastNewVer(ver)); }
-    } else {
-      forcedUpdate = false; $("appUpdateModal").classList.remove("open");
-      $("updateBadge").textContent = APP_VERSION_NAME; $("updateBadge").classList.add("ok");
-      $("updateStatusText").textContent = d.updateOk(APP_VERSION_NAME);
-      $("syncContentBtn").style.display = "none";
-      if (!silent) showToast(d.toastUpToDate);
-    }
-  } catch (err) {
-    if (!silent) $("updateStatusText").textContent = `${d.updateFail} (${err?.message || "Error"})`;
-  }
+  render(); showToast(toastMsg);
 }
 
 document.addEventListener("pointerdown", unlockAudioOnGesture, { once: true, passive: true });
 $("splashScreen")?.addEventListener("click", dismissSplashScreen);
 $("postSplashCloseBtn")?.addEventListener("click", () => { feedback("tap"); closePostSplashModal(); });
 $("postSplashContinueBtn")?.addEventListener("click", () => { feedback("tap"); closePostSplashModal(); });
-
-document.querySelectorAll("[data-close]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (btn.dataset.close === "postSplashUpdateModal") closePostSplashModal();
-    else if (btn.dataset.close === "confirmRowModal") closeConfirmRowModal();
-    else $(btn.dataset.close)?.classList.remove("open");
-  });
-});
-
-document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-  backdrop.addEventListener("click", e => {
-    if (e.target !== backdrop) return;
-    if (backdrop.id === "appUpdateModal" && forcedUpdate) return;
-    if (backdrop.id === "postSplashUpdateModal") closePostSplashModal();
-    else if (backdrop.id === "confirmRowModal") closeConfirmRowModal();
-    else backdrop.classList.remove("open");
-  });
-});
-
+document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => {
+  if (btn.dataset.close === "postSplashUpdateModal") closePostSplashModal();
+  else if (btn.dataset.close === "confirmRowModal") closeConfirmRowModal();
+  else $(btn.dataset.close)?.classList.remove("open");
+}));
 $("undoBtn").addEventListener("click", undoLastPlay);
 $("newMatchBtn").addEventListener("click", () => resetMatchState(t().toastSaved));
 $("resetTopBtn").addEventListener("click", () => resetMatchState(t().toastSaved));
 $("winnerRematchBtn").addEventListener("click", () => resetMatchState(t().toastRematch));
-$("clearHistoryBtn").addEventListener("click", () => { feedback("tap"); state.history = []; openHistoryId = null; save(); renderHistory(); showToast(t().toastCleared); });
-
-$("copySummaryBtn").addEventListener("click", () => {
-  feedback("tap");
-  const names = getNames(), totals = computeTotals(getPlays(), isDouble() ? 4 : 2);
-  copyText(`${names.map((n, i) => `${n} ${totals[i]}`).join(" | ")} (${fmtDur(state.activeElapsedMs)})`);
-  showToast(t().toastCopied);
-});
-
-$("importJsonBtn").addEventListener("click", () => { feedback("tap"); $("importJsonFile").click(); });
-$("importJsonFile").addEventListener("change", e => {
-  const file = e.target.files?.[0]; e.target.value = "";
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const parsed = JSON.parse(String(reader.result || "{}"));
-      if (!parsed || typeof parsed !== "object") throw new Error();
-      Object.assign(state, normalizeState(parsed, state));
-      save(); applyLang(); setTheme(state.theme); render();
-      showToast(t().toastImported);
-    } catch { showToast(t().toastImportErr); }
-  };
-  reader.readAsText(file);
-});
-
-$("exportJsonBtn").addEventListener("click", () => {
-  feedback("tap");
-  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
-  const a = document.createElement("a"); a.href = url; a.download = `km-domino-${new Date().toISOString().slice(0, 10)}.json`; a.click();
-  URL.revokeObjectURL(url); showToast(t().toastExported);
-});
-
+$("clearHistoryBtn").addEventListener("click", () => { state.history = []; openHistoryId = null; save(); renderHistory(); showToast(t().toastCleared); });
 $("quickChipsInput").addEventListener("change", e => {
   const nums = e.target.value.split(/[\s,;]+/).map(x => parseInt(x, 10)).filter(n => Number.isFinite(n) && n > 0 && n <= 9999);
   if (nums.length >= 4) { state.quickChips = nums.slice(0, 4); renderQuickChips(); save(); feedback("tap"); showToast(t().toastChips); }
-  else e.target.value = state.quickChips.join(", ");
 });
-
-$("volumeSlider").addEventListener("input", e => {
-  state.soundVolume = Math.max(0, Math.min(300, parseInt(e.target.value, 10) || 0));
-  $("volumeValueLabel").textContent = `${state.soundVolume}%`;
-  save();
-});
-$("volumeSlider").addEventListener("change", () => {
-  unlockAudioOnGesture();
-  if (!state.soundEnabled) { state.soundEnabled = true; applyToggles(); }
-  save(); playSound("add");
-});
-
+$("volumeSlider").addEventListener("input", e => { state.soundVolume = Math.max(0, Math.min(300, parseInt(e.target.value, 10) || 0)); $("volumeValueLabel").textContent = `${state.soundVolume}%`; save(); });
 $("langSelect").addEventListener("change", e => { state.lang = e.target.value; applyLang(); setTheme(state.theme); render(); feedback("tap"); });
-$("themeBtn").addEventListener("click", () => {
-  const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
-  setTheme(next); feedback("tap");
-  showToast(t()[{ crimson: "tCrimson", green: "tGreen", gta6: "tGta6", light: "tLight" }[next]]);
-});
+$("themeBtn").addEventListener("click", () => { const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length]; setTheme(next); feedback("tap"); });
 $("themeSelect").addEventListener("change", e => { setTheme(e.target.value); feedback("tap"); });
-$("scoreTagModeSelect").addEventListener("change", e => { state.scoreTagMode = e.target.value; save(); render(); feedback("tap"); showToast(t().toastTagMode(state.scoreTagMode)); });
+$("scoreTagModeSelect").addEventListener("change", e => { state.scoreTagMode = e.target.value; save(); render(); feedback("tap"); });
 $("targetInput").addEventListener("change", e => { state.target = Math.max(10, parseInt(e.target.value, 10) || 100); state.winnerAnnouncedFor = ""; state.matchEnded = false; render(); });
-$("checkUpdateBtn").addEventListener("click", () => checkUpdate(false));
-$("syncContentBtn").addEventListener("click", () => applyRemoteContent(remoteRelease?.versionName));
-$("updateModalSyncBtn").addEventListener("click", () => applyRemoteContent(remoteRelease?.versionName));
-$("updateModalLaterBtn").addEventListener("click", () => { if (!forcedUpdate) $("appUpdateModal").classList.remove("open"); });
-
 bindToggle("bgToggleBtn", "bgEnabled", "Theme background ON", "Domino stones ON");
 bindToggle("animToggleBtn", "animEnabled", "Animations ON", "Animations OFF");
 bindToggle("soundToggleBtn", "soundEnabled", "Sound ON", "Sound OFF", "add");
 bindToggle("hapticToggleBtn", "hapticEnabled", "Haptic ON", "Haptic OFF");
-
 document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
   feedback("tap");
   document.querySelectorAll(".nav-btn, .page").forEach(el => el.classList.remove("active"));
-  btn.classList.add("active");
-  $(`page-${btn.dataset.target}`)?.classList.add("active");
+  btn.classList.add("active"); $(`page-${btn.dataset.target}`)?.classList.add("active");
 }));
 
-let lastKnownOnlineState = null;
-
-async function verifyRealConnectivity() {
-  if (navigator.onLine === false) return false;
-  for (const probeBase of VERSION_URLS) {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3500);
-      const res = await fetch(`${probeBase}${probeBase.includes("?") ? "&" : "?"}ping=${Date.now()}`, { method: "GET", cache: "no-store", signal: controller.signal });
-      clearTimeout(timeoutId);
-      if (res && res.ok) return true;
-    } catch {}
-  }
-  return false;
-}
-
-async function notifyConnectionMode(announceIfUnchanged = false) {
-  const isOnline = await verifyRealConnectivity();
-  if (!announceIfUnchanged && lastKnownOnlineState === isOnline) return;
-  lastKnownOnlineState = isOnline;
-  showToast(isOnline ? t().modeOnline : t().modeOffline);
-}
-
-window.addEventListener("online", () => notifyConnectionMode(false));
-window.addEventListener("offline", () => { lastKnownOnlineState = false; showToast(t().modeOffline); });
-
-if ("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)) {
-  let swReloaded = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (swReloaded || isDownloadingUpdate) return;
-    swReloaded = true; location.reload();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
-  navigator.serviceWorker.register(`./sw.js?v=${encodeURIComponent(APP_VERSION_NAME)}`, { updateViaCache: "none" })
-    .then(reg => { if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); reg.update().catch(() => {}); })
-    .catch(() => {});
 }
 
 setInterval(syncTimer, 1000);
@@ -3148,10 +2174,7 @@ applyLang();
 setTheme(state.theme);
 render();
 startSplashDominoAnimation();
-setTimeout(dismissSplashScreen, 3600);
-notifyConnectionMode(true);
-ensureSoundsAndFontsDownloaded(DEFAULT_REMOTE_BASE, false);
-checkUpdate(true);
+setTimeout(dismissSplashScreen, 1200);
 </script>
 </body>
 </html>
