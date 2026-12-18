@@ -1,1 +1,11 @@
-.
+{
+  "wreathPrimary": "./themes/weet.png",
+  "wreathFallbacks": [
+    "./Themes/weet.png"
+  ],
+  "pathFallbacks": {
+    "./themes/weet.png": [
+      "./Themes/weet.png"
+    ]
+  }
+}
