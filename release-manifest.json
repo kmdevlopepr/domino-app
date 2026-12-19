@@ -2,26 +2,34 @@
   "versionCode": 53,
   "versionName": "v5.3",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
-  "notes": {
-    "en": "Splash logo integration, updated v5.3 cache handling, and offline fallback improvements.",
-    "ar": "إضافة الشعار إلى شاشة البداية، وتحديث التخزين المؤقت للإصدار v5.3، وتحسين العمل دون إنترنت.",
-    "fr": "Intégration du logo sur l'écran de démarrage, cache v5.3 mis à jour et repli hors ligne amélioré."
-  },
+  "files": [
+    "./fonts/pricedown.ttf",
+    "./themes/logo_title.png",
+    "./themes/weet1.png",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav"
+  ],
+  "optionalExtraFiles": [
+    "./themes/weet.png",
+    "./asset-fallbacks.json"
+  ],
   "whatsNew": {
     "en": [
-      "Added logo_title.png to the splash screen and removed the splash text title.",
-      "Updated Service Worker cache namespace to km-domino-v5.3.",
-      "Kept network-first checks for version, manifest, and fallback JSON files."
+      "Updated KM STUDIO — DominoPulse to v5.3.",
+      "Numbers-only Pricedown typography with clean UI fonts.",
+      "Hardened updater with timeouts, fallback chains, and blob sync."
     ],
     "ar": [
-      "إضافة logo_title.png إلى شاشة البداية وإزالة النص.",
-      "تحديث اسم كاش Service Worker إلى km-domino-v5.3.",
-      "الإبقاء على الجلب المباشر لملفات JSON الخاصة بالإصدار والبدائل."
+      "تحديث KM STUDIO — DominoPulse إلى الإصدار v5.3.",
+      "خط Pricedown للأرقام فقط مع خطوط واجهة واضحة.",
+      "تطوير نظام التحديث مع مهلات زمنية ومسارات بديلة ومزامنة Blob."
     ],
     "fr": [
-      "Ajout de logo_title.png sur l'écran de démarrage et suppression du texte.",
-      "Mise à jour du cache Service Worker vers km-domino-v5.3.",
-      "Conservation du mode réseau d'abord pour les fichiers JSON."
+      "Mise à jour de KM STUDIO — DominoPulse vers v5.3.",
+      "Typographie Pricedown pour les chiffres avec polices UI propres.",
+      "Mise à jour renforcée avec délais, repli de fichiers et synchronisation Blob."
     ]
   }
 }
