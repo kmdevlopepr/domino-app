@@ -1,6 +1,6 @@
 {
-  "versionCode": 52,
-  "versionName": "v5.2",
+  "versionCode": 53,
+  "versionName": "v5.3",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
     "./index.html",
