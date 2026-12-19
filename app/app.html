@@ -1096,14 +1096,43 @@ const $ = id => document.getElementById(id);
 const openModal = id => $(id)?.classList.add("open");
 const closeModal = id => $(id)?.classList.remove("open");
 
+function normalizeRelPath(relPath) {
+  const clean = String(relPath || "").trim().replace(/^\.\//, "").replace(/^\/+/, "");
+  return clean ? `./${clean}` : "";
+}
+
+function buildRemoteUrl(baseUrl, relPath, force, idx, attempt) {
+  const cleanBase = String(baseUrl || DEFAULT_REMOTE_BASE).replace(/\/+$/, "") + "/";
+  const cleanRel = String(relPath || "").replace(/^\.\//, "").replace(/^\/+/, "");
+  const url = new URL(cleanRel, cleanBase);
+  if (force && location.protocol !== "file:") {
+    url.searchParams.set("_force", `${Date.now()}_${idx}_${attempt}`);
+  }
+  return url.toString();
+}
+
+async function fetchWithTimeout(url, opts = {}, timeoutMs = 15000) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    return await fetch(url, {
+      ...opts,
+      cache: location.protocol === "file:" ? "default" : "no-store",
+      signal: controller ? controller.signal : undefined
+    });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 async function loadPreDownloadJsonConfigs() {
   const isFile = location.protocol === "file:";
   const bust = isFile ? "" : `?t=${Date.now()}`;
   const opts = isFile ? undefined : { cache: "no-store" };
   try {
     const [mRes, fRes] = await Promise.all([
-      fetch(`./release-manifest.json${bust}`, opts).catch(() => null),
-      fetch(`./asset-fallbacks.json${bust}`, opts).catch(() => null)
+      fetchWithTimeout(`./release-manifest.json${bust}`, opts, 8000).catch(() => null),
+      fetchWithTimeout(`./asset-fallbacks.json${bust}`, opts, 8000).catch(() => null)
     ]);
     if (mRes?.ok) releaseManifest = await mRes.json();
     if (fRes?.ok) {
@@ -1151,7 +1180,7 @@ function bindImageFallbackChain(img, candidates) {
       const nextIdx = Number(img.dataset.fbIdx || 0) + 1;
       if (nextIdx < arr.length) {
         img.dataset.fbIdx = String(nextIdx);
-        const nextSrc = blobUrlCache.get(arr[nextIdx]) || arr[nextIdx];
+        const nextSrc = blobUrlCache.get(normalizeRelPath(arr[nextIdx])) || arr[nextIdx];
         img.src = nextSrc;
       } else {
         img.classList.add("is-missing");
@@ -1564,7 +1593,7 @@ function applyLang() {
   const list = remoteRelease?.whatsNew?.[state.lang] || releaseManifest?.whatsNew?.[state.lang] || releaseManifest?.whatsNew?.en || [
     "Updated KM STUDIO — DominoPulse to v5.3.",
     "Numbers-only Pricedown typography with clean UI fonts.",
-    "Added image fallback & missing-asset hiding for logos and wreaths."
+    "Hardened updater with timeouts, fallback chains, and blob sync."
   ];
   $("whatsNewList").innerHTML = list.map(item => `<li>${esc(item)}</li>`).join("");
   renderQuickChips();
@@ -1572,33 +1601,84 @@ function applyLang() {
 }
 
 async function fetchWithFallbacks(baseUrl, relPath, force, idx, onFileProgress) {
-  const cleanRel = relPath.replace(/^\.\//, "");
-  const candidates = [cleanRel, ...getAssetFallbacksFor(relPath).map(p => p.replace(/^\.\//, ""))];
+  const normPath = normalizeRelPath(relPath);
+  const candidates = [
+    normPath,
+    ...getAssetFallbacksFor(normPath).map(normalizeRelPath),
+    ...getAssetFallbacksFor(relPath).map(normalizeRelPath)
+  ].filter(Boolean);
+  const uniqueCandidates = [...new Set(candidates)];
+
   let lastErr = null;
-  for (let c = 0; c < candidates.length; c++) {
-    const candidate = candidates[c];
-    const bust = force && location.protocol !== "file:" ? `${candidate.includes("?") ? "&" : "?"}_force=${Date.now()}_${idx}_${c}` : "";
+  for (let c = 0; c < uniqueCandidates.length; c++) {
+    const candidate = uniqueCandidates[c];
+    const remoteUrl = buildRemoteUrl(baseUrl, candidate, force, idx, c);
     try {
-      const res = await fetch(`${baseUrl}${candidate}${bust}`, location.protocol === "file:" ? undefined : { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const totalBytes = Number(res.headers.get("content-length") || 0) || 0;
-      if (!res.body?.getReader) {
-        const blob = await res.blob();
-        onFileProgress(blob.size || totalBytes, totalBytes || blob.size, blob.size || totalBytes);
-        return blob;
+      const res = await fetchWithTimeout(remoteUrl, {}, 15000);
+      if (!res || !res.ok) throw new Error(`HTTP ${res ? res.status : 0}`);
+
+      const contentType = res.headers.get("content-type") || "application/octet-stream";
+      if (candidate.endsWith(".json") && contentType.includes("text/html")) {
+        throw new Error("Received HTML instead of JSON");
       }
-      const reader = res.body.getReader(), chunks = [];
+
+      const headerLen = Number(res.headers.get("content-length") || 0);
+      const totalBytes = Number.isFinite(headerLen) && headerLen > 0 ? headerLen : 0;
+
+      if (!res.body || typeof res.body.getReader !== "function") {
+        const blob = await res.blob();
+        const size = blob.size || totalBytes;
+        onFileProgress(size, totalBytes || size, size);
+        return { blob, resolvedPath: candidate };
+      }
+
+      const reader = res.body.getReader();
+      const chunks = [];
       let loaded = 0;
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
-        chunks.push(value); loaded += value.byteLength;
-        onFileProgress(loaded, totalBytes, value.byteLength);
+        if (value && value.byteLength) {
+          chunks.push(value);
+          loaded += value.byteLength;
+          onFileProgress(loaded, totalBytes, value.byteLength);
+        }
       }
-      return new Blob(chunks, { type: res.headers.get("content-type") || "application/octet-stream" });
-    } catch (err) { lastErr = err; }
+      const blob = new Blob(chunks, { type: contentType });
+      if (loaded === 0) onFileProgress(0, totalBytes, 0);
+      return { blob, resolvedPath: candidate };
+    } catch (err) {
+      lastErr = err;
+    }
   }
   throw lastErr || new Error(`Failed to fetch ${relPath}`);
+}
+
+function syncDownloadedMediaBlob(relPath, blob) {
+  const normPath = normalizeRelPath(relPath);
+  if (!normPath || !blob || !blob.size) return;
+
+  const prevUrl = blobUrlCache.get(normPath);
+  const nextUrl = URL.createObjectURL(blob);
+  blobUrlCache.set(normPath, nextUrl);
+  if (prevUrl && prevUrl.startsWith("blob:")) {
+    setTimeout(() => { try { URL.revokeObjectURL(prevUrl); } catch {} }, 1500);
+  }
+
+  Object.entries(AUDIO_SOURCES).forEach(([key, src]) => {
+    if (normalizeRelPath(src) === normPath) {
+      const el = getAudioElement(key);
+      if (el && !mediaGains[key]) {
+        el.src = nextUrl;
+        el.load();
+      }
+    }
+  });
+
+  if (normPath.includes("logo_title")) syncLogoBlobSources();
+  if (normPath.includes("weet")) {
+    getNames().forEach((_, i) => bindWreathImageFallbacks(i));
+  }
 }
 
 async function runUpdateDownload(options = {}) {
@@ -1606,77 +1686,108 @@ async function runUpdateDownload(options = {}) {
   await loadPreDownloadJsonConfigs();
   const force = Boolean(options.force);
   isDownloadingUpdate = true;
-  const d = t(), manifest = remoteRelease || releaseManifest || {};
-  const files = Array.isArray(manifest.files) && manifest.files.length ? [...manifest.files, ...(manifest.optionalExtraFiles || [])] : [];
+
+  const d = t();
+  const manifest = remoteRelease || releaseManifest || {};
+  const requiredFiles = Array.isArray(manifest.files) ? manifest.files.map(normalizeRelPath).filter(Boolean) : [];
+  const optionalFiles = Array.isArray(manifest.optionalExtraFiles) ? manifest.optionalExtraFiles.map(normalizeRelPath).filter(Boolean) : [];
+  const entries = [
+    ...requiredFiles.map(path => ({ path, optional: false })),
+    ...optionalFiles.filter(p => !requiredFiles.includes(p)).map(path => ({ path, optional: true }))
+  ];
   const baseUrl = manifest.baseUrl || DEFAULT_REMOTE_BASE;
+
+  if (!entries.length) {
+    isDownloadingUpdate = false;
+    showToast(d.toastSyncErr);
+    $("updateStatusText").textContent = d.updateFail;
+    return;
+  }
 
   $("updateProgressWrap").classList.add("active");
   $("syncContentBtn").disabled = $("checkUpdateBtn").disabled = $("forceRedownloadBtn").disabled = true;
-  $("updateProgressFill").style.width = "0%"; $("updatePercentLabel").textContent = "0%";
-  $("updateSpeedLabel").textContent = d.speedLabel("0 KB/s"); $("updateEtaLabel").textContent = d.etaLabel("--:--");
+  $("updateProgressFill").style.width = "0%";
+  $("updatePercentLabel").textContent = "0%";
+  $("updateSpeedLabel").textContent = d.speedLabel("0 KB/s");
+  $("updateEtaLabel").textContent = d.etaLabel("--:--");
 
   const startMs = Date.now();
-  let totalBytesDownloaded = 0, completedFiles = 0;
-  const failedFiles = [];
+  let totalBytesDownloaded = 0;
+  let completedRequired = 0;
+  const failedRequired = [];
 
   try {
-    if (force) {
-      if ("caches" in window) await caches.delete(CACHE_NAME).catch(() => {});
-      blobUrlCache.forEach(url => { try { URL.revokeObjectURL(url); } catch {} });
-      blobUrlCache.clear();
+    if (force && "caches" in window) {
+      await caches.delete(CACHE_NAME).catch(() => {});
     }
-    const cache = "caches" in window && location.protocol !== "file:" ? await caches.open(CACHE_NAME).catch(() => null) : null;
+    const cache = ("caches" in window && location.protocol !== "file:")
+      ? await caches.open(CACHE_NAME).catch(() => null)
+      : null;
 
-    for (let i = 0; i < files.length; i++) {
-      const relPath = files[i], fileName = getFileBaseName(relPath);
+    for (let i = 0; i < entries.length; i++) {
+      const { path: relPath, optional } = entries[i];
+      const fileName = getFileBaseName(relPath);
       let fileLoadedSoFar = 0;
+
       $("updateCurrentFileName").textContent = fileName;
       $("updateCurrentFileSize").textContent = fmtFileMbPair(0, 0);
-      $("updateStatusText").innerHTML = `${esc(d.updateDownloadingPrefix)} <strong>${esc(fileName)}</strong> (${i + 1}/${files.length})`;
+      $("updateStatusText").innerHTML = `${esc(d.updateDownloadingPrefix)} <strong>${esc(fileName)}</strong> (${i + 1}/${entries.length})`;
 
       try {
-        const blob = await fetchWithFallbacks(baseUrl, relPath, force, i, (fileLoaded, fileTotal, chunkBytes) => {
-          fileLoadedSoFar = fileLoaded; totalBytesDownloaded += chunkBytes;
-          const elapsedSec = Math.max(0.15, (Date.now() - startMs) / 1000);
+        const { blob } = await fetchWithFallbacks(baseUrl, relPath, force, i, (fileLoaded, fileTotal, chunkBytes) => {
+          fileLoadedSoFar = fileLoaded;
+          totalBytesDownloaded += chunkBytes;
+          const elapsedSec = Math.max(0.2, (Date.now() - startMs) / 1000);
           const speed = totalBytesDownloaded / elapsedSec;
           const fileRatio = fileTotal > 0 ? Math.min(1, fileLoaded / fileTotal) : 0.5;
-          const overallPct = Math.min(99, Math.round(((i + fileRatio) / Math.max(1, files.length)) * 100));
-          const etaSec = speed > 0 ? (Math.max(0, files.length - (i + fileRatio)) * (totalBytesDownloaded / Math.max(0.25, i + fileRatio))) / speed : -1;
+          const overallPct = Math.min(99, Math.round(((i + fileRatio) / entries.length) * 100));
+          const avgPerFile = totalBytesDownloaded / Math.max(0.25, i + fileRatio);
+          const etaSec = speed > 0 ? (Math.max(0, entries.length - (i + fileRatio)) * avgPerFile) / speed : -1;
+
           $("updateCurrentFileSize").textContent = fmtFileMbPair(fileLoaded, fileTotal);
           $("updateProgressFill").style.width = `${overallPct}%`;
           $("updatePercentLabel").textContent = `${overallPct}%`;
           $("updateSpeedLabel").textContent = d.speedLabel(fmtSpeed(speed));
           $("updateEtaLabel").textContent = d.etaLabel(fmtEta(etaSec));
         });
-        if (cache) await cache.put(relPath, new Response(blob, { status: 200, headers: { "Content-Type": blob.type || "application/octet-stream" } })).catch(() => {});
-        if (relPath.startsWith("./sounds/") || relPath.includes("weet") || relPath.includes("logo_title")) {
-          blobUrlCache.set(relPath, URL.createObjectURL(blob));
-          syncLogoBlobSources();
+
+        if (cache) {
+          const responseInit = { status: 200, headers: { "Content-Type": blob.type || "application/octet-stream" } };
+          await cache.put(relPath, new Response(blob, responseInit)).catch(() => {});
         }
-        completedFiles++;
+        syncDownloadedMediaBlob(relPath, blob);
+        if (!optional) completedRequired++;
       } catch {
-        failedFiles.push(fileName);
         totalBytesDownloaded += fileLoadedSoFar;
+        if (!optional) failedRequired.push(fileName);
       }
     }
 
-    $("updateProgressFill").style.width = "100%"; $("updatePercentLabel").textContent = "100%";
-    if (!failedFiles.length) {
+    $("updateProgressFill").style.width = "100%";
+    $("updatePercentLabel").textContent = "100%";
+
+    if (!failedRequired.length) {
       const verLabel = manifest.versionName || APP_VERSION_NAME;
-      showToast(force ? d.toastForceSynced(completedFiles) : d.toastSynced(verLabel));
-      $("updateBadge").textContent = verLabel; $("updateBadge").classList.add("ok");
+      showToast(force ? d.toastForceSynced(completedRequired) : d.toastSynced(verLabel));
+      $("updateBadge").textContent = verLabel;
+      $("updateBadge").classList.add("ok");
       $("updateStatusText").textContent = d.updateOk(verLabel);
-      feedback("add"); render();
+      feedback("add");
+      render();
     } else {
-      const msg = `Completed ${completedFiles}/${files.length}. Failed: ${failedFiles.join(", ")}`;
-      $("updateStatusText").textContent = msg; showToast(msg);
+      const msg = `Completed ${completedRequired}/${requiredFiles.length}. Failed: ${failedRequired.join(", ")}`;
+      $("updateStatusText").textContent = msg;
+      showToast(msg);
     }
   } catch {
-    showToast(d.toastSyncErr); $("updateStatusText").textContent = d.updateFail;
+    showToast(d.toastSyncErr);
+    $("updateStatusText").textContent = d.updateFail;
   } finally {
     isDownloadingUpdate = false;
     $("syncContentBtn").disabled = $("checkUpdateBtn").disabled = $("forceRedownloadBtn").disabled = false;
-    if (completedFiles === 0) setTimeout(() => $("updateProgressWrap").classList.remove("active"), 1800);
+    if (completedRequired === 0) {
+      setTimeout(() => $("updateProgressWrap").classList.remove("active"), 1800);
+    }
   }
 }
 
@@ -1685,7 +1796,7 @@ async function checkRemoteUpdate(showFeedback = true) {
   $("updateStatusText").textContent = d.updateChecking;
   for (const url of VERSION_URLS) {
     try {
-      const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetchWithTimeout(`${url}?t=${Date.now()}`, {}, 10000);
       if (!res.ok) continue;
       const data = await res.json();
       if (!data || typeof data !== "object") continue;
