@@ -1,11 +1,38 @@
 {
-  "wreathPrimary": "./themes/weet.png",
+  "wreathPrimary": "./themes/weet1.png",
   "wreathFallbacks": [
-    "./Themes/weet.png"
+    "./Themes/weet1.png",
+    "./weet1.png",
+    "./themes/weet.png"
   ],
   "pathFallbacks": {
-    "./themes/weet.png": [
-      "./Themes/weet.png"
+    "./themes/weet1.png": [
+      "./Themes/weet1.png",
+      "./weet1.png",
+      "./themes/weet.png"
+    ],
+    "./themes/logo_title.png": [
+      "./Themes/logo_title.png",
+      "./logo_title.png"
+    ],
+    "./fonts/pricedown.ttf": [
+      "./Fonts/pricedown.ttf",
+      "./pricedown.ttf"
+    ],
+    "./sounds/Added.wav": [
+      "./Sounds/Added.wav",
+      "./added.wav"
+    ],
+    "./sounds/Points.wav": [
+      "./Sounds/Points.wav",
+      "./points.wav"
+    ],
+    "./sounds/Delete.mp3": [
+      "./Sounds/Delete.mp3",
+      "./delete.mp3"
+    ],
+    "./sounds/game-rached-2065.wav": [
+      "./Sounds/game-rached-2065.wav"
     ]
   }
 }
