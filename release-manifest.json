@@ -3,6 +3,10 @@
   "versionName": "v5.3",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "files": [
+    "./index.html",
+    "./sw.js",
+    "./release-manifest.json",
+    "./asset-fallbacks.json",
     "./fonts/pricedown.ttf",
     "./themes/logo_title.png",
     "./themes/weet1.png",
@@ -11,10 +15,12 @@
     "./sounds/Delete.mp3",
     "./sounds/game-rached-2065.wav"
   ],
-  "optionalExtraFiles": [
-    "./themes/weet.png",
-    "./asset-fallbacks.json"
-  ],
+  "optionalExtraFiles": [],
+  "notes": {
+    "en": "Cache v5.3, MIME normalization, broken-image collapse, and cache hydration.",
+    "ar": "كاش v5.3، ضبط أنواع الملفات، إخفاء الصور المفقودة، واسترجاع الكاش.",
+    "fr": "Cache v5.3, types MIME, masquage des images cassées et hydratation."
+  },
   "whatsNew": {
     "en": [
       "Updated KM STUDIO — DominoPulse to v5.3.",
@@ -22,14 +28,14 @@
       "Hardened updater with timeouts, fallback chains, and blob sync."
     ],
     "ar": [
-      "تحديث KM STUDIO — DominoPulse إلى الإصدار v5.3.",
+      "تحديث KM STUDIO — DominoPulse إلى v5.3.",
       "خط Pricedown للأرقام فقط مع خطوط واجهة واضحة.",
-      "تطوير نظام التحديث مع مهلات زمنية ومسارات بديلة ومزامنة Blob."
+      "تحديث أقوى مع مهلات زمنية ومسارات بديلة ومزامنة Blob."
     ],
     "fr": [
       "Mise à jour de KM STUDIO — DominoPulse vers v5.3.",
-      "Typographie Pricedown pour les chiffres avec polices UI propres.",
-      "Mise à jour renforcée avec délais, repli de fichiers et synchronisation Blob."
+      "Typographie Pricedown pour les chiffres uniquement.",
+      "Mise à jour renforcée avec délais, repli et synchro Blob."
     ]
   }
 }
