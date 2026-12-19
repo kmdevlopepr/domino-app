@@ -1,10 +1,7 @@
 const CACHE_NAME = "km-domino-v5.3";
-const STATIC_CACHE_PREFIX = "km-domino-";
-
-const CORE_ASSETS = [
+const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json",
   "./release-manifest.json",
   "./asset-fallbacks.json",
   "./fonts/pricedown.ttf",
@@ -16,111 +13,113 @@ const CORE_ASSETS = [
   "./sounds/game-rached-2065.wav"
 ];
 
-const NETWORK_FIRST_PATHS = [
-  "/version.json",
-  "/release-manifest.json",
-  "/asset-fallbacks.json"
-];
+const PATH_FALLBACKS = {
+  "./themes/weet1.png": ["./Themes/weet1.png", "./weet1.png", "./themes/weet.png"],
+  "./themes/logo_title.png": ["./Themes/logo_title.png", "./logo_title.png"],
+  "./fonts/pricedown.ttf": ["./Fonts/pricedown.ttf", "./pricedown.ttf"],
+  "./sounds/Added.wav": ["./Sounds/Added.wav", "./added.wav"],
+  "./sounds/Points.wav": ["./Sounds/Points.wav", "./points.wav"],
+  "./sounds/Delete.mp3": ["./Sounds/Delete.mp3", "./delete.mp3"]
+};
+
+function normalizeRelPath(pathname) {
+  const clean = String(pathname || "").replace(/^\/+/, "");
+  return clean ? `./${clean}` : "./";
+}
+
+async function matchFromCacheVariants(cache, request) {
+  const direct = await cache.match(request, { ignoreSearch: true });
+  if (direct) return direct;
+
+  const url = new URL(request.url);
+  const rel = normalizeRelPath(url.pathname);
+  const variants = [rel, rel.replace(/^\.\//, ""), ...(PATH_FALLBACKS[rel] || [])];
+
+  for (const key of variants) {
+    const hit = await cache.match(key, { ignoreSearch: true });
+    if (hit) return hit;
+  }
+  return null;
+}
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async cache => {
-      await Promise.allSettled(
-        CORE_ASSETS.map(async asset => {
-          try {
-            const res = await fetch(asset, { cache: "no-store" });
-            if (res.ok) await cache.put(asset, res);
-          } catch {}
-        })
-      );
-    })
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(
+      PRECACHE_ASSETS.map(async asset => {
+        try {
+          const res = await fetch(asset, { cache: "no-store" });
+          if (res && res.ok) await cache.put(asset, res.clone());
+        } catch {}
+      })
+    );
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(k => k.startsWith(STATIC_CACHE_PREFIX) && k !== CACHE_NAME)
-          .map(k => caches.delete(k))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter(key => key.startsWith("km-domino-") && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
 
-function isNetworkFirst(url) {
-  return NETWORK_FIRST_PATHS.some(p => url.pathname.endsWith(p));
-}
-
-async function fetchWithWreathFallback(request, url) {
-  const cache = await caches.open(CACHE_NAME);
-  try {
-    const networkRes = await fetch(request);
-    if (networkRes && networkRes.ok && request.method === "GET") {
-      cache.put(request, networkRes.clone()).catch(() => {});
-    }
-    return networkRes;
-  } catch {
-    const cached = await cache.match(request) || await cache.match(url.pathname);
-    if (cached) return cached;
-
-    if (url.pathname.endsWith("/weet1.png") || url.pathname.endsWith("/weet.png")) {
-      for (const fb of ["./Themes/weet1.png", "./weet1.png", "./themes/weet.png"]) {
-        const hit = await cache.match(fb);
-        if (hit) return hit;
-      }
-    }
-
-    if (request.mode === "navigate") {
-      return (await cache.match("./index.html")) || Response.error();
-    }
-    return Response.error();
-  }
-}
-
 self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET") return;
+  const req = event.request;
+  if (req.method !== "GET") return;
 
-  const url = new URL(request.url);
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (isNetworkFirst(url)) {
-    event.respondWith(
-      fetch(request, { cache: "no-store" })
-        .then(res => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(request, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(request))
-    );
+  // Network-first for JSON manifests/configs so updates are detected cleanly
+  if (url.pathname.endsWith(".json")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const fresh = await fetch(req, { cache: "no-store" });
+        if (fresh && fresh.ok) {
+          cache.put(req, fresh.clone()).catch(() => {});
+          return fresh;
+        }
+      } catch {}
+      const cached = await matchFromCacheVariants(cache, req);
+      return cached || new Response("{}", { status: 503, headers: { "Content-Type": "application/json" } });
+    })());
     return;
   }
 
-  if (request.mode === "navigate") {
-    event.respondWith(fetchWithWreathFallback(request, url));
-    return;
-  }
+  // Cache-first with background refresh + fallback variants for static assets & HTML
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await matchFromCacheVariants(cache, req);
 
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) {
-        fetch(request)
-          .then(res => {
-            if (res.ok) {
-              caches.open(CACHE_NAME).then(c => c.put(request, res.clone())).catch(() => {});
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
-      return fetchWithWreathFallback(request, url);
-    })
-  );
+    const networkFetch = fetch(req)
+      .then(res => {
+        if (res && res.ok) {
+          cache.put(req, res.clone()).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => null);
+
+    if (cached) {
+      event.waitUntil(networkFetch);
+      return cached;
+    }
+
+    const fresh = await networkFetch;
+    if (fresh) return fresh;
+
+    if (req.mode === "navigate") {
+      const fallbackIndex = await cache.match("./index.html", { ignoreSearch: true });
+      if (fallbackIndex) return fallbackIndex;
+    }
+
+    return new Response("Offline", { status: 503, statusText: "Service Unavailable" });
+  })());
 });
