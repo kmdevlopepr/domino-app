@@ -1,48 +1,27 @@
 {
-  "versionCode": 52,
-  "versionName": "v5.2",
+  "versionCode": 53,
+  "versionName": "v5.3",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
-  "files": [
-    "./index.html",
-    "./sw.js",
-    "./themes/weet.png",
-    "./fonts/pricedown.ttf",
-    "./sounds/Added.wav",
-    "./sounds/Points.wav",
-    "./sounds/Delete.mp3",
-    "./sounds/game-rached-2065.wav"
-  ],
-  "assets": [
-    "./themes/weet.png",
-    "./fonts/pricedown.ttf",
-    "./sounds/Added.wav",
-    "./sounds/Points.wav",
-    "./sounds/Delete.mp3",
-    "./sounds/game-rached-2065.wav"
-  ],
-  "optionalExtraFiles": [
-    "./sw.js"
-  ],
   "notes": {
-    "en": "Version 5.2 release: updated service worker cache (km-domino-v5.2), themes/weet.png score wreath, and release manifest.",
-    "ar": "إصدار 5.2: تحديث كاش Service Worker إلى km-domino-v5.2 وصورة الإكليل themes/weet.png وملف الإصدار.",
-    "fr": "Version 5.2 : mise à jour du cache Service Worker (km-domino-v5.2), cadre themes/weet.png et manifeste."
+    "en": "Splash logo integration, updated v5.3 cache handling, and offline fallback improvements.",
+    "ar": "إضافة الشعار إلى شاشة البداية، وتحديث التخزين المؤقت للإصدار v5.3، وتحسين العمل دون إنترنت.",
+    "fr": "Intégration du logo sur l'écran de démarrage, cache v5.3 mis à jour et repli hors ligne amélioré."
   },
   "whatsNew": {
     "en": [
-      "Replaced the SVG score wreath with weet.png and automatic ./Themes/weet.png fallback.",
-      "Added a Force Re-Download test button in Settings to bypass cache and fetch all resources fresh.",
-      "Automatic service worker registration with network-first checks for index.html and version.json."
+      "Added logo_title.png to the splash screen and removed the splash text title.",
+      "Updated Service Worker cache namespace to km-domino-v5.3.",
+      "Kept network-first checks for version, manifest, and fallback JSON files."
     ],
     "ar": [
-      "استبدال شكل الإكليل بصورة weet.png مع محاولة بديلة تلقائية إلى ./Themes/weet.png.",
-      "إضافة زر إعادة التحميل القسري في الإعدادات لتجاوز الكاش واختبار تنزيل الملفات من جديد.",
-      "تسجيل تلقائي لـ Service Worker مع فحص الشبكة أولاً لملفي index.html وversion.json."
+      "إضافة logo_title.png إلى شاشة البداية وإزالة النص.",
+      "تحديث اسم كاش Service Worker إلى km-domino-v5.3.",
+      "الإبقاء على الجلب المباشر لملفات JSON الخاصة بالإصدار والبدائل."
     ],
     "fr": [
-      "Remplacement du cadre SVG par weet.png avec repli automatique sur ./Themes/weet.png.",
-      "Ajout d'un bouton de retéléchargement forcé dans Réglages pour ignorer le cache lors des tests.",
-      "Enregistrement automatique du Service Worker avec priorité réseau pour index.html et version.json."
+      "Ajout de logo_title.png sur l'écran de démarrage et suppression du texte.",
+      "Mise à jour du cache Service Worker vers km-domino-v5.3.",
+      "Conservation du mode réseau d'abord pour les fichiers JSON."
     ]
   }
 }
