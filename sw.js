@@ -27,6 +27,33 @@ function normalizeRelPath(pathname) {
   return clean ? `./${clean}` : "./";
 }
 
+function inferResponseMime(pathname, fallbackType) {
+  const lower = String(pathname || "").toLowerCase();
+  if (lower.endsWith(".png")) return "image/png";
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+  if (lower.endsWith(".webp")) return "image/webp";
+  if (lower.endsWith(".gif")) return "image/gif";
+  if (lower.endsWith(".ttf")) return "font/ttf";
+  if (lower.endsWith(".wav")) return "audio/wav";
+  if (lower.endsWith(".mp3")) return "audio/mpeg";
+  if (lower.endsWith(".json")) return "application/json";
+  return fallbackType || "application/octet-stream";
+}
+
+async function putNormalizedResponse(cache, key, response) {
+  if (!response || !response.ok) return;
+  const mime = inferResponseMime(key, response.headers.get("content-type"));
+  const body = await response.clone().blob();
+  if (!body || !body.size) return;
+  const headers = new Headers(response.headers);
+  headers.set("Content-Type", mime);
+  await cache.put(key, new Response(body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  }));
+}
+
 async function matchFromCacheVariants(cache, request) {
   const direct = await cache.match(request, { ignoreSearch: true });
   if (direct) return direct;
@@ -49,7 +76,7 @@ self.addEventListener("install", event => {
       PRECACHE_ASSETS.map(async asset => {
         try {
           const res = await fetch(asset, { cache: "no-store" });
-          if (res && res.ok) await cache.put(asset, res.clone());
+          if (res && res.ok) await putNormalizedResponse(cache, asset, res);
         } catch {}
       })
     );
@@ -83,7 +110,7 @@ self.addEventListener("fetch", event => {
       try {
         const fresh = await fetch(req, { cache: "no-store" });
         if (fresh && fresh.ok) {
-          cache.put(req, fresh.clone()).catch(() => {});
+          putNormalizedResponse(cache, normalizeRelPath(url.pathname), fresh).catch(() => {});
           return fresh;
         }
       } catch {}
@@ -99,9 +126,9 @@ self.addEventListener("fetch", event => {
     const cached = await matchFromCacheVariants(cache, req);
 
     const networkFetch = fetch(req)
-      .then(res => {
+      .then(async res => {
         if (res && res.ok) {
-          cache.put(req, res.clone()).catch(() => {});
+          await putNormalizedResponse(cache, normalizeRelPath(url.pathname), res).catch(() => {});
         }
         return res;
       })
