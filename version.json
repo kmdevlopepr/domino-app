@@ -1,27 +1,11 @@
 {
-  "versionCode": 53,
-  "versionName": "v5.3",
+  "versionCode": 50,
+  "versionName": "v5.0",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
+  "changedFiles": ["./index.html"],
   "notes": {
-    "en": "Splash logo integration, updated v5.3 cache handling, and offline fallback improvements.",
-    "ar": "إضافة الشعار إلى شاشة البداية، وتحديث التخزين المؤقت للإصدار v5.3، وتحسين العمل دون إنترنت.",
-    "fr": "Intégration du logo sur l'écran de démarrage, cache v5.3 mis à jour et repli hors ligne amélioré."
-  },
-  "whatsNew": {
-    "en": [
-      "Added logo_title.png to the splash screen and removed the splash text title.",
-      "Updated Service Worker cache namespace to km-domino-v5.3.",
-      "Kept network-first checks for version, manifest, and fallback JSON files."
-    ],
-    "ar": [
-      "إضافة logo_title.png إلى شاشة البداية وإزالة النص.",
-      "تحديث اسم كاش Service Worker إلى km-domino-v5.3.",
-      "الإبقاء على الجلب المباشر لملفات JSON الخاصة بالإصدار والبدائل."
-    ],
-    "fr": [
-      "Ajout de logo_title.png sur l'écran de démarrage et suppression du texte.",
-      "Mise à jour du cache Service Worker vers km-domino-v5.3.",
-      "Conservation du mode réseau d'abord pour les fichiers JSON."
-    ]
+    "en": "Added smart delta updates and Ttrah event.",
+    "ar": "تحديثات ذكية سريعة وحدث طراح.",
+    "fr": "Mises à jour delta rapides et événement Ttrah."
   }
 }
