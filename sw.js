@@ -1,5 +1,5 @@
 const SW_URL = new URL(self.location.href);
-const APP_VER = SW_URL.searchParams.get("v") || "v4.9";
+const APP_VER = SW_URL.searchParams.get("v") || "v5.5";
 const CACHE_NAME = `km-domino-${APP_VER}`;
 
 const CORE_ASSETS = [
@@ -36,7 +36,6 @@ self.addEventListener("activate", event => {
   );
 });
 
-// Listen for commands from index.html / app.html
 self.addEventListener("message", event => {
   const data = event.data || {};
   if (data.type === "SKIP_WAITING") {
@@ -57,7 +56,6 @@ self.addEventListener("message", event => {
   }
 });
 
-// Build a 206 Partial Content response so <video>/<audio> loop & seek offline
 async function serveRangeRequest(request, cachedResponse) {
   const rangeHeader = request.headers.get("Range");
   if (!rangeHeader) return cachedResponse;
@@ -91,9 +89,8 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.pathname.endsWith("/version.json")) return; // always live
+  if (url.pathname.endsWith("/version.json")) return;
 
-  // Cache-first for sounds, fonts, and videos (with Range support)
   if (MEDIA_EXT_RE.test(url.pathname) || url.pathname === VIDEO_ASSET.slice(1)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -113,7 +110,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Network-first for HTML / navigation so updates appear immediately
   if (request.mode === "navigate" || url.pathname.endsWith(".html")) {
     event.respondWith((async () => {
       try {
