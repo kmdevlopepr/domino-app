@@ -1,8 +1,9 @@
+```html
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -242,14 +243,15 @@ body.anim-off .winner-modal-card.shake-win { animation: none !important; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
-html { scroll-behavior: smooth; overscroll-behavior: none; }
+html { width: 100%; max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100dvh; overscroll-behavior: none; touch-action: manipulation;
   user-select: none; -webkit-user-select: none;
   background-color: var(--bg); background-image: var(--page-bg);
   background-repeat: repeat; background-size: 240px 240px;
   font-family: Inter, var(--ar-font), system-ui, -apple-system, sans-serif;
-  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) 0 68px;
+  width: 100%; max-width: 100%; overflow-x: hidden;
+  color: var(--text); padding: calc(16px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(76px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
   transition: background-color .2s ease, color .2s ease;
 }
 html[dir="rtl"] body { font-family: var(--ar-font); line-height: 1.45; }
@@ -760,6 +762,21 @@ html[dir="rtl"] .winner-modal-title { font-family: var(--ar-font); font-size: 22
 }
 .rn-archive summary::-webkit-details-marker { display: none; }
 .rn-archive-ver { font-size: 11px; font-weight: 900; color: var(--accent); margin: 8px 0 4px; }
+.bottom-nav { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+#themeBgVideo::-webkit-media-controls,
+#themeBgVideo::-webkit-media-controls-start-playback-button,
+#themeBgVideo::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.modal-backdrop { max-width: 100vw; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 600px) {
+  .points-input, #targetInput, #quickChipsInput, #ttrahGamesInput, #ttrahModalInput, #importQrTextarea, #langSelect {
+    font-size: 16px;
+  }
+}
 .event-banner-icon {
   font-size: 20px; line-height: 1; flex: 0 0 auto;
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--evt-color, var(--accent)) 55%, transparent));
@@ -1665,7 +1682,7 @@ body.theme-light .hb-pct-chip.active { background: var(--accent); color: #fff; }
 <div class="heartbeat-vignette" id="heartbeatVignette" aria-hidden="true"></div>
 <div class="plus-burst-layer" id="plusBurstLayer" aria-hidden="true"></div>
 <div class="theme-video-bg" aria-hidden="true">
-  <video id="themeBgVideo" autoplay loop muted playsinline preload="none">
+  <video id="themeBgVideo" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
     <source src="./theme/DominoPulse_animated_theme_120fps.mp4" type="video/mp4">
   </video>
 </div>
@@ -2842,9 +2859,32 @@ function isDefaultVideoActive() {
 function syncThemeVideoPlayback() {
   const vid = $("themeBgVideo");
   if (!vid) return;
+  vid.muted = true;
+  vid.defaultMuted = true;
+  vid.playsInline = true;
+  vid.loop = true;
+  vid.setAttribute("muted", "");
+  vid.setAttribute("playsinline", "");
+  vid.setAttribute("webkit-playsinline", "");
   if (isDefaultVideoActive()) {
+    if (!vid.dataset.bgListenersBound) {
+      vid.dataset.bgListenersBound = "1";
+      vid.addEventListener("canplay", () => {
+        if (isDefaultVideoActive()) vid.play().catch(() => {});
+      }, { passive: true });
+      vid.addEventListener("error", () => {
+        if (!vid.dataset.remoteFallbackTried) {
+          vid.dataset.remoteFallbackTried = "1";
+          const remoteVid = resolveRemoteFileUrl(VIDEO_ASSET_FILE, remoteRelease?.baseUrl || DEFAULT_REMOTE_BASE);
+          vid.querySelectorAll("source").forEach(s => s.remove());
+          vid.src = remoteVid;
+          try { vid.load(); } catch {}
+          vid.play().catch(() => {});
+        }
+      }, { passive: true });
+    }
     if (vid.preload !== "auto") vid.preload = "auto";
-    if (vid.readyState === 0) {
+    if (vid.readyState === 0 && !vid.currentSrc && !vid.src) {
       try { vid.load(); } catch {}
     }
     const p = vid.play();
@@ -4856,6 +4896,18 @@ async function openCacheSafe() {
   try { return await caches.open(CACHE_NAME); } catch { return null; }
 }
 
+async function cleanupOldCaches(keepCacheName = CACHE_NAME) {
+  if (!("caches" in window) || typeof caches.keys !== "function") return;
+  try {
+    const keys = await caches.keys();
+    for (const key of keys) {
+      if (key.startsWith("km-domino-") && key !== keepCacheName) {
+        await caches.delete(key).catch(() => {});
+      }
+    }
+  } catch {}
+}
+
 function applyCachedMediaToDom(relPath, blob, forceSwap = false) {
   if (!blob || !blob.size) return;
 
@@ -4874,13 +4926,11 @@ function applyCachedMediaToDom(relPath, blob, forceSwap = false) {
     if (oldUrl) { try { URL.revokeObjectURL(oldUrl); } catch {} }
     const objectUrl = URL.createObjectURL(blob);
     blobUrlCache.set(relPath, objectUrl);
-    const srcEl = vid.querySelector("source");
-    if (srcEl) {
-      srcEl.src = objectUrl;
-      srcEl.type = blob.type || "video/mp4";
-    } else {
-      vid.src = objectUrl;
-    }
+    vid.querySelectorAll("source").forEach(s => s.remove());
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playsInline = true;
+    vid.src = objectUrl;
     try { vid.load(); } catch {}
     syncThemeVideoPlayback();
   } else if (audioMap[relPath]) {
@@ -5750,21 +5800,8 @@ $("shareAppBtn")?.addEventListener("click", async () => {
 });
 window.addEventListener("online", refreshAppInfoDiagnostics);
 window.addEventListener("offline", refreshAppInfoDiagnostics);
-// Auto-show What's New once after booting a newly installed version
-try {
-  if (localStorage.getItem(SEEN_VERSION_KEY) !== APP_VERSION_NAME) {
-    localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION_NAME);
-    setTimeout(() => {
-      if (!document.querySelector(".modal-backdrop.open")) {
-        $("updateModalBadge").textContent = t().whatsNew;
-        $("updateModalTitle").innerHTML = t().updateModalT(APP_VERSION_NAME);
-        setUpdateModalNotes("STRUCTURED", true);
-        $("updateModalLaterBtn").style.display = "flex";
-        $("appUpdateModal").classList.add("open");
-      }
-    }, 1100);
-  }
-} catch {}
+// Record current version silently; never auto-open the update modal when up to date
+try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION_NAME); } catch {}
 $("updateModalLaterBtn").addEventListener("click", () => closeModal($("appUpdateModal")));
 
 bindToggle("bgToggleBtn", "bgEnabled", "bgOn", "bgOff");
@@ -5866,7 +5903,8 @@ if (splashEl) {
   splashEl.addEventListener("click", dismissSplash, { once: true });
   setTimeout(dismissSplash, state.animEnabled ? 1700 : 120);
 }
-ensureSoundsAndFontsDownloaded(DEFAULT_REMOTE_BASE, false).finally(() => checkUpdate(true));
+cleanupOldCaches(CACHE_NAME).finally(() => ensureSoundsAndFontsDownloaded(DEFAULT_REMOTE_BASE, false).finally(() => checkUpdate(true)));
 </script>
 </body>
 </html>
+```
