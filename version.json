@@ -1,11 +1,20 @@
 {
-  "versionCode": 50,
-  "versionName": "v5.0",
+  "versionCode": 55,
+  "versionName": "v5.5",
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
-  "changedFiles": ["./index.html"],
+  "changedFiles": [
+    "./index.html",
+    "./sw.js"
+  ],
+  "fileMeta": {
+    "./index.html": {
+      "size": 289201,
+      "sha256": "b2bf03a2760bc0880f67815b6adceada213af20a08154d91b1ddba8a971c0e72"
+    }
+  },
   "notes": {
-    "en": "Added smart delta updates and Ttrah event.",
-    "ar": "تحديثات ذكية سريعة وحدث طراح.",
-    "fr": "Mises à jour delta rapides et événement Ttrah."
+    "en": "Added Ttrah event, live comeback/streak banners, adjustable heartbeat threshold, smart delta updates, grouped Settings, and live diagnostics.",
+    "ar": "إضافة حدث طراح، لافتات العودة والسلسلة الحية، ضبط نسبة النبض، تحديثات ذكية سريعة، تنظيم الإعدادات وتشخيص مباشر.",
+    "fr": "Événement Ttrah, bannières live, seuil de cœur réglable, mises à jour delta rapides, paramètres groupés et diagnostic en direct."
   }
 }
