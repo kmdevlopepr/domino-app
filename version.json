@@ -4,17 +4,33 @@
   "baseUrl": "https://raw.githubusercontent.com/kmdevlopepr/domino-app/main/",
   "changedFiles": [
     "./index.html",
-    "./sw.js"
+    "./sw.js",
+    "./theme/DominoPulse_animated_theme_120fps.mp4",
+    "./fonts/pricedown.ttf",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav",
+    "./sounds/brvhrtz-heartbeat-02-225103.mp3"
+  ],
+  "assets": [
+    "./theme/DominoPulse_animated_theme_120fps.mp4",
+    "./fonts/pricedown.ttf",
+    "./sounds/Added.wav",
+    "./sounds/Points.wav",
+    "./sounds/Delete.mp3",
+    "./sounds/game-rached-2065.wav",
+    "./sounds/brvhrtz-heartbeat-02-225103.mp3"
   ],
   "fileMeta": {
     "./index.html": {
-      "size": 289201,
-      "sha256": "b2bf03a2760bc0880f67815b6adceada213af20a08154d91b1ddba8a971c0e72"
+      "size": 289760,
+      "sha256": "08ebd41091b4971cf46e7da308c1a4bb3d50f2297753834487213861ca99ffe1"
     }
   },
   "notes": {
-    "en": "Added Ttrah event, live comeback/streak banners, adjustable heartbeat threshold, smart delta updates, grouped Settings, and live diagnostics.",
-    "ar": "إضافة حدث طراح، لافتات العودة والسلسلة الحية، ضبط نسبة النبض، تحديثات ذكية سريعة، تنظيم الإعدادات وتشخيص مباشر.",
-    "fr": "Événement Ttrah, bannières live, seuil de cœur réglable, mises à jour delta rapides, paramètres groupés et diagnostic en direct."
+    "en": "v5.5: Latest video & audio assets, Ttrah event, live comeback/streak banners, smart delta updates, mobile viewport fixes & automatic old cache cleanup.",
+    "ar": "v5.5: أحدث ملفات الفيديو والصوت، حدث طراح، لافتات العودة والسلسلة، تحديثات ذكية سريعة، إصلاح عرض الهاتف وحذف الكاش القديم تلقائياً.",
+    "fr": "v5.5 : Derniers fichiers vidéo et audio, événement Ttrah, bannières live, mises à jour delta, correction mobile et nettoyage auto de l'ancien cache."
   }
 }
